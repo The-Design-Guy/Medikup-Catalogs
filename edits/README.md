@@ -13,4 +13,8 @@ Claude, at the start of each session:
    originals once converted, bump `APP_VER`, commit and push.
 
 `change.type`: `hide` | `unhide` | `text` (`he`/`en`, `was`) | `image` (replace `target` src with `file`) | `add` (add `file` to gallery `target`).
+`slot` (v017+): the full new image list for one image slot. `target` = slot id (`home:industrial`, `family-card:<family>`,
+`product-card:<product>`, `gallery:<product>|<size or option json>`); `items` = ordered list of `{src}` (existing) or
+`{file}` (uploaded, in this folder); `auto` / `every` (ms) / `fade` (ms). Apply: convert each `file` to WebP under `assets/`,
+then set `SLOTS['<target>'] = { imgs:[...paths in order], auto, every, fade }` in index.html.
 Commits that only touch `edits/` don't redeploy the site (`ignoreCommand` in `vercel.json`); `.vercelignore` keeps this folder off the site.

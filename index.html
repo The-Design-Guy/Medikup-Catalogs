@@ -390,13 +390,13 @@ button{cursor:pointer}
       <section style="max-width:var(--maxw);margin:0 auto;padding:var(--sec) var(--m);display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--g);row-gap:var(--g)">
         <h2 style="grid-column:1 / -1;margin:0 0 8px;font:var(--wh2) var(--h2)/1.1 var(--font);letter-spacing:-.02em;color:var(--ink)">{{ L.catalogs }}</h2>
         <sc-for list="{{ homeCats }}" as="c" hint-placeholder-count="2">
-          <button onClick="{{ c.go }}" disabled="{{ c.dis }}" style="grid-column:var(--sp2);text-align:start;border:1px solid var(--line);background:var(--bg);border-radius:var(--r);box-shadow:var(--sh);padding:0;overflow:hidden;display:flex;flex-direction:column;opacity:{{ c.op }}">
-            <div style="position:relative;aspect-ratio:16/9;width:100%;background:repeating-linear-gradient(135deg,var(--surface) 0 12px,color-mix(in srgb,var(--surface),var(--ink) 5%) 12px 24px);display:flex;align-items:flex-end;padding:14px;font:500 11px var(--font);letter-spacing:.08em;color:var(--muted)">{{ c.media }}<sc-for list="{{ c.layers }}" as="ly" hint-placeholder-count="0"><div role="img" aria-label="{{ c.name }}" style="position:absolute;inset:0;background:center / cover no-repeat url({{ ly.src }});opacity:{{ ly.op }};transition:opacity 900ms ease"></div></sc-for></div>
+          <div style="grid-column:var(--sp2);position:relative;min-width:0;display:flex"><button onClick="{{ c.go }}" disabled="{{ c.dis }}" style="width:100%;text-align:start;border:1px solid var(--line);background:var(--bg);border-radius:var(--r);box-shadow:var(--sh);padding:0;overflow:hidden;display:flex;flex-direction:column;opacity:{{ c.op }}">
+            <div style="position:relative;aspect-ratio:16/9;width:100%;background:repeating-linear-gradient(135deg,var(--surface) 0 12px,color-mix(in srgb,var(--surface),var(--ink) 5%) 12px 24px);display:flex;align-items:flex-end;padding:14px;font:500 11px var(--font);letter-spacing:.08em;color:var(--muted)">{{ c.media }}<sc-for list="{{ c.layers }}" as="ly" hint-placeholder-count="0"><div role="img" aria-label="{{ c.name }}" style="position:absolute;inset:0;background:center / cover no-repeat url({{ ly.src }});opacity:{{ ly.op }};transition:opacity {{ ly.fd }}ms ease"></div></sc-for></div>
             <div style="padding:20px 24px 24px;display:flex;flex-direction:column;gap:6px">
               <span style="font:var(--wh3) var(--h3)/1.2 var(--font);color:var(--ink)">{{ c.name }}</span>
               <span style="font:500 14px var(--font);color:{{ c.subFg }}">{{ c.sub }}</span>
             </div>
-          </button>
+          </button><div style="position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;z-index:3;pointer-events:none"><sc-if value="{{ c.sl.many }}" hint-placeholder-val="{{ false }}"><button onClick="{{ c.sl.prev }}" aria-label="{{ L.prevImg }}" style="pointer-events:auto;position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 1px 4px rgba(16,24,32,.18);display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;padding:0;inset-inline-start:8px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{ cvS }}"><path d="M15 6l-6 6 6 6"></path></svg></button><button onClick="{{ c.sl.next }}" aria-label="{{ L.nextImg }}" style="pointer-events:auto;position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 1px 4px rgba(16,24,32,.18);display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;padding:0;inset-inline-end:8px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{ cvE }}"><path d="M15 6l-6 6 6 6"></path></svg></button></sc-if><sc-if value="{{ edOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ c.sl.edit }}" style="pointer-events:auto;position:absolute;top:8px;left:8px;height:30px;padding:0 10px;border:0;border-radius:8px;background:#1D2327;color:#fff;font:600 12px Heebo,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)">✎ {{ c.sl.editLbl }}</button></sc-if></div></div>
         </sc-for>
       </section>
     </sc-if>
@@ -424,13 +424,13 @@ button{cursor:pointer}
           </div>
         </sc-if>
         <sc-for list="{{ families }}" as="f" hint-placeholder-count="5">
-          <button data-card="1" onClick="{{ f.go }}" style="grid-column:var(--sp3);text-align:start;border:1px solid var(--line);background:var(--bg);border-radius:var(--r);box-shadow:var(--sh);padding:0;overflow:hidden;display:block;position:relative;aspect-ratio:var(--famAR);transition:box-shadow 200ms ease;cursor:pointer" style-hover="box-shadow:0 12px 28px rgba(16,24,32,.10)">
-            <div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,var(--surface) 0 12px,color-mix(in srgb,var(--surface),var(--ink) 5%) 12px 24px);display:flex;align-items:flex-start;padding:14px;font:500 11px var(--font);letter-spacing:.08em;color:var(--muted)">{{ f.media }}<sc-if value="{{ f.img }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="{{ f.name }}" data-zoom="1" style="position:absolute;inset:0;background:center / cover no-repeat url({{ f.img }})"></div></sc-if></div>
+          <div style="grid-column:var(--sp3);position:relative;min-width:0"><button data-card="1" onClick="{{ f.go }}" style="width:100%;text-align:start;border:1px solid var(--line);background:var(--bg);border-radius:var(--r);box-shadow:var(--sh);padding:0;overflow:hidden;display:block;position:relative;aspect-ratio:var(--famAR);transition:box-shadow 200ms ease;cursor:pointer" style-hover="box-shadow:0 12px 28px rgba(16,24,32,.10)">
+            <div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,var(--surface) 0 12px,color-mix(in srgb,var(--surface),var(--ink) 5%) 12px 24px);display:flex;align-items:flex-start;padding:14px;font:500 11px var(--font);letter-spacing:.08em;color:var(--muted)">{{ f.media }}<sc-for list="{{ f.layers }}" as="ly" hint-placeholder-count="1"><div role="img" aria-label="{{ f.name }}" data-zoom="1" style="position:absolute;inset:0;background:center / cover no-repeat url({{ ly.src }});opacity:{{ ly.op }};transition:opacity {{ ly.fd }}ms ease, transform 500ms cubic-bezier(.2,.8,.2,1)"></div></sc-for></div>
             <div style="position:absolute;left:0;right:0;bottom:0;z-index:1;box-sizing:border-box;padding:18px 20px 22px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;background:rgba(255,255,255,.6);backdrop-filter:none">
               <span style="font:var(--wh3) var(--h3)/1.2 var(--font);color:var(--primary)">{{ f.name }}</span>
               <span style="display:flex;gap:8px;align-items:center;font:500 13px var(--font);color:var(--muted)"><sc-if value="{{ f.pending }}" hint-placeholder-val="{{ false }}"><span style="font:600 11px var(--font);padding:2px 8px;border-radius:999px;background:var(--surface);color:var(--muted)">{{ L.dataPending }}</span></sc-if></span>
             </div>
-          </button>
+          </button><div style="position:absolute;left:0;right:0;top:0;bottom:0;z-index:3;pointer-events:none"><sc-if value="{{ f.sl.many }}" hint-placeholder-val="{{ false }}"><button onClick="{{ f.sl.prev }}" aria-label="{{ L.prevImg }}" style="pointer-events:auto;position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 1px 4px rgba(16,24,32,.18);display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;padding:0;inset-inline-start:8px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{ cvS }}"><path d="M15 6l-6 6 6 6"></path></svg></button><button onClick="{{ f.sl.next }}" aria-label="{{ L.nextImg }}" style="pointer-events:auto;position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 1px 4px rgba(16,24,32,.18);display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;padding:0;inset-inline-end:8px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{ cvE }}"><path d="M15 6l-6 6 6 6"></path></svg></button></sc-if><sc-if value="{{ edOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ f.sl.edit }}" style="pointer-events:auto;position:absolute;top:8px;left:8px;height:30px;padding:0 10px;border:0;border-radius:8px;background:#1D2327;color:#fff;font:600 12px Heebo,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)">✎ {{ f.sl.editLbl }}</button></sc-if></div></div>
         </sc-for>
       </section>
     </sc-if>
@@ -526,13 +526,13 @@ button{cursor:pointer}
         <sc-for list="{{ fam.groups }}" as="g" hint-placeholder-count="1">
           <h2 style="grid-column:1 / -1;margin:32px 0 4px;font:var(--wh2) calc(var(--h2) * .8)/1.15 var(--font);letter-spacing:-.015em;color:var(--ink)">{{ g.title }}</h2>
           <sc-for list="{{ g.items }}" as="p" hint-placeholder-count="3">
-            <button data-card="1" onClick="{{ p.go }}" style="grid-column:var(--sp3);text-align:start;border:1px solid var(--line);background:var(--bg);border-radius:var(--r);box-shadow:var(--sh);padding:0;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow 200ms ease;cursor:pointer" style-hover="box-shadow:0 12px 28px rgba(16,24,32,.10)">
-              <sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="{{ p.name }}" style="position:relative;aspect-ratio:4/5;width:100%;background:var(--bg);box-sizing:border-box;overflow:hidden"><sc-for list="{{ p.layers }}" as="ly" hint-placeholder-count="1"><span data-zoom="1" style="position:absolute;inset:0;background:center / cover no-repeat url({{ ly.src }});opacity:{{ ly.op }};transition:opacity 600ms ease"></span></sc-for></div></sc-if><sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><div style="aspect-ratio:4/5;width:100%;background:repeating-linear-gradient(135deg,var(--surface) 0 12px,color-mix(in srgb,var(--surface),var(--ink) 5%) 12px 24px);display:flex;align-items:flex-end;padding:14px;font:500 11px var(--font);letter-spacing:.08em;color:var(--muted)">PRODUCT PHOTO</div></sc-if>
+            <div style="grid-column:var(--sp3);position:relative;min-width:0;display:flex"><button data-card="1" onClick="{{ p.go }}" style="width:100%;text-align:start;border:1px solid var(--line);background:var(--bg);border-radius:var(--r);box-shadow:var(--sh);padding:0;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow 200ms ease;cursor:pointer" style-hover="box-shadow:0 12px 28px rgba(16,24,32,.10)">
+              <sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="{{ p.name }}" style="position:relative;aspect-ratio:4/5;width:100%;background:var(--bg);box-sizing:border-box;overflow:hidden"><sc-for list="{{ p.layers }}" as="ly" hint-placeholder-count="1"><span data-zoom="1" style="position:absolute;inset:0;background:center / cover no-repeat url({{ ly.src }});opacity:{{ ly.op }};transition:opacity {{ ly.fd }}ms ease, transform 500ms cubic-bezier(.2,.8,.2,1)"></span></sc-for></div></sc-if><sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><div style="aspect-ratio:4/5;width:100%;background:repeating-linear-gradient(135deg,var(--surface) 0 12px,color-mix(in srgb,var(--surface),var(--ink) 5%) 12px 24px);display:flex;align-items:flex-end;padding:14px;font:500 11px var(--font);letter-spacing:.08em;color:var(--muted)">PRODUCT PHOTO</div></sc-if>
               <div style="padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px">
                 <span style="font:var(--wh3) var(--h3)/1.2 var(--font);color:var(--ink)">{{ p.name }}</span>
                 <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:500 13px var(--font);color:var(--muted)">{{ p.sub }}<sc-if value="{{ p.pending }}" hint-placeholder-val="{{ false }}"><span style="font:600 11px var(--font);padding:2px 8px;border-radius:999px;background:var(--surface);color:var(--muted)">{{ L.dataPending }}</span></sc-if></span>
               </div>
-            </button>
+            </button><div style="position:absolute;left:0;right:0;top:0;aspect-ratio:4/5;z-index:3;pointer-events:none"><sc-if value="{{ p.sl.many }}" hint-placeholder-val="{{ false }}"><button onClick="{{ p.sl.prev }}" aria-label="{{ L.prevImg }}" style="pointer-events:auto;position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 1px 4px rgba(16,24,32,.18);display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;padding:0;inset-inline-start:8px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{ cvS }}"><path d="M15 6l-6 6 6 6"></path></svg></button><button onClick="{{ p.sl.next }}" aria-label="{{ L.nextImg }}" style="pointer-events:auto;position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 1px 4px rgba(16,24,32,.18);display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;padding:0;inset-inline-end:8px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{ cvE }}"><path d="M15 6l-6 6 6 6"></path></svg></button></sc-if><sc-if value="{{ edOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ p.sl.edit }}" style="pointer-events:auto;position:absolute;top:8px;left:8px;height:30px;padding:0 10px;border:0;border-radius:8px;background:#1D2327;color:#fff;font:600 12px Heebo,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)">✎ {{ p.sl.editLbl }}</button></sc-if></div></div>
           </sc-for>
         </sc-for>
         </sc-if>
@@ -547,11 +547,11 @@ button{cursor:pointer}
               <div style="font:500 14px var(--font);color:var(--muted);font-variant-numeric:tabular-nums">{{ L.sku }} {{ prod.sku }}</div>
             </sc-if><div aria-hidden="true" style="align-self:flex-start;width:calc((100% - (var(--infoCols) - 1) * var(--g)) / var(--infoCols));height:4px;margin:6px 0 2px;background:var(--primary)"></div></div></sc-if>
           <sc-if value="{{ prod.carousel }}" hint-placeholder-val="{{ false }}">
-            <div style="display:flex;align-items:center;gap:4px;margin-inline:var(--carMx);margin-top:var(--carLift);position:relative;z-index:0">
+            <div style="display:flex;align-items:center;gap:4px;margin-inline:var(--carMx);margin-top:var(--carLift);position:relative;z-index:0"><sc-if value="{{ edOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ prod.gEdit }}" style="pointer-events:auto;position:absolute;top:8px;left:48px;height:30px;padding:0 10px;border:0;border-radius:8px;background:#1D2327;color:#fff;font:600 12px Heebo,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:4">✎ {{ prod.gEditLbl }}</button></sc-if>
             <button onClick="{{ pPrev }}" aria-label="{{ pPrevLabel }}" style="flex:0 0 40px;width:40px;height:48px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;opacity:{{ pPrevOp }};pointer-events:{{ pPrevPe }};transition:opacity 160ms, color 160ms" style-hover="color:var(--primary)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{ pChevStart }}"><path d="M15 6l-6 6 6 6"></path></svg></button>
             <div data-pscroll="1" ref="{{ pScrollRef }}" onScroll="{{ pOnScroll }}" style="flex:1;min-width:0;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none">
               <sc-for list="{{ prod.slides }}" as="sl" hint-placeholder-count="2">
-                <div aria-label="{{ sl.alt }}" style="flex:0 0 100%;scroll-snap-align:{{ sl.snap }};position:relative;aspect-ratio:1/1;border-radius:var(--r);background:transparent;overflow:hidden;outline:{{ sl.ol }};outline-offset:-1px"><sc-for list="{{ sl.layers }}" as="ly" hint-placeholder-count="1"><div style="position:absolute;inset:8%;background:center / contain no-repeat url({{ ly.src }});filter:drop-shadow(0 10px 6px rgba(20,32,44,.16)) drop-shadow(0 2px 1.5px rgba(20,32,44,.14));opacity:{{ ly.op }};transition:opacity 700ms ease"></div></sc-for><sc-if value="{{ sl.canZoom }}" hint-placeholder-val="{{ false }}"><button onClick="{{ sl.zoom }}" aria-label="{{ L.fullscreen }}" style="position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;border:0;border-radius:8px;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer"><span aria-hidden="true" style="width:24px;height:24px;background:var(--primary);-webkit-mask:url(assets/ic-fullscreen.svg) center / contain no-repeat;mask:url(assets/ic-fullscreen.svg) center / contain no-repeat"></span></button></sc-if></div>
+                <div aria-label="{{ sl.alt }}" style="flex:0 0 100%;scroll-snap-align:{{ sl.snap }};position:relative;aspect-ratio:1/1;border-radius:var(--r);background:transparent;overflow:hidden;outline:{{ sl.ol }};outline-offset:-1px"><sc-for list="{{ sl.layers }}" as="ly" hint-placeholder-count="1"><div style="position:absolute;inset:8%;background:center / contain no-repeat url({{ ly.src }});filter:drop-shadow(0 10px 6px rgba(20,32,44,.16)) drop-shadow(0 2px 1.5px rgba(20,32,44,.14));opacity:{{ ly.op }};transition:opacity {{ ly.fd }}ms ease"></div></sc-for><sc-if value="{{ sl.canZoom }}" hint-placeholder-val="{{ false }}"><button onClick="{{ sl.zoom }}" aria-label="{{ L.fullscreen }}" style="position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;border:0;border-radius:8px;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer"><span aria-hidden="true" style="width:24px;height:24px;background:var(--primary);-webkit-mask:url(assets/ic-fullscreen.svg) center / contain no-repeat;mask:url(assets/ic-fullscreen.svg) center / contain no-repeat"></span></button></sc-if></div>
               </sc-for>
             </div>
             <button onClick="{{ pNext }}" aria-label="{{ pNextLabel }}" style="flex:0 0 40px;width:40px;height:48px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;opacity:{{ pNextOp }};pointer-events:{{ pNextPe }};transition:opacity 160ms, color 160ms" style-hover="color:var(--primary)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{ pChevEnd }}"><path d="M15 6l-6 6 6 6"></path></svg></button>
@@ -570,9 +570,10 @@ button{cursor:pointer}
           <sc-if value="{{ prod.single }}" hint-placeholder-val="{{ true }}">
           <div style="position:relative;aspect-ratio:{{ prod.singleAr }};border-radius:var(--r);background:radial-gradient(120% 90% at 50% 45%,var(--bg) 0%,var(--surface) 72%);overflow:hidden">
             <sc-for list="{{ prod.photos }}" as="ph" hint-placeholder-count="0">
-              <div role="img" aria-label="{{ ph.alt }}" aria-hidden="{{ ph.hid }}" style="position:absolute;inset:7%;background:center / contain no-repeat url({{ ph.src }});opacity:{{ ph.op }};transition:opacity 700ms ease"></div><sc-if value="{{ ph.canZoom }}" hint-placeholder-val="{{ false }}"><button onClick="{{ ph.zoom }}" aria-label="{{ L.fullscreen }}" style="position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;border:0;border-radius:8px;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer"><span aria-hidden="true" style="width:24px;height:24px;background:var(--primary);-webkit-mask:url(assets/ic-fullscreen.svg) center / contain no-repeat;mask:url(assets/ic-fullscreen.svg) center / contain no-repeat"></span></button></sc-if>
+              <div role="img" aria-label="{{ ph.alt }}" aria-hidden="{{ ph.hid }}" style="position:absolute;inset:7%;background:center / contain no-repeat url({{ ph.src }});opacity:{{ ph.op }};transition:opacity {{ ph.fd }}ms ease"></div><sc-if value="{{ ph.canZoom }}" hint-placeholder-val="{{ false }}"><button onClick="{{ ph.zoom }}" aria-label="{{ L.fullscreen }}" style="position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;border:0;border-radius:8px;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer"><span aria-hidden="true" style="width:24px;height:24px;background:var(--primary);-webkit-mask:url(assets/ic-fullscreen.svg) center / contain no-repeat;mask:url(assets/ic-fullscreen.svg) center / contain no-repeat"></span></button></sc-if>
             </sc-for>
             <sc-if value="{{ prod.singleNav }}" hint-placeholder-val="{{ false }}"><button onClick="{{ pPrev }}" aria-label="{{ pPrevLabel }}" style="position:absolute;top:50%;inset-inline-start:4px;transform:translateY(-50%);z-index:2;width:40px;height:48px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;opacity:{{ pPrevOp }};pointer-events:{{ pPrevPe }};transition:opacity 160ms, color 160ms" style-hover="color:var(--primary)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{ pChevStart }}"><path d="M15 6l-6 6 6 6"></path></svg></button><button onClick="{{ pNext }}" aria-label="{{ pNextLabel }}" style="position:absolute;top:50%;inset-inline-end:4px;transform:translateY(-50%);z-index:2;width:40px;height:48px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;opacity:{{ pNextOp }};pointer-events:{{ pNextPe }};transition:opacity 160ms, color 160ms" style-hover="color:var(--primary)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{ pChevEnd }}"><path d="M15 6l-6 6 6 6"></path></svg></button></sc-if>
+            <sc-if value="{{ edOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ prod.gEdit }}" style="pointer-events:auto;position:absolute;top:8px;left:8px;height:30px;padding:0 10px;border:0;border-radius:8px;background:#1D2327;color:#fff;font:600 12px Heebo,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:4">✎ {{ prod.gEditLbl }}</button></sc-if>
             <sc-if value="{{ prod.noPhoto }}" hint-placeholder-val="{{ false }}">
               <span style="position:absolute;inset-inline-start:16px;bottom:14px;font:500 11px var(--font);letter-spacing:.08em;color:var(--muted)">PRODUCT PHOTO PENDING</span>
             </sc-if>
@@ -763,13 +764,13 @@ button{cursor:pointer}
             <p style="margin:0;font:500 13px var(--font);color:#7A4B00">{{ g.note }}</p>
           </div>
           <sc-for list="{{ g.items }}" as="p" hint-placeholder-count="4">
-            <button data-card="1" onClick="{{ p.go }}" style="grid-column:var(--sp4);text-align:start;border:1px solid var(--line);background:var(--bg);border-radius:var(--r);padding:0;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow 200ms ease;cursor:pointer" style-hover="box-shadow:0 12px 28px rgba(16,24,32,.10)">
-              <sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ false }}"><div style="aspect-ratio:4/5;width:100%;overflow:hidden"><div role="img" aria-label="{{ p.name }}" data-zoom="1" style="width:100%;height:100%;box-sizing:border-box;background:center / cover no-repeat url({{ p.img }}) var(--bg)"></div></div></sc-if><sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><div style="aspect-ratio:4/5;width:100%;background:repeating-linear-gradient(135deg,var(--surface) 0 10px,color-mix(in srgb,var(--surface),var(--ink) 5%) 10px 20px)"></div></sc-if>
+            <div style="grid-column:var(--sp4);position:relative;min-width:0;display:flex"><button data-card="1" onClick="{{ p.go }}" style="width:100%;text-align:start;border:1px solid var(--line);background:var(--bg);border-radius:var(--r);padding:0;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow 200ms ease;cursor:pointer" style-hover="box-shadow:0 12px 28px rgba(16,24,32,.10)">
+              <sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ false }}"><div style="position:relative;aspect-ratio:4/5;width:100%;overflow:hidden;background:var(--bg)"><sc-for list="{{ p.layers }}" as="ly" hint-placeholder-count="1"><div role="img" aria-label="{{ p.name }}" data-zoom="1" style="position:absolute;inset:0;background:center / cover no-repeat url({{ ly.src }});opacity:{{ ly.op }};transition:opacity {{ ly.fd }}ms ease, transform 500ms cubic-bezier(.2,.8,.2,1)"></div></sc-for></div></sc-if><sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><div style="aspect-ratio:4/5;width:100%;background:repeating-linear-gradient(135deg,var(--surface) 0 10px,color-mix(in srgb,var(--surface),var(--ink) 5%) 10px 20px)"></div></sc-if>
               <div style="padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px">
                 <sc-if value="{{ p.hasRel }}" hint-placeholder-val="{{ true }}"><span style="font:600 11px var(--font);letter-spacing:.05em;text-transform:uppercase;color:var(--accentInk)">{{ p.rel }}</span></sc-if>
                 <span style="font:var(--wh3) 15px/1.3 var(--font);color:var(--ink)">{{ p.name }}</span>
               </div>
-            </button>
+            </button><div style="position:absolute;left:0;right:0;top:0;aspect-ratio:4/5;z-index:3;pointer-events:none"><sc-if value="{{ p.sl.many }}" hint-placeholder-val="{{ false }}"><button onClick="{{ p.sl.prev }}" aria-label="{{ L.prevImg }}" style="pointer-events:auto;position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 1px 4px rgba(16,24,32,.18);display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;padding:0;inset-inline-start:8px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{ cvS }}"><path d="M15 6l-6 6 6 6"></path></svg></button><button onClick="{{ p.sl.next }}" aria-label="{{ L.nextImg }}" style="pointer-events:auto;position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 1px 4px rgba(16,24,32,.18);display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;padding:0;inset-inline-end:8px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{ cvE }}"><path d="M15 6l-6 6 6 6"></path></svg></button></sc-if><sc-if value="{{ edOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ p.sl.edit }}" style="pointer-events:auto;position:absolute;top:8px;left:8px;height:30px;padding:0 10px;border:0;border-radius:8px;background:#1D2327;color:#fff;font:600 12px Heebo,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)">✎ {{ p.sl.editLbl }}</button></sc-if></div></div>
           </sc-for>
         </section>
       </sc-for>
@@ -970,6 +971,40 @@ button{cursor:pointer}
         </div>
       </aside>
     </sc-if>
+    <sc-if value="{{ edSlotOn }}" hint-placeholder-val="{{ false }}">
+      <div dir="rtl" style="position:fixed;inset:0;z-index:430;background:rgba(20,26,30,.45);display:flex;align-items:center;justify-content:center;padding:16px">
+        <div role="dialog" aria-label="{{ edSlotLabel }}" style="width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 24px 60px rgba(0,0,0,.25);font-family:Heebo,sans-serif;color:#1D2327">
+          <div style="display:flex;flex-direction:column;gap:2px"><strong style="font:700 18px Heebo">עריכת תמונות</strong><span style="font:400 13px Heebo;color:#5B6770">{{ edSlotLabel }} · {{ edSlotCount }} תמונות</span></div>
+          <sc-if value="{{ edSlotEmpty }}" hint-placeholder-val="{{ false }}"><span style="font:400 14px Heebo;color:#5B6770;padding:8px 0">אין תמונות. העלה אחת או יותר.</span></sc-if>
+          <sc-for list="{{ edSlotItems }}" as="it" hint-placeholder-count="2">
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #EEF0F2">
+              <span style="font:600 12px Heebo;color:#5B6770;width:16px;text-align:center">{{ it.n }}</span>
+              <span style="flex:0 0 56px;width:56px;height:70px;border-radius:6px;border:1px solid #E2E6E9;background:#fff center / contain no-repeat url({{ it.thumb }})"></span>
+              <span style="flex:1;min-width:0;font:400 12px/1.4 Heebo;color:#5B6770;overflow-wrap:anywhere">{{ it.name }}</span>
+              <button onClick="{{ it.up }}" aria-label="הזזה מוקדם יותר" style="width:30px;height:30px;border:1px solid #E2E6E9;border-radius:8px;background:#fff;cursor:pointer;opacity:{{ it.upOp }}">↑</button>
+              <button onClick="{{ it.down }}" aria-label="הזזה מאוחר יותר" style="width:30px;height:30px;border:1px solid #E2E6E9;border-radius:8px;background:#fff;cursor:pointer;opacity:{{ it.downOp }}">↓</button>
+              <label style="height:30px;padding:0 10px;border:1px solid #006197;border-radius:8px;background:#fff;color:#006197;font:600 12px Heebo;cursor:pointer;display:inline-flex;align-items:center">החלף<input type="file" accept="image/*" onChange="{{ it.onFile }}" style="display:none"></label>
+              <button onClick="{{ it.del }}" aria-label="הסרה" style="width:30px;height:30px;border:0;background:transparent;color:#B42318;font:600 18px Heebo;cursor:pointer">×</button>
+            </div>
+          </sc-for>
+          <label style="align-self:flex-start;height:40px;padding:0 14px;border:1px dashed #006197;border-radius:8px;background:#F4F8FB;color:#006197;font:600 14px Heebo;cursor:pointer;display:inline-flex;align-items:center">+ הוספת תמונות<input type="file" accept="image/*" multiple="{{ true }}" onChange="{{ edSlotOnAdd }}" style="display:none"></label>
+          <sc-if value="{{ edSlotMany }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:10px;background:#F4F6F7">
+              <label style="display:flex;align-items:center;gap:8px;font:600 14px Heebo;cursor:pointer"><input type="checkbox" checked="{{ edSlotAuto }}" onChange="{{ edSlotToggleAuto }}" style="width:18px;height:18px;accent-color:#006197">החלפה אוטומטית עם פייד</label>
+              <sc-if value="{{ edSlotAuto }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;gap:12px;flex-wrap:wrap">
+                  <label style="display:flex;align-items:center;gap:6px;font:500 13px Heebo">כל<input type="number" min="0.5" step="0.5" value="{{ edSlotEvery }}" onChange="{{ edSlotSetEvery }}" style="width:70px;height:34px;padding:0 8px;border:1px solid #E2E6E9;border-radius:8px;font:500 14px Heebo">שניות</label>
+                  <label style="display:flex;align-items:center;gap:6px;font:500 13px Heebo">משך הפייד<input type="number" min="0" step="0.1" value="{{ edSlotFade }}" onChange="{{ edSlotSetFade }}" style="width:70px;height:34px;padding:0 8px;border:1px solid #E2E6E9;border-radius:8px;font:500 14px Heebo">שניות</label>
+                </div>
+              </sc-if>
+              <span style="font:400 12px Heebo;color:#5B6770">בכל מקרה יופיעו חיצים בצדדים. בלחיצה על חץ ההחלפה האוטומטית נעצרת.</span>
+            </div>
+          </sc-if>
+          <span style="font:400 12px/1.5 Heebo;color:#5B6770">השינוי יוצג אצלך מיד, ובאתר רק אחרי שהבקשה תישלח ותיבדק.</span>
+          <div style="display:flex;gap:8px"><button onClick="{{ edSlotSave }}" style="flex:1;height:44px;border:0;border-radius:8px;background:#006197;color:#fff;font:600 15px Heebo;cursor:pointer">הוספה לבקשה</button><button onClick="{{ edSlotCancel }}" style="height:44px;padding:0 16px;border:1px solid #E2E6E9;border-radius:8px;background:#fff;color:#1D2327;font:500 15px Heebo;cursor:pointer">ביטול</button></div>
+        </div>
+      </div>
+    </sc-if>
     <sc-if value="{{ edDlgOn }}" hint-placeholder-val="{{ false }}">
       <div dir="rtl" style="position:fixed;inset:0;z-index:420;background:rgba(20,26,30,.45);display:flex;align-items:center;justify-content:center;padding:20px">
         <div role="dialog" aria-label="{{ edDlgLabel }}" style="width:min(520px,100%);background:#fff;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 60px rgba(0,0,0,.25);font-family:Heebo,sans-serif;color:#1D2327">
@@ -1014,8 +1049,14 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v016';
+const APP_VER = 'v017';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
+// Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
+// id -> { imgs:[...], auto:bool, every:ms, fade:ms }
+// ids: home:industrial | home:medical | family-card:<family> | product-card:<product> | gallery:<product>|<size or option json>
+const SLOTS = {};
+const SLOT_DEF = { card:{ auto:true, every:FAM_MS, fade:600 }, cover:{ auto:true, every:3000, fade:900 }, gallery:{ auto:false, every:3000, fade:600 } };
+const cardGalOf = p => ((p.combos ? p.combos[0].gal : p.gallery) || (p.img ? [p.img] : [])).filter(x => !/medical/.test(x));
 const KEY = 'medikup-proto-v1';
 const EDIT_KEY = 'medikup-edits-v1';
 const DEF_THEME = { primary:'#006197', accent:'#00AEA9', ink:'#1D2327', muted:'#5B6770', bg:'#FFFFFF', surface:'#F4F6F7', line:'#E2E6E9', font:'Heebo', wH1:800, wH2:700, wH3:600, radius:16, btn:'rounded', shadow:'soft', density:'regular' };
@@ -1195,13 +1236,14 @@ class Component extends DCLogic {
     this.pScrollRef = el => { const fresh = el && el !== this._ps; this._ps = el; if (fresh) requestAnimationFrame(() => this.pScrollTo(false)); };
     this.pEl = () => { const l = document.querySelectorAll('[data-pscroll]'); for (const e of l) if (e.isConnected && e.offsetWidth) return e; return null; };
     this.pScrollTo = smooth => { const el = this.pEl(); if (!el || !el.children.length) return; const i = this._pc ? this._pc.idx : 0; const step = el.children[0].offsetWidth + 20; const max = el.scrollWidth - el.clientWidth; const rtl = getComputedStyle(el).direction === 'rtl'; this._pLock = true; el.scrollTo({ left:(rtl ? -1 : 1) * Math.min(max, i * step), behavior:smooth ? 'smooth' : 'auto' }); clearTimeout(this._pLockT); this._pLockT = setTimeout(() => { this._pLock = false; }, smooth ? 600 : 80); };
-    this.pOnScroll = ev => { const tgt = ev && ev.currentTarget; if (this._pLock) return; clearTimeout(this._pT); this._pT = setTimeout(() => { const el = (tgt && tgt.isConnected) ? tgt : this.pEl(); if (!el || !el.children.length) return; const r = this.state.route; const pc = this._pc || { n:0 }; const vs = (PRODUCTS[r.id] || {}).variants || []; const step = el.children[0].offsetWidth + 20; const x = Math.abs(el.scrollLeft); const max = el.scrollWidth - el.clientWidth; const i = x >= max - 2 ? pc.n - 1 : Math.max(0, Math.min(pc.n - 1, Math.round(x / step))); if (pc.mode === 'gal') { if (i !== pc.idx) { this._pSwipe = true; this.setState({ gal:{ id:pc.gid, i } }); } return; } const v = vs[i]; const curSku = r.v || (vs[0] && vs[0].sku); if (v && v.sku !== curSku) { this._pSwipe = true; const nr = { ...r, v:v.sku }; this.setState({ route:nr, thumb:0 }); try { history.replaceState(null, '', '#' + (this.state.site ? 'site' : '') + this.routeHash(nr)); } catch (e) {} } }, 120); };
+    this.pOnScroll = ev => { const tgt = ev && ev.currentTarget; if (this._pLock) return; clearTimeout(this._pT); this._pT = setTimeout(() => { const el = (tgt && tgt.isConnected) ? tgt : this.pEl(); if (!el || !el.children.length) return; const r = this.state.route; const pc = this._pc || { n:0 }; const vs = (PRODUCTS[r.id] || {}).variants || []; const step = el.children[0].offsetWidth + 20; const x = Math.abs(el.scrollLeft); const max = el.scrollWidth - el.clientWidth; const i = x >= max - 2 ? pc.n - 1 : Math.max(0, Math.min(pc.n - 1, Math.round(x / step))); if (pc.mode === 'fade') return; if (pc.mode === 'gal') { if (i !== pc.idx) { this._pSwipe = true; this.setState({ gal:{ id:pc.gid, i } }); } return; } const v = vs[i]; const curSku = r.v || (vs[0] && vs[0].sku); if (v && v.sku !== curSku) { this._pSwipe = true; const nr = { ...r, v:v.sku }; this.setState({ route:nr, thumb:0 }); try { history.replaceState(null, '', '#' + (this.state.site ? 'site' : '') + this.routeHash(nr)); } catch (e) {} } }, 120); };
     this.canvasRef = el => {
       if (el === this._cv) return;
       if (this._ro) this._ro.disconnect();
       this._cv = el;
       if (el) { this._ro = new ResizeObserver(() => this.setState({ cw: el.clientWidth })); this._ro.observe(el); }
     };
+    this._t0 = Date.now(); this._clk = new Set(); this._slots = {};
     this.state = {
       draft: saved?.draft || defConfig(), published: saved?.published || defConfig(),
       hotspots: saved?.hotspots || clone(DEF_HOTSPOTS),
@@ -1230,23 +1272,25 @@ class Component extends DCLogic {
     this._onKey = e => { if (e.key === 'Escape') this.setState({ pop: null, menu: false, quote: null, importOpen: false, shareOpen: false, lb: null }); };
     this._onRes = () => this.forceUpdate();
     this._reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this._famT = setInterval(() => {
-      const s = this.state, r = s.route || {};
-      if (!(r.page === 'home' || r.page === 'family') || (r.page === 'family' && r.id === 'rav-ta' && s.famTab !== 'products') || document.hidden || this._reduce) return;
-      this.setState({ famTick:(s.famTick || 0) + 1 });
-    }, FAM_MS);
+    // one clock for every auto-rotating image slot; re-renders only when some slot's index changes
+    this._clkT = setInterval(() => {
+      if (document.hidden || this._reduce || !this._clk || !this._clk.size) return;
+      const now = Date.now(), key = [...this._clk].map(e => Math.floor((now - this._t0) / e)).join();
+      if (key !== this._clkKey) { this._clkKey = key; this.setState({ now }); }
+    }, 100);
     try { const pw = sessionStorage.getItem(EDIT_KEY + '-pw'); if (pw && this.state.edGate) this.setState({ edPw:pw }, () => this.edAuth()); } catch (e) {}
     window.addEventListener('keydown', this._onKey);
     window.addEventListener('resize', this._onRes);
   }
-  componentWillUnmount() { clearInterval(this._famT); window.removeEventListener('keydown', this._onKey); window.removeEventListener('resize', this._onRes); if (this._ro) this._ro.disconnect(); }
+  componentWillUnmount() { clearInterval(this._clkT); window.removeEventListener('keydown', this._onKey); window.removeEventListener('resize', this._onRes); if (this._ro) this._ro.disconnect(); }
   persist(patch) {
     const s = { ...this.state, ...patch };
     try { localStorage.setItem(KEY, JSON.stringify({ btn8: true, draft: s.draft, published: s.published, hotspots: s.hotspots, device: s.device })); } catch (e) {}
   }
   commit(draft) { this.hist.push(this.state.draft); if (this.hist.length > 80) this.hist.shift(); this.setState({ draft }); this.persist({ draft }); }
   go(route) {
-    this.setState({ route, menu: false, pop: null, thumb: 0, copied: false, gal: null, galPause: null, famTick: 0 });
+    this._t0 = Date.now();
+    this.setState({ route, menu: false, pop: null, thumb: 0, copied: false, gal: null, galPause: null, slotIdx: {}, now: this._t0 });
     try { history.replaceState(null, '', '#' + (this.state.site ? 'site' : '') + this.routeHash(route)); } catch (e) {}
     const top = () => { if (this._cv) this._cv.scrollTop = 0; window.scrollTo(0, 0); if (document.scrollingElement) document.scrollingElement.scrollTop = 0; };
     top(); requestAnimationFrame(top);
@@ -1281,7 +1325,7 @@ class Component extends DCLogic {
   // ---------- Edit mode (?edit): collects change requests, sends them to /api/edits for Claude to review ----------
   edList() { return this.state.edits || []; }
   edFind(type, target) { return this.edList().find(e => e.type === type && e.target === target); }
-  edSave(list) { this.setState({ edits:list }); try { localStorage.setItem(EDIT_KEY, JSON.stringify(list.filter(e => !e.img))); } catch (e) {} }
+  edSave(list) { this.setState({ edits:list }); try { localStorage.setItem(EDIT_KEY, JSON.stringify(list.filter(e => !e.img && !(e.items || []).some(it => it.img)))); } catch (e) {} }
   edPut(e) { this.edSave(this.edList().filter(x => !(x.type === e.type && x.target === e.target)).concat([{ ...e, page:location.hash }])); }
   edDel(type, target) { this.edSave(this.edList().filter(x => !(x.type === type && x.target === target))); }
   async edAuth() {
@@ -1291,6 +1335,48 @@ class Component extends DCLogic {
     if (st === 200) { try { sessionStorage.setItem(EDIT_KEY + '-pw', pw); } catch (e) {} this.setState({ edit:true, edGate:false, edOffline:false, edBusy:false }); }
     else if (st === 401) this.setState({ edGateErr:'סיסמה שגויה.', edBusy:false });
     else this.setState({ edit:true, edGate:false, edOffline:true, edOffCode:st, edBusy:false }); // server not configured yet: edit locally, sending disabled
+  }
+  // Resolve an image slot: SLOTS override > defaults; in edit mode a pending 'slot' edit previews live.
+  slot(id, kind, defImgs, label) {
+    const s = this.state, d = SLOT_DEF[kind], o = SLOTS[id] || {}, pend = s.edit ? this.edFind('slot', id) : null;
+    const imgs = (pend ? pend.items.map(it => it.src || it.thumbUrl) : (o.imgs || defImgs || [])).filter(Boolean);
+    const cfg = pend ? { auto:pend.auto, every:pend.every, fade:pend.fade } : { auto:o.auto ?? d.auto, every:o.every || d.every, fade:o.fade ?? d.fade };
+    const n = imgs.length, man = (s.slotIdx || {})[id], auto = cfg.auto && n > 1 && !this._reduce;
+    if (auto && man == null) this._clk.add(cfg.every);
+    const t = Math.max(0, (s.now || this._t0) - this._t0);
+    const i = !n ? 0 : man != null ? ((man % n) + n) % n : auto ? Math.floor(t / cfg.every) % n : 0;
+    this._slots[id] = { kind, label, imgs, cfg };
+    const stop = e => { if (e) { e.stopPropagation(); e.preventDefault(); } };
+    const set = j => e => { stop(e); this.setState({ slotIdx:{ ...(this.state.slotIdx || {}), [id]:((j % n) + n) % n } }); };
+    return { id, imgs, n, i, many:n > 1, has:n > 0, none:!n, fade:cfg.fade, cfg, auto, overridden:!!(pend || SLOTS[id]),
+      layers:imgs.map((src, j) => ({ src, op:j === i ? 1 : 0, fd:cfg.fade })),
+      prev:set(i - 1), next:set(i + 1), editLbl:n ? 'תמונות' : 'העלאת תמונות', edit:e => { stop(e); this.edOpenSlot(id); } };
+  }
+  edProcess(file, cb) {
+    if (!file) return;
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, 2000 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      let data = c.toDataURL('image/webp', .9); if (!data.startsWith('data:image/webp')) data = c.toDataURL('image/png');
+      c.toBlob(b => cb({ img:data, thumbUrl:b ? URL.createObjectURL(b) : '', fileName:file.name }), 'image/webp', .85);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); alert('לא הצלחתי לקרוא את הקובץ: ' + file.name); };
+    img.src = url;
+  }
+  edOpenSlot(id) {
+    const x = this._slots[id]; if (!x) return;
+    const p = this.edFind('slot', id);
+    this.setState({ edSlot:{ id, label:x.label, items:p ? p.items.map(it => ({ ...it })) : x.imgs.map(src => ({ src })), auto:p ? p.auto : x.cfg.auto, every:String((p ? p.every : x.cfg.every) / 1000), fade:String((p ? p.fade : x.cfg.fade) / 1000) } });
+  }
+  edSlotSet(fn) { this.setState(st => st.edSlot ? { edSlot:fn({ ...st.edSlot, items:st.edSlot.items.slice() }) } : null); }
+  edSlotAdd(files) { [...(files || [])].forEach(f => this.edProcess(f, r => this.edSlotSet(x => ({ ...x, items:x.items.concat([r]) })))); }
+  edSlotSave() {
+    const x = this.state.edSlot; if (!x) return;
+    const every = Math.max(.5, parseFloat(x.every) || 3), fade = Math.min(every, Math.max(0, parseFloat(x.fade) || 0));
+    this.edPut({ type:'slot', target:x.id, label:x.label, items:x.items, auto:!!x.auto, every:Math.round(every * 1000), fade:Math.round(fade * 1000) });
+    this.setState({ edSlot:null });
   }
   edImage(file, meta) {
     if (!file) return;
@@ -1308,7 +1394,8 @@ class Component extends DCLogic {
   async edSend() {
     const list = this.edList(), note = this.state.edNote || '';
     if (!list.length && !note.trim()) return;
-    const images = [], changes = list.map(e => { const { img, thumbUrl, ...rest } = e; if (img) { const name = 'img-' + (images.length + 1) + (img.startsWith('data:image/webp') ? '.webp' : '.png'); images.push({ name, data:img.split(',')[1] }); return { ...rest, file:name }; } return rest; });
+    const images = [], pack = img => { const name = 'img-' + (images.length + 1) + (img.startsWith('data:image/webp') ? '.webp' : '.png'); images.push({ name, data:img.split(',')[1] }); return name; };
+    const changes = list.map(e => { if (e.type === 'slot') return { ...e, items:e.items.map(it => it.img ? { file:pack(it.img), fileName:it.fileName } : { src:it.src }) }; const { img, thumbUrl, ...rest } = e; if (img) { const name = 'img-' + (images.length + 1) + (img.startsWith('data:image/webp') ? '.webp' : '.png'); images.push({ name, data:img.split(',')[1] }); return { ...rest, file:name }; } return rest; });
     if (images.reduce((a, i) => a + i.data.length, 0) > 3.9 * 1024 * 1024) { this.setState({ edMsg:{ ok:false, text:'הבקשה כבדה מדי (מעל 4MB). שלח קודם חלק מהתמונות, ואת השאר בבקשה נוספת.' } }); return; }
     let pw = ''; try { pw = sessionStorage.getItem(EDIT_KEY + '-pw') || ''; } catch (e) {}
     this.setState({ edBusy:true, edMsg:null });
@@ -1329,15 +1416,17 @@ class Component extends DCLogic {
     const adds = (target, label) => { const mine = this.edList().filter(e => e.type === 'add' && e.target.startsWith(target + '#'));
       return mine.map(e => ({ label:'תמונה חדשה', thumb:e.thumbUrl, hasThumb:true, sub:e.fileName, pend:true, file:false, btns:[{ label:'הסר', go:() => this.edDel('add', e.target) }] }))
         .concat([{ label, thumb:'', hasThumb:false, sub:'קובץ תמונה (PNG/JPG/WebP). Claude יקטין וימיר אותו.', pend:false, file:true, fileLabel:'העלאת תמונה', onFile:e => { this.edImage(e.target.files[0], { type:'add', target:target + '#' + Date.now(), label }); e.target.value = ''; }, btns:[] }]); };
+    const slotRow = (id, label) => { const x = this._slots[id], p = this.edFind('slot', id); return { label, thumb:x && x.imgs[0] ? x.imgs[0] : '', hasThumb:!!(x && x.imgs[0]), sub:x ? x.imgs.length + ' תמונות' + (x.imgs.length > 1 ? (x.cfg.auto ? ' · מתחלפות כל ' + x.cfg.every / 1000 + ' ש׳' : ' · ידני, עם חיצים') : '') : '', pend:!!p, file:false,
+      btns:[{ label:'עריכת תמונות', go:() => this.edOpenSlot(id) }].concat(p ? [{ label:'ביטול', go:() => this.edDel('slot', id) }] : []) }; };
     const groups = [];
-    if (R.page === 'home') groups.push({ title:'דף הבית', rows:[txt('ui:heroTitle', 'כותרת ראשית', { he:UI.he.heroTitle, en:UI.en.heroTitle }), txt('ui:heroSub', 'תת-כותרת', { he:UI.he.heroSub, en:UI.en.heroSub })] });
+    if (R.page === 'home') groups.push({ title:'דף הבית', rows:[txt('ui:heroTitle', 'כותרת ראשית', { he:UI.he.heroTitle, en:UI.en.heroTitle }), txt('ui:heroSub', 'תת-כותרת', { he:UI.he.heroSub, en:UI.en.heroSub })] }, { title:'כיסויי קטלוגים', rows:[slotRow('home:industrial', 'קטלוג תעשייה'), slotRow('home:medical', 'קטלוג רפואה')] });
     if (R.page === 'industrial') FAMILIES.forEach(f => groups.push({ title:he(f.name), rows:[hide('family:' + f.id, 'משפחה: ' + he(f.name)), txt('family:' + f.id + ':name', 'שם', f.name), txt('family:' + f.id + ':sub', 'תיאור', f.sub)]
-      .concat(f.id === 'rav-ta' || f.img ? [image(f.id === 'rav-ta' ? 'assets/tiltbin-cover-v3.webp' : f.img, 'תמונת כרטיס')] : adds('family:' + f.id + ':cover', 'תמונת כרטיס (אין כרגע)')) }));
+      .concat([slotRow('family-card:' + f.id, 'תמונות הכרטיס')]) }));
     if (R.page === 'family' && famOf(R.id)) {
       const f = famOf(R.id);
       groups.push({ title:'משפחה', rows:[hide('family:' + f.id, 'משפחה: ' + he(f.name)), txt('family:' + f.id + ':name', 'שם', f.name), txt('family:' + f.id + ':sub', 'תיאור', f.sub)] });
       const ps = Object.values(PRODUCTS).filter(p => p.fam === f.id);
-      const rows = []; ps.forEach(p => { if (p.variants) p.variants.forEach(v => rows.push(hide('product:' + p.id + ':' + v.sku, 'גודל: ' + he(v.name)))); else rows.push(hide('product:' + p.id, 'מוצר: ' + he(p.name))); });
+      const rows = []; ps.forEach(p => { if (p.variants) p.variants.forEach(v => rows.push(hide('product:' + p.id + ':' + v.sku, 'גודל: ' + he(v.name)))); else rows.push(hide('product:' + p.id, 'מוצר: ' + he(p.name))); if (this._slots['product-card:' + p.id]) rows.push(slotRow('product-card:' + p.id, 'תמונות הכרטיס: ' + he(p.name))); });
       if (rows.length) groups.push({ title:'מוצרים', rows });
     }
     const c = this._eCtx;
@@ -1345,8 +1434,7 @@ class Component extends DCLogic {
       const { p, cur, pgal, gi, gid } = c, base = 'product:' + p.id + (cur ? ':' + cur.sku : '');
       groups.push({ title:'מוצר', rows:[hide(base, (cur ? 'גודל: ' : 'מוצר: ') + he(cur ? cur.name : p.name)), txt(base + ':name', 'שם', cur ? cur.name : p.name),
         txt(base + ':desc', 'תיאור', cur && cur.descHe ? { he:cur.descHe, en:(p.desc || {}).en } : p.desc), txt('product:' + p.id + ':color', 'צבע', p.color)] });
-      const gal = (pgal || (p.img ? [p.img] : [])).map((src, j) => image(src, 'תמונה ' + (j + 1) + (j === gi ? ' (מוצגת עכשיו)' : '')));
-      groups.push({ title:'תמונות', rows:gal.concat(adds('gallery:' + gid, 'הוספת תמונה לגלריה הזו')) });
+      groups.push({ title:'תמונות', rows:[slotRow('gallery:' + gid, 'הגלריה המוצגת')] });
       if (!cur && p.galKeys) groups.push({ title:'כיתובים (משותפים לכל ה' + he(famOf(p.fam).name) + ')', rows:p.galKeys.map(k => txt('caption:' + p.capKey + ':' + k, 'כיתוב "' + ({ empty:'ריק', industrial:'תעשייתי', hitech:'הייטקי' }[k] || k) + '"', p.galCap[k])) });
       if (cur && cur.galKeys) groups.push({ title:'כיתובים (משותפים לכל הגדלים)', rows:cur.galKeys.map(k => txt('caption:' + k, 'כיתוב "' + ({ empty:'ריק', industrial:'תעשייתי', hitech:'הייטקי' }[k] || k) + '"', GAL_CAP[k])) });
       if ((p.features || []).length) groups.push({ title:'מאפיינים עיקריים', rows:p.features.flatMap((ft, i) => [txt('product:' + p.id + ':feature:' + i + ':title', 'כותרת ' + (i + 1), ft.title), txt('product:' + p.id + ':feature:' + i + ':body', 'טקסט ' + (i + 1), ft.body)]) });
@@ -1361,9 +1449,18 @@ class Component extends DCLogic {
       edClose:() => this.setState({ edPanel:false, edTray:false }),
       edExit:() => { this.setState({ edit:false, edPanel:false, edTray:false }); try { sessionStorage.removeItem(EDIT_KEY + '-pw'); history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} },
       edGroups:groups, edHasGroups:groups.length > 0,
-      edItems:list.map(e => ({ kind:kind[e.type] || e.type, label:e.label || e.target, sub:e.type === 'text' ? short(e.he || e.en) : e.fileName || '', thumb:e.thumbUrl || '', hasThumb:!!e.img, del:() => this.edDel(e.type, e.target) })),
+      edItems:list.map(e => e.type === 'slot' ? { kind:'תמונות', label:e.label || e.target, sub:e.items.length + ' תמונות' + (e.items.filter(it => it.img).length ? ' (' + e.items.filter(it => it.img).length + ' חדשות)' : '') + (e.items.length > 1 ? (e.auto ? ' · כל ' + e.every / 1000 + ' ש׳, פייד ' + e.fade / 1000 + ' ש׳' : ' · ידני') : ''), thumb:e.items[0] ? e.items[0].thumbUrl || e.items[0].src : '', hasThumb:!!e.items[0], del:() => this.edDel('slot', e.target) } : { kind:kind[e.type] || e.type, label:e.label || e.target, sub:e.type === 'text' ? short(e.he || e.en) : e.fileName || '', thumb:e.thumbUrl || '', hasThumb:!!e.img, del:() => this.edDel(e.type, e.target) }),
+      edHasImgs:list.some(e => e.img || (e.items || []).some(it => it.img)),
       edEmpty:!list.length, edNote:s.edNote || '', edNoteSet:e => this.setState({ edNote:e.target.value }), edSend:() => this.edSend(),
-      edHasImgs:list.some(e => e.img), edMsgOn:!!s.edMsg, edMsgText:s.edMsg ? s.edMsg.text : '', edMsgBg:s.edMsg && s.edMsg.ok ? '#E8F6EF' : '#FFF1F0', edMsgFg:s.edMsg && s.edMsg.ok ? '#0A6B4A' : '#B42318',
+      edMsgOn:!!s.edMsg, edMsgText:s.edMsg ? s.edMsg.text : '', edMsgBg:s.edMsg && s.edMsg.ok ? '#E8F6EF' : '#FFF1F0', edMsgFg:s.edMsg && s.edMsg.ok ? '#0A6B4A' : '#B42318',
+      ...(() => { const x = s.edSlot; if (!x) return { edSlotOn:false, edSlotItems:[] }; const n = x.items.length, mv = (j, k) => () => this.edSlotSet(y => { const it = y.items; if (j + k < 0 || j + k >= it.length) return y; [it[j], it[j + k]] = [it[j + k], it[j]]; return y; });
+        return { edSlotOn:true, edSlotLabel:x.label, edSlotCount:n, edSlotEmpty:!n, edSlotMany:n > 1, edSlotAuto:!!x.auto, edSlotEvery:x.every, edSlotFade:x.fade,
+          edSlotItems:x.items.map((it, j) => ({ n:j + 1, thumb:it.thumbUrl || it.src, isNew:!!it.img, name:it.img ? 'חדשה · ' + it.fileName : it.src.split('/').pop(), up:mv(j, -1), down:mv(j, 1), upOp:j ? 1 : .3, downOp:j < n - 1 ? 1 : .3, del:() => this.edSlotSet(y => { y.items.splice(j, 1); return y; }),
+            onFile:e => { const f = e.target.files[0]; e.target.value = ''; this.edProcess(f, r => this.edSlotSet(y => { y.items[j] = r; return y; })); } })),
+          edSlotOnAdd:e => { const fs = [...e.target.files]; e.target.value = ''; this.edSlotAdd(fs); },
+          edSlotToggleAuto:() => this.edSlotSet(y => ({ ...y, auto:!y.auto })), edSlotSetEvery:e => { const v = e.target.value; this.edSlotSet(y => ({ ...y, every:v })); }, edSlotSetFade:e => { const v = e.target.value; this.edSlotSet(y => ({ ...y, fade:v })); },
+          edSlotSave:() => this.edSlotSave(), edSlotCancel:() => this.setState({ edSlot:null }) }; })(),
+      cvS:this.lang === 'he' ? 'scaleX(-1)' : 'none', cvE:this.lang === 'he' ? 'none' : 'scaleX(-1)',
       edDlgOn:!!d, edDlgLabel:d ? d.label : '', edDlgHe:d ? d.he : '', edDlgEn:d ? d.en : '',
       edDlgSetHe:e => this.setState({ edDlg:{ ...s.edDlg, he:e.target.value } }), edDlgSetEn:e => this.setState({ edDlg:{ ...s.edDlg, en:e.target.value } }),
       edDlgCancel:() => this.setState({ edDlg:null }),
@@ -1372,7 +1469,7 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    this._eCtx = null;
+    this._eCtx = null; this._clk = new Set(); this._slots = {};
     const s = this.state, cfg = this.cfg, lang = this.lang, L = UI[lang], dev = DEVICES[this.device], R = s.route;
     const pageFlag = { industrial:'industrial', family:'industrial', product:'industrial', project:'projects', medical:'medical', demo:'demo' }[R.page];
     let blocked = pageFlag && !this.vis(pageFlag);
@@ -1422,7 +1519,8 @@ class Component extends DCLogic {
     // families
     const famCount = f => Object.values(PRODUCTS).filter(p => p.fam === f.id).length;
     const families = FAMILIES.map(f => { const c = famCount(f); const pending = f.id !== 'rav-ta' && f.id !== 'picking';
-      return { name:this.tr(f.name), media:f.media, img:f.id === 'rav-ta' ? 'assets/tiltbin-cover-v3.webp' : (f.img || null), count: f.id === 'rav-ta' ? `6 ${L.sizes} · ${L.sku} 2020–2090` : c ? `${c} ${L.products}` : '', pending, go:go(f.direct ? { page:'product', id:f.direct } : { page:'family', id:f.id }) }; });
+      const sl = this.slot('family-card:' + f.id, 'card', [f.id === 'rav-ta' ? 'assets/tiltbin-cover-v3.webp' : f.img], 'כרטיס משפחה: ' + this.tr(f.name));
+      return { sl, layers:sl.layers, name:this.tr(f.name), media:sl.has ? '' : f.media, img:sl.imgs[0] || null, count: f.id === 'rav-ta' ? `6 ${L.sizes} · ${L.sku} 2020–2090` : c ? `${c} ${L.products}` : '', pending, go:go(f.direct ? { page:'product', id:f.direct } : { page:'family', id:f.id }) }; });
     const q = s.query.trim().toLowerCase();
     const results = [];
     if (q) {
@@ -1438,8 +1536,7 @@ class Component extends DCLogic {
       const f = famOf(R.id) || FAMILIES[0];
       fam.name = this.tr(f.name); fam.sub = this.tr(f.sub);
       const items = Object.values(PRODUCTS).filter(p => p.fam === f.id);
-      const cardGal = p => ((p.combos ? p.combos[0].gal : p.gallery) || (p.img ? [p.img] : [])).filter(x => !/medical/.test(x));
-      const card = p => ({ layers:cardGal(p).map((src, j, a) => ({ src, op:j === (s.famTick || 0) % a.length ? 1 : 0 })), img:p.img || '', hasImg:!!p.img, noImg:!p.img, name:this.tr(p.name), sub:p.variants ? `${p.variants.length} ${L.sizes}` : '', pending:!!p.pending, go:go({ page:'product', id:p.id }) });
+      const card = p => { const sl = this.slot('product-card:' + p.id, 'card', cardGalOf(p), 'כרטיס: ' + this.tr(p.name)); return { sl, layers:sl.layers, img:sl.imgs[0] || '', hasImg:sl.has, noImg:sl.none, name:this.tr(p.name), sub:p.variants ? `${p.variants.length} ${L.sizes}` : '', pending:!!p.pending, go:go({ page:'product', id:p.id }) }; };
       if (f.id === 'rav-ta') {
         const sc = 150 / 354;
         fam.hasLineup = true;
@@ -1465,22 +1562,26 @@ class Component extends DCLogic {
       prod.desc = cur && cur.descHe && lang === 'he' ? cur.descHe : p.desc ? this.tr(p.desc) : (lang === 'he' ? 'מק״ט, מידות, תמונות ותיאור ממתינים לנתוני MEDIKUP.' : 'SKU, dimensions, photos and description are awaiting MEDIKUP product data.');
       prod.descFallback = lang === 'he' && p.desc && !p.desc.he;
       prod.hasVariants = vs.length > 0; prod.carousel = vs.length > 1; prod.single = !prod.carousel; prod.slides = vs.map((v, i) => ({ zoom:() => this.setState({ lb:{ src:v.img, alt:this.tr(v.name) } }), src:v.img, alt:this.tr(v.name), ol:'none', snap:i === vs.length - 1 ? 'end' : 'start' }));
-      const cmb = p.combos ? this.comboOf(p) : null, pgal = cmb ? cmb.gal : (cur && cur.gal) || p.gallery, gid = p.id + (cmb ? '|' + JSON.stringify(cmb.sel) : cur ? '|' + cur.sku : '');
+      let cmb = p.combos ? this.comboOf(p) : null, pgal = cmb ? cmb.gal : (cur && cur.gal) || p.gallery, gid = p.id + (cmb ? '|' + JSON.stringify(cmb.sel) : cur ? '|' + cur.sku : '');
       prod.opts = cmb ? p.opts.map(o => ({ label:this.tr(o.label), vals:o.vals.map(ov => { const on = cmb.sel[o.k] === ov.v; const ok = p.combos.some(c => c.sel[o.k] === ov.v && Object.keys(c.sel).every(k => k === o.k || c.sel[k] === cmb.sel[k])); return { label:this.tr(ov.label), on, bg:on ? 'var(--primary)' : 'var(--bg)', fg:on ? '#fff' : (ok ? 'var(--ink)' : 'var(--muted)'), bd:on ? 'var(--primary)' : 'var(--line)', bs:ok || on ? 'solid' : 'dashed', go:() => this.pickOpt(p, o.k, ov.v) }; }) })) : [];
       prod.hasOpts = prod.opts.length > 0;
-      const gi = pgal && s.gal && s.gal.id === gid ? Math.min(s.gal.i, pgal.length - 1) : 0;
+      const gsl = this.slot('gallery:' + gid, 'gallery', pgal || (p.img ? [p.img] : []), 'גלריה: ' + (cur ? this.tr(cur.name) : this.tr(p.name)) + (cmb ? ' (' + Object.values(cmb.sel).join(' · ') + ')' : ''));
+      if (gsl.overridden) pgal = gsl.imgs.length ? gsl.imgs : null;
+      const gi = pgal && s.gal && s.gal.id === gid ? Math.min(s.gal.i, pgal.length - 1) : pgal && gsl.auto ? gsl.i : 0;
+      prod.gEdit = gsl.edit; prod.gEditLbl = gsl.editLbl;
       this._eCtx = { p, cur, pgal, gi, gid };
       prod.gal = (pgal || []).length > 1 ? pgal.map((src, i) => ({ src, on:i === gi, bd:i === gi ? 'var(--primary)' : 'var(--line)', aria:this.tr(p.name) + ' ' + (i + 1), go:() => this.setState({ gal:{ id:gid, i } }) })) : [];
       prod.hasGal = prod.gal.length > 0;
       const galMode = !!(pgal && pgal.length > 1);
-      if (cur && cur.gal) { prod.carousel = true; prod.single = false; prod.slides = cur.gal.map((src, j) => ({ src, alt:this.tr(cur.name) + ' — ' + this.tr(GAL_CAP[cur.galKeys[j]]), ol:'none', snap:j === cur.gal.length - 1 ? 'end' : 'start', layers:[{ src, op:1 }] })); }
-      else prod.slides = (prod.slides || []).map(sl => ({ ...sl, layers:[{ src:sl.src, op:1 }] }));
-      prod.cap = cur && cur.galKeys ? this.tr(cur.name) + ' – ' + this.tr(GAL_CAP[cur.galKeys[gi]]) : p.galKeys && p.galKeys[gi] ? this.tr(p.name) + ' – ' + this.tr(p.galCap[p.galKeys[gi]]) : ''; prod.hasCap = !!prod.cap;
+      const fadeMode = !!(cur && cur.gal && pgal && pgal.length > 1 && gsl.auto);
+      if (cur && cur.gal && pgal) { prod.carousel = true; prod.single = false; prod.slides = fadeMode ? [{ src:pgal[gi], alt:this.tr(cur.name), ol:'none', snap:'start', layers:pgal.map((src, j) => ({ src, op:j === gi ? 1 : 0, fd:gsl.fade })) }] : pgal.map((src, j) => ({ src, alt:this.tr(cur.name) + (gsl.overridden ? ' — ' + (j + 1) : ' — ' + this.tr(GAL_CAP[cur.galKeys[j]])), ol:'none', snap:j === pgal.length - 1 ? 'end' : 'start', layers:[{ src, op:1, fd:700 }] })); }
+      else prod.slides = (prod.slides || []).map(sl => ({ ...sl, layers:[{ src:sl.src, op:1, fd:700 }] }));
+      prod.cap = gsl.overridden ? '' : cur && cur.galKeys ? this.tr(cur.name) + ' – ' + this.tr(GAL_CAP[cur.galKeys[gi]]) : p.galKeys && p.galKeys[gi] ? this.tr(p.name) + ' – ' + this.tr(p.galCap[p.galKeys[gi]]) : ''; prod.hasCap = !!prod.cap;
       prod.galMode = galMode; prod.gi = gi; prod.gid = gid; prod.galN = galMode ? pgal.length : 0; prod.singleNav = galMode && !(cur && cur.gal);
-      this._pc = cur && cur.gal ? { mode:'gal', gid, n:cur.gal.length, idx:gi } : { mode:'var', gid, n:vs.length, idx:Math.max(0, vs.indexOf(cur)) };
+      this._pc = fadeMode ? { mode:'fade', gid, n:1, idx:0 } : cur && cur.gal && pgal ? { mode:'gal', gid, n:pgal.length, idx:gi } : { mode:'var', gid, n:vs.length, idx:Math.max(0, vs.indexOf(cur)) };
       prod.hasPhoto = !!cur; prod.noPhoto = !cur && !pgal && !p.img; prod.singleAr = vs.length ? '5/4' : '4/5';
-      if (cur) { prod.photo = cur.gal ? cur.gal[gi] : cur.img; prod.photoAlt = this.tr(cur.name) + ' — ' + this.tr(p.color); prod.diagram = cur.diagram; prod.diagramAlt = (lang === 'he' ? 'איור טכני של ' : 'Technical illustration of ') + this.tr(cur.name); }
-      prod.photos = (cur ? [{ src:prod.photo, alt:prod.photoAlt }] : pgal ? pgal.map((src, j) => ({ src, alt:this.tr(p.name) + ' — ' + (j + 1) + '/' + pgal.length, on:j === gi })) : p.img ? [{ src:p.img, alt:this.tr(p.name) }] : []).map(ph => ({ ...ph, op:ph.on === false ? 0 : 1, hid:ph.on === false ? 'true' : undefined, canZoom:(p.fam === 'rav-ta-systems' || p.fam === 'shelf-md') && ph.on !== false, zoom:() => this.setState({ lb:{ src:ph.src, alt:ph.alt } }) })); if (!cur && p.img) { prod.hasPhoto = true; prod.noPhoto = false; } prod.dimSvg = cur ? dimSvg(cur.n, L) : null; prod.diagrams = cur ? [{ src:prod.diagram, alt:prod.diagramAlt }] : [];
+      if (cur) { prod.photo = pgal ? pgal[gi] : cur.img; prod.photoAlt = this.tr(cur.name) + ' — ' + this.tr(p.color); prod.diagram = cur.diagram; prod.diagramAlt = (lang === 'he' ? 'איור טכני של ' : 'Technical illustration of ') + this.tr(cur.name); }
+      prod.photos = (cur ? [{ src:prod.photo, alt:prod.photoAlt }] : pgal ? pgal.map((src, j) => ({ src, alt:this.tr(p.name) + ' — ' + (j + 1) + '/' + pgal.length, on:j === gi })) : p.img ? [{ src:p.img, alt:this.tr(p.name) }] : []).map(ph => ({ ...ph, fd:gsl.fade, op:ph.on === false ? 0 : 1, hid:ph.on === false ? 'true' : undefined, canZoom:(p.fam === 'rav-ta-systems' || p.fam === 'shelf-md') && ph.on !== false, zoom:() => this.setState({ lb:{ src:ph.src, alt:ph.alt } }) })); if (!cur && p.img) { prod.hasPhoto = true; prod.noPhoto = false; } prod.dimSvg = cur ? dimSvg(cur.n, L) : null; prod.diagrams = cur ? [{ src:prod.diagram, alt:prod.diagramAlt }] : [];
       prod.color = this.tr(p.color);
       prod.variants = vs.map(v => { const on = v === cur; return { label:this.tr(v.name), on, go:go({ page:'product', id:p.id, v:v.sku }), img:v.img, lw:(v.vis / VIS_MAX * 86).toFixed(2) + '%', ar:AR[v.n], bd:on ? 'var(--primary)' : 'var(--line)', bdw:'1px', bg:on ? 'var(--surface)' : 'var(--bg)' }; });
       const thumbLabels = cur ? ['FRONT', 'IN USE', 'DETAIL'] : ['PHOTO 1', 'PHOTO 2'];
@@ -1513,7 +1614,7 @@ class Component extends DCLogic {
       prod.hasBasedOn = !!p.basedOn;
       if (p.basedOn) prod.basedOn = { name:this.tr(PRODUCTS[p.basedOn].name), go:go({ page:'product', id:p.basedOn }) };
       if (p.id === 'rav-ta') {
-        const relCard = (x, rel) => ({ name:this.tr(x.name), rel, hasRel:!!rel, img:x.img || '', hasImg:!!x.img, noImg:!x.img, go:go({ page:'product', id:x.id }) });
+        const relCard = (x, rel) => { const sl = this.slot('product-card:' + x.id, 'card', cardGalOf(x), 'כרטיס: ' + this.tr(x.name)); return { sl, layers:sl.layers, name:this.tr(x.name), rel, hasRel:!!rel, img:sl.imgs[0] || '', hasImg:sl.has, noImg:sl.none, go:go({ page:'product', id:x.id }) }; };
         const sys = Object.values(PRODUCTS).filter(x => x.fam === 'rav-ta-systems');
         prod.relGroups = [
           { title:L.compatible, note:L.relNote, items:sys.filter(x => x.rel === 'compatible').map(x => relCard(x, '')) },
@@ -1595,8 +1696,9 @@ class Component extends DCLogic {
     const famMob = R.page === 'family' && R.id === 'rav-ta';
     const famTabs = this.seg([{ v:'products', label:L.productsTab }, { v:'info', label:L.infoTab }], s.famTab, v => this.setState({ famTab:v })).map(o => ({ ...o, fg:o.on ? 'var(--primary)' : 'var(--muted)', sh:o.on ? 'inset 0 -2px 0 var(--primary)' : 'none' }));
     const famChips = RAV.map((v, i) => { const on = i === s.famIdx; return { label:this.tr(v.name), on, go:() => this.famGoTo(i), bg:on ? 'var(--primary)' : 'var(--bg)', fg:on ? 'var(--onp)' : 'var(--ink)', bd:on ? 'var(--primary)' : 'var(--line)' }; });
-    const coverLayers = list => list.map((src, j) => ({ src, op:j === Math.floor((s.famTick || 0) / 2) % list.length ? 1 : 0 }));
-    const famCards = RAV.map((v, i) => ({ name:this.tr(v.name), sku:L.sku + ' ' + v.sku, img:v.img, bs:(100 * AR[v.n].split('/')[1] / AR[v.n].split('/')[0]).toFixed(2) + '% auto', layers:v.gal.map((src, j) => ({ src, op:j === (s.famTick || 0) % v.gal.length ? 1 : 0 })), lw:(v.vis / VIS_MAX * 100 * (v.n === 2 ? .92 : 1)).toFixed(2) + '%', ar:AR[v.n], aria:this.tr(v.name) + ', ' + L.sku + ' ' + v.sku, bd:i === s.famIdx ? 'var(--ink)' : 'var(--line)', go:go({ page:'product', id:'rav-ta', v:v.sku }) }));
+    const homeInd = this.slot('home:industrial', 'cover', ['assets/industrial-cover.webp', 'assets/industrial-cover-2.webp'], 'כיסוי קטלוג תעשייה'), homeMed = this.slot('home:medical', 'cover', [], 'כיסוי קטלוג רפואה');
+    const famI = Math.floor(Math.max(0, (s.now || this._t0) - this._t0) / FAM_MS); if (R.page === 'family' && R.id === 'rav-ta' && s.famTab === 'products' && !this._reduce) this._clk.add(FAM_MS);
+    const famCards = RAV.map((v, i) => ({ name:this.tr(v.name), sku:L.sku + ' ' + v.sku, img:v.img, bs:(100 * AR[v.n].split('/')[1] / AR[v.n].split('/')[0]).toFixed(2) + '% auto', layers:v.gal.map((src, j) => ({ src, op:j === famI % v.gal.length ? 1 : 0 })), lw:(v.vis / VIS_MAX * 100 * (v.n === 2 ? .92 : 1)).toFixed(2) + '%', ar:AR[v.n], aria:this.tr(v.name) + ', ' + L.sku + ' ' + v.sku, bd:i === s.famIdx ? 'var(--ink)' : 'var(--line)', go:go({ page:'product', id:'rav-ta', v:v.sku }) }));
     const isMobile = true, isTouch = this.touch;
     const mo = isTouch && !!s.menu;
     return {
@@ -1654,8 +1756,8 @@ class Component extends DCLogic {
       blockedNote: this.viewAs === 'admin' && !s.site ? 'Simulated: this page is switched Off in Pages & features.' : 'It may have moved, or isn’t public yet.',
       projectsOn: this.vis('projects'), hotspotsOn: this.vis('hotspots'), quoteOn: this.vis('quote'),
       homeCats: [
-        { name:L.industrialCatalog, sub:this.vis('industrial') ? L.exploreIndustrial + (lang === 'he' ? ' ←' : ' →') : L.comingSoon, subFg:this.vis('industrial') ? 'var(--primary)' : 'var(--muted)', media:'', layers:coverLayers(['assets/industrial-cover.webp', 'assets/industrial-cover-2.webp']), go:go({ page:'industrial' }), dis:!this.vis('industrial'), op:this.vis('industrial') ? 1 : .6 },
-        { name:L.medicalCatalog, sub:this.vis('medical') ? (lang === 'he' ? 'לקטלוג ←' : 'Open catalog →') : L.comingSoon, subFg:this.vis('medical') ? 'var(--primary)' : 'var(--muted)', media:'MEDICAL CATALOG PHOTO', layers:[], go:go({ page:'medical' }), dis:!this.vis('medical'), op:this.vis('medical') ? 1 : .6 }
+        { name:L.industrialCatalog, sub:this.vis('industrial') ? L.exploreIndustrial + (lang === 'he' ? ' ←' : ' →') : L.comingSoon, subFg:this.vis('industrial') ? 'var(--primary)' : 'var(--muted)', sl:homeInd, media:homeInd.has ? '' : 'INDUSTRIAL CATALOG PHOTO', layers:homeInd.layers, go:go({ page:'industrial' }), dis:!this.vis('industrial'), op:this.vis('industrial') ? 1 : .6 },
+        { name:L.medicalCatalog, sub:this.vis('medical') ? (lang === 'he' ? 'לקטלוג ←' : 'Open catalog →') : L.comingSoon, subFg:this.vis('medical') ? 'var(--primary)' : 'var(--muted)', sl:homeMed, media:homeMed.has ? '' : 'MEDICAL CATALOG PHOTO', layers:homeMed.layers, go:go({ page:'medical' }), dis:!this.vis('medical'), op:this.vis('medical') ? 1 : .6 }
       ],
       query: s.query, onQuery: e => this.setState({ query:e.target.value }), hasQuery: !!q, results, noResults: !!q && !results.length,
       families, fam, prod, proj, famMob, famDesk: !famMob, famTabs, famTabInfo: s.famTab === 'info', famTabProducts: s.famTab === 'products', famChips, famCards, famScrollRef: this.famScrollRef, famFeatures: ((PRODUCTS['rav-ta'] || {}).features || []).filter(ft => ft.img).map(ft => ({ title:this.tr(ft.title), body:this.tr(ft.body), img:ft.img, ic:ft.ic || '' })), ...(() => { const rtl = lang === 'he'; if (prod.galMode) { const n = prod.galN, i = prod.gi, sw = j => () => { if (j < 0 || j >= n) return; this.setState({ gal:{ id:prod.gid, i:j } }); }; return { pPrevLabel:L.prevImg, pNextLabel:L.nextImg, pPrev:sw(i - 1), pNext:sw(i + 1), pPrevOp:i > 0 ? 1 : .25, pNextOp:i < n - 1 ? 1 : .25, pPrevPe:i > 0 ? 'auto' : 'none', pNextPe:i < n - 1 ? 'auto' : 'none', pChevStart:rtl ? 'scaleX(-1)' : 'none', pChevEnd:rtl ? 'none' : 'scaleX(-1)' }; } const vs = (prodData && prodData.variants) || []; const i = Math.max(0, vs.findIndex(v => v.sku === R.v)); const sw = j => () => { const v = vs[j]; if (!v) return; const nr = { ...R, v:v.sku }; this.setState({ route:nr, thumb:0 }, () => requestAnimationFrame(() => this.pScrollTo(true))); try { history.replaceState(null, '', '#' + (s.site ? 'site' : '') + this.routeHash(nr)); } catch (e) {} }; return { pPrevLabel:L.prev, pNextLabel:L.next, pPrev:sw(i - 1), pNext:sw(i + 1), pPrevOp:i > 0 ? 1 : .25, pNextOp:i < vs.length - 1 ? 1 : .25, pPrevPe:i > 0 ? 'auto' : 'none', pNextPe:i < vs.length - 1 ? 'auto' : 'none', pChevStart:rtl ? 'scaleX(-1)' : 'none', pChevEnd:rtl ? 'none' : 'scaleX(-1)' }; })(),  pScrollRef: this.pScrollRef, pOnScroll: this.pOnScroll, ...(() => { const hd = o => o ? { bg:'#EEF1F3', fg:'var(--ink)', mx:'calc(-1 * var(--m))', px:'var(--m)' } : { bg:'transparent', fg:'var(--ink)', mx:'0px', px:'0px' }; return { hdSizes:hd(!!s.sizesOpen), hdColor:hd(!!s.colorOpen), hdSpecs:hd(!s.specsClosed), hdTable:hd(!!s.tableOpen), hdFeat:hd(!!s.featOpen), hdFamTable:hd(!!s.famTableOpen) }; })(), goRavSystems: go({ page:'family', id:'rav-ta-systems' }), famPrev: () => this.famGoTo(Math.max(0, s.famIdx - 1)), famNext: () => this.famGoTo(Math.min(RAV.length - 1, s.famIdx + 1)), famChevStart: lang === 'he' ? 'scaleX(-1)' : 'none', famChevEnd: lang === 'he' ? 'none' : 'scaleX(-1)', famPrevOp: s.famIdx > 0 ? 1 : .25, famNextOp: s.famIdx < RAV.length - 1 ? 1 : .25, famPrevPe: s.famIdx > 0 ? 'auto' : 'none', famNextPe: s.famIdx < RAV.length - 1 ? 'auto' : 'none', toggleFamTable: () => this.setState({ famTableOpen:!s.famTableOpen }), famTableOpen: !!s.famTableOpen, famTableChev: s.famTableOpen ? 'rotate(180deg)' : 'none', famTable: ((PRODUCTS['rav-ta'] || {}).variants || []).map(v => ({ name:this.tr(v.name), sku:v.sku, w:this.fmt(v.w), h:this.fmt(v.h), d:this.fmt(v.d), ml:this.vol(v.ml).v, kg:this.load(v.kg).v, bg:'transparent', fw:400, go:go({ page:'product', id:'rav-ta', v:v.sku }) })), toggleFeat: () => this.setState({ featOpen:!s.featOpen }), featOpen: !!s.featOpen, featShown: !isMobile || !!s.featOpen, featChev: s.featOpen ? 'rotate(180deg)' : 'none', toggleSpecs: () => this.setState({ specsClosed:!s.specsClosed }), specsOpen: !s.specsClosed, specsShown: !isMobile || !s.specsClosed, specsChev: s.specsClosed ? 'none' : 'rotate(180deg)', toggleTable: () => this.setState({ tableOpen:!s.tableOpen }), tableOpen: !!s.tableOpen, tableShown: (!isMobile || !!s.tableOpen) && prod.table.length > 0, tableBtn: isMobile && prod.table.length > 0, hasDiagram: prod.diagrams && prod.diagrams.length > 0, tableChev: s.tableOpen ? 'rotate(180deg)' : 'none', toggleColor: () => this.setState({ colorOpen:!s.colorOpen }), colorOpen: !!s.colorOpen, colorShown: !isMobile || !!s.colorOpen, colorChev: s.colorOpen ? 'rotate(180deg)' : 'none', toggleSizes: () => this.setState({ sizesOpen:!s.sizesOpen }), sizesOpen: !!s.sizesOpen, sizesShown: !isMobile || !!s.sizesOpen, sizesChev: s.sizesOpen ? 'rotate(180deg)' : 'none', famOnScroll: this.famOnScroll, demoRows, arrow: lang === 'he' ? '←' : '→',
