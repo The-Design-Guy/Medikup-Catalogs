@@ -1049,7 +1049,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v018';
+const APP_VER = 'v019';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1094,7 +1094,7 @@ const RAV = [
   { n:5, sku:'2050', w:60.1, h:16.3, d:13.6, ml:1037, kg:2 },
   { n:6, sku:'2060', w:60.1, h:11.25, d:9.4, ml:369, kg:0.9 },
   { n:9, sku:'2090', w:60.1, h:7.65, d:6.45, ml:100, kg:null }
-].map(v => ({ ...v, img:'assets/tilt-bin-v2-' + v.n + '.webp' + (v.n === 5 ? '?v=2' : ''), diagram:'assets/vec-tilt-bin-' + v.n + '.svg', galKeys:['empty','industrial','hitech'], gal:['empty','industrial','hitech'].map(k => 'assets/tilt-bin-' + v.n + '-' + k + '.webp'), vis:(v.w + 0.586 * v.d) / v.w }));
+].map(v => ({ ...v, img:'assets/tilt-bin-v2-' + v.n + '.webp' + (v.n === 5 ? '?v=2' : ''), diagram:'assets/vec-tilt-bin-' + v.n + '.svg', galKeys:['empty','industrial','hitech'], gal:['empty','industrial','hitech'].map(k => 'assets/tilt-bin-' + v.n + '-' + k + '.webp?v=3'), galBar:['empty','industrial','hitech'].map(k => 'assets/tilt-bin-' + v.n + '-bar-' + k + '.webp'), vis:(v.w + 0.586 * v.d) / v.w }));
 const GAL_CAP = {
   empty:{ he:'תאים שקופים לנוחות אחסון מקסימלית', en:'Clear bins for maximum storage convenience' },
   industrial:{ he:'ברגים, אומים ושייבות, כל סוג במקום משלו', en:'Screws, nuts and washers, each type in its own place' },
@@ -1514,7 +1514,7 @@ class Component extends DCLogic {
     if (!blocked && ['industrial','family','product'].includes(R.page)) {
       crumbs.push({ label:L.industrialCatalog, r:{ page:'industrial' } });
       if (R.page === 'family') crumbs.push({ label:this.tr(famOf(R.id)?.name) });
-      if (R.page === 'product') { const f = famOf(prodData.fam); if (!f.direct) crumbs.push({ label:this.tr(f.name), r:{ page:'family', id:f.id } }); const cv = (prodData.variants || []).find(v => v.sku === R.v) || (prodData.variants || [])[0]; crumbs.push({ label:this.tr(cv ? cv.name : prodData.name) }); }
+      if (R.page === 'product') { const f = famOf(prodData.fam); if (!f.direct) crumbs.push({ label:this.tr(f.name), r:{ page:'family', id:f.id } }); const cv = (prodData.variants || []).find(v => v.sku === String(R.v || '').replace(/-bar$/, '')) || (prodData.variants || [])[0]; crumbs.push({ label:this.tr(cv ? cv.name : prodData.name) }); }
       if (R.page === 'industrial') crumbs.length = 0;
     }
     const crumbVals = crumbs.map((c, i) => ({ label:c.label, go:c.r ? go(c.r) : undefined, fg:c.r ? 'var(--muted)' : 'var(--primary)', fw:c.r ? 500 : 600, cur:c.r ? undefined : 'page', sep:i < crumbs.length - 1 ? '/' : '' }));
@@ -1556,7 +1556,9 @@ class Component extends DCLogic {
     let prod = { title:'', thumbs:[], variants:[], extRows:[], table:[], features:[], files:[], relGroups:[], projects:[], adminNotes:[], basedOn:{} };
     if (prodData && !blocked) {
       const p = prodData, vs = p.variants || [];
-      const cur = vs.find(v => v.sku === R.v) || vs[0];
+      const barOn = /-bar$/.test(R.v || ''), vKey = barOn ? R.v.slice(0, -4) : R.v;
+      const cur = vs.find(v => v.sku === vKey) || vs[0];
+      const useBar = !!(cur && cur.galBar && barOn);
       const f = famOf(p.fam);
       const sc = 40 / 354, hs = 300 / 354;
       prod.title = cur ? this.tr(cur.name) : this.tr(p.name);
@@ -1565,8 +1567,9 @@ class Component extends DCLogic {
       prod.desc = cur && cur.descHe && lang === 'he' ? cur.descHe : p.desc ? this.tr(p.desc) : (lang === 'he' ? 'מק״ט, מידות, תמונות ותיאור ממתינים לנתוני MEDIKUP.' : 'SKU, dimensions, photos and description are awaiting MEDIKUP product data.');
       prod.descFallback = lang === 'he' && p.desc && !p.desc.he;
       prod.hasVariants = vs.length > 0; prod.carousel = vs.length > 1; prod.single = !prod.carousel; prod.slides = vs.map((v, i) => ({ zoom:() => this.setState({ lb:{ src:v.img, alt:this.tr(v.name) } }), src:v.img, alt:this.tr(v.name), ol:'none', snap:i === vs.length - 1 ? 'end' : 'start' }));
-      let cmb = p.combos ? this.comboOf(p) : null, pgal = cmb ? cmb.gal : (cur && cur.gal) || p.gallery, gid = p.id + (cmb ? '|' + JSON.stringify(cmb.sel) : cur ? '|' + cur.sku : '');
+      let cmb = p.combos ? this.comboOf(p) : null, pgal = cmb ? cmb.gal : (cur && (useBar ? cur.galBar : cur.gal)) || p.gallery, gid = p.id + (cmb ? '|' + JSON.stringify(cmb.sel) : cur ? '|' + cur.sku + (useBar ? '|bar' : '') : '');
       prod.opts = cmb ? p.opts.map(o => ({ label:this.tr(o.label), vals:o.vals.map(ov => { const on = cmb.sel[o.k] === ov.v; const ok = p.combos.some(c => c.sel[o.k] === ov.v && Object.keys(c.sel).every(k => k === o.k || c.sel[k] === cmb.sel[k])); return { label:this.tr(ov.label), on, bg:on ? 'var(--primary)' : 'var(--bg)', fg:on ? '#fff' : (ok ? 'var(--ink)' : 'var(--muted)'), bd:on ? 'var(--primary)' : 'var(--line)', bs:ok || on ? 'solid' : 'dashed', go:() => this.pickOpt(p, o.k, ov.v) }; }) })) : [];
+      if (!cmb && cur && cur.galBar) { const barGo = on => () => { const nr = { ...this.state.route, v:cur.sku + (on ? '-bar' : '') }; this.setState({ route:nr }); try { history.replaceState(null, '', '#' + (this.state.site ? 'site' : '') + this.routeHash(nr)); } catch (e) {} }; prod.opts = [{ label:lang === 'he' ? 'מוט אבטחה' : 'Security bar', vals:[[false, lang === 'he' ? 'ללא' : 'Without'], [true, lang === 'he' ? 'עם מוט אבטחה' : 'With bar']].map(([on, label]) => { const sel = on === useBar; return { label, on:sel, bg:sel ? 'var(--primary)' : 'var(--bg)', fg:sel ? '#fff' : 'var(--ink)', bd:sel ? 'var(--primary)' : 'var(--line)', bs:'solid', go:barGo(on) }; }) }]; }
       prod.hasOpts = prod.opts.length > 0;
       const gsl = this.slot('gallery:' + gid, 'gallery', pgal || (p.img ? [p.img] : []), 'גלריה: ' + (cur ? this.tr(cur.name) : this.tr(p.name)) + (cmb ? ' (' + Object.values(cmb.sel).join(' · ') + ')' : ''));
       if (gsl.overridden) pgal = gsl.imgs.length ? gsl.imgs : null;
@@ -1586,7 +1589,7 @@ class Component extends DCLogic {
       if (cur) { prod.photo = pgal ? pgal[gi] : cur.img; prod.photoAlt = this.tr(cur.name) + ' — ' + this.tr(p.color); prod.diagram = cur.diagram; prod.diagramAlt = (lang === 'he' ? 'איור טכני של ' : 'Technical illustration of ') + this.tr(cur.name); }
       prod.photos = (cur ? [{ src:prod.photo, alt:prod.photoAlt }] : pgal ? pgal.map((src, j) => ({ src, alt:this.tr(p.name) + ' — ' + (j + 1) + '/' + pgal.length, on:j === gi })) : p.img ? [{ src:p.img, alt:this.tr(p.name) }] : []).map(ph => ({ ...ph, fd:gsl.fade, op:ph.on === false ? 0 : 1, hid:ph.on === false ? 'true' : undefined, canZoom:(p.fam === 'rav-ta-systems' || p.fam === 'shelf-md') && ph.on !== false, zoom:() => this.setState({ lb:{ src:ph.src, alt:ph.alt } }) })); if (!cur && p.img) { prod.hasPhoto = true; prod.noPhoto = false; } prod.dimSvg = cur ? dimSvg(cur.n, L) : null; prod.diagrams = cur ? [{ src:prod.diagram, alt:prod.diagramAlt }] : [];
       prod.color = this.tr(p.color);
-      prod.variants = vs.map(v => { const on = v === cur; return { label:this.tr(v.name), on, go:go({ page:'product', id:p.id, v:v.sku }), img:v.img, lw:(v.vis / VIS_MAX * 86).toFixed(2) + '%', ar:AR[v.n], bd:on ? 'var(--primary)' : 'var(--line)', bdw:'1px', bg:on ? 'var(--surface)' : 'var(--bg)' }; });
+      prod.variants = vs.map(v => { const on = v === cur; return { label:this.tr(v.name), on, go:go({ page:'product', id:p.id, v:v.sku + (useBar ? '-bar' : '') }), img:v.img, lw:(v.vis / VIS_MAX * 86).toFixed(2) + '%', ar:AR[v.n], bd:on ? 'var(--primary)' : 'var(--line)', bdw:'1px', bg:on ? 'var(--surface)' : 'var(--bg)' }; });
       const thumbLabels = cur ? ['FRONT', 'IN USE', 'DETAIL'] : ['PHOTO 1', 'PHOTO 2'];
       prod.thumbs = thumbLabels.map((l, i) => ({ label:l, on:i === s.thumb, bd:i === s.thumb ? 'var(--ink)' : 'transparent', go:() => this.setState({ thumb:i }) }));
       prod.mediaLabel = (cur ? 'PRODUCT PHOTO — ' + thumbLabels[s.thumb] + ' · SCHEMATIC TO SCALE' : 'PRODUCT PHOTO PENDING');
