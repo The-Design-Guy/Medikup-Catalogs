@@ -370,8 +370,7 @@ button{cursor:pointer}
 
     <sc-if value="{{ pHome }}" hint-placeholder-val="{{ true }}">
       <section data-screen-label="Home" style="position:relative;width:100%;min-height:clamp(520px, 78vh, 860px);display:flex;align-items:flex-end;overflow:hidden;background:#1E2A33">
-        <div aria-hidden="true" style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,#26343E 0 14px,#2B3A45 14px 28px)"></div>
-        <span aria-hidden="true" style="position:absolute;top:20px;inset-inline-end:var(--m);font:500 11px var(--font);letter-spacing:.08em;color:#B9C4CC">HERO VIDEO — REAL MEDIKUP INSTALLATION</span>
+        <div role="img" aria-label="MEDIKUP" style="position:absolute;inset:0;background:#1E2A33 center / cover no-repeat url(assets/home-hero.webp)"></div>
         <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(to top, rgba(10,18,24,.72) 0%, rgba(10,18,24,.35) 45%, rgba(10,18,24,0) 75%)"></div>
         <div style="position:relative;width:100%;max-width:var(--maxw);margin:0 auto;padding:var(--sec) var(--m);box-sizing:border-box;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--g)">
           <div style="grid-column:var(--spHeroT);display:flex;flex-direction:column;gap:20px">
@@ -1049,7 +1048,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v022';
+const APP_VER = 'v023';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
