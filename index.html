@@ -1049,7 +1049,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v021';
+const APP_VER = 'v022';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1200,12 +1200,17 @@ PRODUCTS['shelf-md'] = { id:'shelf-md', fam:'shelf-md', name:{ en:'Medium-Duty S
     { k:'c', label:{ en:'Layout', he:'חיבור' }, vals:SHELF.cfg.map(([v, en, he]) => ({ v, label:{ en, he } })) }
   ],
   combos:SHELF.w.flatMap(w => SHELF.h.flatMap(h => SHELF.cfg.map(([c]) => ({ sel:{ w, h, c }, gal:['assets/shelving/shelf-' + w + '-' + h + '-' + c + '.webp'] })))) };
+PRODUCTS['locker'] = { id:'locker', fam:'locker', name:{ en:'Steel Locker', he:'לוקר' }, pending:true, projects:[], features:[],
+  img:'assets/lockers/locker-6-closed.webp',
+  opts:[{ k:'d', label:{ en:'Doors', he:'דלתות' }, vals:[{ v:'2', label:{ en:'2 doors', he:'2 דלתות' } }, { v:'6', label:{ en:'6 doors', he:'6 דלתות' } }] }],
+  combos:['2','6'].map(d => ({ sel:{ d }, gal:['closed','open'].map(k => 'assets/lockers/locker-' + d + '-' + k + '.webp') })) };
 PRODUCTS['shutter-4'] = { id:'shutter-4', fam:'shutter', name:{ en:'Shutter Cabinet, 4 Shelves', he:'ארון תריס 4 מדפים' }, pending:true, projects:[] };
 const FAMILIES = [
   { id:'rav-ta', name:{ en:'Tilt Bins', he:'רב תא' }, sub:{ en:'Modular storage units with clear tilt-out bins, in six sizes, all 60 cm wide.', he:'פתרונות אחסון מודולריים לפריטים קטנים, רכיבים וחלקי חילוף. תאים שקופים, מגוון גדלים ואפשרויות התקנה המאפשרים לשמור על סביבת עבודה מסודרת ונגישה.' }, media:'TILT BINS FAMILY PHOTO' },
   { id:'rav-ta-systems', name:{ en:'Tilt Bin Cabinets & Stands', he:'ארונות ומעמדי רב תא' }, sub:{ en:'Systems listed in the product sheet. SKUs, dimensions and photos are still missing.', he:'מערכות מטבלת המוצרים. מק״טים, מידות ותמונות חסרים.' }, media:'CABINETS & STANDS PHOTO' },
   { id:'picking', name:{ en:'Picking Bins', he:'ארקליות' }, sub:{ en:'Stackable open-front picking bins in four sizes.', he:'ארקליות פתוחות מלפנים, ניתנות להערמה, בארבעה גדלים.' }, media:'PICKING BINS PHOTO', img:'assets/picking-bins-cover.webp' },
   { id:'shelf-md', direct:'shelf-md', name:{ en:'Medium-Duty Shelving', he:'מדפים לעומס בינוני' }, sub:{ en:'Steel shelving for medium loads, in five widths, two heights and four layouts.', he:'מידוף פלדה לעומס בינוני, בחמישה רוחבים, שני גבהים וארבע תצורות חיבור.' }, media:'SHELVING PHOTO', img:'assets/shelving/shelf-cover-v2.webp' },
+  { id:'locker', direct:'locker', name:{ en:'Lockers', he:'לוקרים' }, sub:{ en:'Steel lockers, 2 or 6 doors. Product data pending.', he:'לוקרים מפלדה, 2 או 6 דלתות. נתונים בהשלמה.' }, media:'LOCKER PHOTO', img:'assets/lockers/locker-6-closed.webp' },
   { id:'shutter', name:{ en:'Shutter Cabinets', he:'ארונות תריס' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'SHUTTER CABINET PHOTO' },
   { id:'wire', name:{ en:'Wire Shelving', he:'מדפי רשת' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'WIRE SHELVING PHOTO' },
   { id:'premium', name:{ en:'Premium Shelving (La Fortezza)', he:'מדפי פרימיום (לה פורטצה)' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'PREMIUM SHELVING PHOTO', img:'assets/premium-cover.webp' }
