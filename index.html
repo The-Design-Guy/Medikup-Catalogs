@@ -444,12 +444,12 @@ button{cursor:pointer}
         </sc-if>
         <sc-for list="{{ families }}" as="f" hint-placeholder-count="5">
           <div style="grid-column:var(--sp3);position:relative;min-width:0"><button data-card="1" onClick="{{ f.go }}" style="width:100%;text-align:start;border:1px solid var(--line);background:var(--bg);border-radius:var(--r);box-shadow:var(--sh);padding:0;overflow:hidden;display:block;position:relative;aspect-ratio:var(--famAR);transition:box-shadow 200ms ease;cursor:pointer" style-hover="box-shadow:0 12px 28px rgba(16,24,32,.10)">
-            <div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,var(--surface) 0 12px,color-mix(in srgb,var(--surface),var(--ink) 5%) 12px 24px);display:flex;align-items:flex-start;padding:14px;font:500 11px var(--font);letter-spacing:.08em;color:var(--muted)">{{ f.media }}<sc-for list="{{ f.layers }}" as="ly" hint-placeholder-count="1"><div role="img" aria-label="{{ f.name }}" data-zoom="1" style="position:absolute;inset:0;background:center / cover no-repeat url({{ ly.src }});opacity:{{ ly.op }};transition:opacity {{ ly.fd }}ms ease, transform 500ms cubic-bezier(.2,.8,.2,1)"></div></sc-for></div>
+            <div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,var(--surface) 0 12px,color-mix(in srgb,var(--surface),var(--ink) 5%) 12px 24px);display:flex;align-items:flex-start;padding:14px;font:500 11px var(--font);letter-spacing:.08em;color:var(--muted)">{{ f.media }}<sc-for list="{{ f.layers }}" as="ly" hint-placeholder-count="1"><div role="img" aria-label="{{ f.name }}" data-sid="{{ ly.sid }}" style="position:absolute;inset:0;background:center / cover no-repeat url({{ ly.src }});opacity:{{ ly.op }};transform:{{ ly.tf }};transition:{{ ly.tr }}"></div></sc-for></div>
             <div style="position:absolute;left:0;right:0;bottom:0;z-index:1;box-sizing:border-box;padding:18px 20px 22px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;background:rgba(255,255,255,.6);backdrop-filter:none">
               <span style="font:var(--wh3) var(--h3)/1.2 var(--font);color:var(--primary)">{{ f.name }}</span>
               <span style="display:flex;gap:8px;align-items:center;font:500 13px var(--font);color:var(--muted)"><sc-if value="{{ f.pending }}" hint-placeholder-val="{{ false }}"><span style="font:600 11px var(--font);padding:2px 8px;border-radius:999px;background:var(--surface);color:var(--muted)">{{ L.dataPending }}</span></sc-if></span>
             </div>
-          </button><div style="position:absolute;left:0;right:0;top:0;bottom:0;z-index:3;pointer-events:none"><sc-if value="{{ f.sl.many }}" hint-placeholder-val="{{ false }}"><button onClick="{{ f.sl.prev }}" aria-label="{{ L.prevImg }}" style="pointer-events:auto;position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 1px 4px rgba(16,24,32,.18);display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;padding:0;inset-inline-start:8px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{ cvS }}"><path d="M15 6l-6 6 6 6"></path></svg></button><button onClick="{{ f.sl.next }}" aria-label="{{ L.nextImg }}" style="pointer-events:auto;position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 1px 4px rgba(16,24,32,.18);display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;padding:0;inset-inline-end:8px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{ cvE }}"><path d="M15 6l-6 6 6 6"></path></svg></button></sc-if><sc-if value="{{ edOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ f.sl.edit }}" style="pointer-events:auto;position:absolute;top:8px;left:8px;height:30px;padding:0 10px;border:0;border-radius:8px;background:#1D2327;color:#fff;font:600 12px Heebo,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)">✎ {{ f.sl.editLbl }}</button></sc-if></div></div>
+          </button><div style="position:absolute;left:0;right:0;top:0;bottom:0;z-index:3;pointer-events:none"><sc-if value="{{ false }}" hint-placeholder-val="{{ false }}"><button onClick="{{ f.sl.prev }}" aria-label="{{ L.prevImg }}" style="pointer-events:auto;position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 1px 4px rgba(16,24,32,.18);display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;padding:0;inset-inline-start:8px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{ cvS }}"><path d="M15 6l-6 6 6 6"></path></svg></button><button onClick="{{ f.sl.next }}" aria-label="{{ L.nextImg }}" style="pointer-events:auto;position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 1px 4px rgba(16,24,32,.18);display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;padding:0;inset-inline-end:8px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{ cvE }}"><path d="M15 6l-6 6 6 6"></path></svg></button></sc-if><sc-if value="{{ edOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ f.sl.edit }}" style="pointer-events:auto;position:absolute;top:8px;left:8px;height:30px;padding:0 10px;border:0;border-radius:8px;background:#1D2327;color:#fff;font:600 12px Heebo,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)">✎ {{ f.sl.editLbl }}</button></sc-if></div></div>
         </sc-for>
       </section>
     </sc-if>
@@ -546,7 +546,7 @@ button{cursor:pointer}
           <h2 style="grid-column:1 / -1;margin:32px 0 4px;font:var(--wh2) calc(var(--h2) * .8)/1.15 var(--font);letter-spacing:-.015em;color:var(--ink)">{{ g.title }}</h2>
           <sc-for list="{{ g.items }}" as="p" hint-placeholder-count="3">
             <div style="grid-column:var(--sp3);position:relative;min-width:0;display:flex"><button data-card="1" onClick="{{ p.go }}" style="width:100%;text-align:start;border:1px solid var(--line);background:var(--bg);border-radius:var(--r);box-shadow:var(--sh);padding:0;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow 200ms ease;cursor:pointer" style-hover="box-shadow:0 12px 28px rgba(16,24,32,.10)">
-              <sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="{{ p.name }}" style="position:relative;aspect-ratio:4/5;width:100%;background:var(--bg);box-sizing:border-box;overflow:hidden"><sc-for list="{{ p.layers }}" as="ly" hint-placeholder-count="1"><span data-zoom="1" style="position:absolute;inset:0;background:center / cover no-repeat url({{ ly.src }});opacity:{{ ly.op }};transition:opacity {{ ly.fd }}ms ease, transform 500ms cubic-bezier(.2,.8,.2,1)"></span></sc-for></div></sc-if><sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><div style="aspect-ratio:4/5;width:100%;background:repeating-linear-gradient(135deg,var(--surface) 0 12px,color-mix(in srgb,var(--surface),var(--ink) 5%) 12px 24px);display:flex;align-items:flex-end;padding:14px;font:500 11px var(--font);letter-spacing:.08em;color:var(--muted)">PRODUCT PHOTO</div></sc-if>
+              <sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="{{ p.name }}" style="position:relative;aspect-ratio:4/5;width:100%;background:var(--bg);box-sizing:border-box;overflow:hidden"><sc-for list="{{ p.layers }}" as="ly" hint-placeholder-count="1"><span data-sid="{{ ly.sid }}" style="position:absolute;inset:0;background:center / cover no-repeat url({{ ly.src }});opacity:{{ ly.op }};transform:{{ ly.tf }};transition:{{ ly.tr }}"></span></sc-for></div></sc-if><sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><div style="aspect-ratio:4/5;width:100%;background:repeating-linear-gradient(135deg,var(--surface) 0 12px,color-mix(in srgb,var(--surface),var(--ink) 5%) 12px 24px);display:flex;align-items:flex-end;padding:14px;font:500 11px var(--font);letter-spacing:.08em;color:var(--muted)">PRODUCT PHOTO</div></sc-if>
               <div style="padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px">
                 <span style="font:var(--wh3) var(--h3)/1.2 var(--font);color:var(--ink)">{{ p.name }}</span>
                 <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:500 13px var(--font);color:var(--muted)">{{ p.sub }}<sc-if value="{{ p.pending }}" hint-placeholder-val="{{ false }}"><span style="font:600 11px var(--font);padding:2px 8px;border-radius:999px;background:var(--surface);color:var(--muted)">{{ L.dataPending }}</span></sc-if></span>
@@ -784,7 +784,7 @@ button{cursor:pointer}
           </div>
           <sc-for list="{{ g.items }}" as="p" hint-placeholder-count="4">
             <div style="grid-column:var(--sp4);position:relative;min-width:0;display:flex"><button data-card="1" onClick="{{ p.go }}" style="width:100%;text-align:start;border:1px solid var(--line);background:var(--bg);border-radius:var(--r);padding:0;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow 200ms ease;cursor:pointer" style-hover="box-shadow:0 12px 28px rgba(16,24,32,.10)">
-              <sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ false }}"><div style="position:relative;aspect-ratio:4/5;width:100%;overflow:hidden;background:var(--bg)"><sc-for list="{{ p.layers }}" as="ly" hint-placeholder-count="1"><div role="img" aria-label="{{ p.name }}" data-zoom="1" style="position:absolute;inset:0;background:center / cover no-repeat url({{ ly.src }});opacity:{{ ly.op }};transition:opacity {{ ly.fd }}ms ease, transform 500ms cubic-bezier(.2,.8,.2,1)"></div></sc-for></div></sc-if><sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><div style="aspect-ratio:4/5;width:100%;background:repeating-linear-gradient(135deg,var(--surface) 0 10px,color-mix(in srgb,var(--surface),var(--ink) 5%) 10px 20px)"></div></sc-if>
+              <sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ false }}"><div style="position:relative;aspect-ratio:4/5;width:100%;overflow:hidden;background:var(--bg)"><sc-for list="{{ p.layers }}" as="ly" hint-placeholder-count="1"><div role="img" aria-label="{{ p.name }}" data-sid="{{ ly.sid }}" style="position:absolute;inset:0;background:center / cover no-repeat url({{ ly.src }});opacity:{{ ly.op }};transform:{{ ly.tf }};transition:{{ ly.tr }}"></div></sc-for></div></sc-if><sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><div style="aspect-ratio:4/5;width:100%;background:repeating-linear-gradient(135deg,var(--surface) 0 10px,color-mix(in srgb,var(--surface),var(--ink) 5%) 10px 20px)"></div></sc-if>
               <div style="padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px">
                 <sc-if value="{{ p.hasRel }}" hint-placeholder-val="{{ true }}"><span style="font:600 11px var(--font);letter-spacing:.05em;text-transform:uppercase;color:var(--accentInk)">{{ p.rel }}</span></sc-if>
                 <span style="font:var(--wh3) 15px/1.3 var(--font);color:var(--ink)">{{ p.name }}</span>
@@ -1070,7 +1070,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v031';
+const APP_VER = 'v032';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1308,15 +1308,20 @@ class Component extends DCLogic {
     this._reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     // one clock for every auto-rotating image slot; re-renders only when some slot's index changes
     this._clkT = setInterval(() => {
-      if (document.hidden || this._reduce || !this._clk || !this._clk.size) return;
-      const now = Date.now(), key = [...this._clk].map(e => Math.floor((now - this._t0) / e)).join();
+      const hv = this.state.hov;
+      if (document.hidden || this._reduce || ((!this._clk || !this._clk.size) && !hv)) return;
+      const now = Date.now(), key = [...(this._clk || [])].map(e => Math.floor((now - this._t0) / e)).join() + (hv ? '|' + hv.id + ':' + Math.floor((now - hv.t0) / 1000) : '');
       if (key !== this._clkKey) { this._clkKey = key; this.setState({ now }); }
     }, 100);
     try { const pw = sessionStorage.getItem(EDIT_KEY + '-pw'); if (pw && this.state.edGate) this.setState({ edPw:pw }, () => this.edAuth()); } catch (e) {}
     window.addEventListener('keydown', this._onKey);
     window.addEventListener('resize', this._onRes);
+    const sidOf = el => { const c = el && el.closest && el.closest('[data-card]'); const l = c && c.querySelector('[data-sid]'); return l ? l.getAttribute('data-sid') : null; };
+    this._onOver = e => { if (!(window.matchMedia && matchMedia('(hover:hover)').matches)) return; const id = sidOf(e.target); if (id && (!this.state.hov || this.state.hov.id !== id)) this.setState({ hov:{ id, t0:Date.now() } }); };
+    this._onOut = e => { const id = sidOf(e.target); if (id && sidOf(e.relatedTarget) !== id && this.state.hov && this.state.hov.id === id) this.setState({ hov:null }); };
+    document.addEventListener('mouseover', this._onOver); document.addEventListener('mouseout', this._onOut);
   }
-  componentWillUnmount() { clearInterval(this._clkT); window.removeEventListener('keydown', this._onKey); window.removeEventListener('resize', this._onRes); if (this._ro) this._ro.disconnect(); }
+  componentWillUnmount() { clearInterval(this._clkT); document.removeEventListener('mouseover', this._onOver); document.removeEventListener('mouseout', this._onOut); window.removeEventListener('keydown', this._onKey); window.removeEventListener('resize', this._onRes); if (this._ro) this._ro.disconnect(); }
   persist(patch) {
     const s = { ...this.state, ...patch };
     try { localStorage.setItem(KEY, JSON.stringify({ btn8: true, draft: s.draft, published: s.published, hotspots: s.hotspots, device: s.device })); } catch (e) {}
@@ -1324,7 +1329,7 @@ class Component extends DCLogic {
   commit(draft) { this.hist.push(this.state.draft); if (this.hist.length > 80) this.hist.shift(); this.setState({ draft }); this.persist({ draft }); }
   go(route) {
     this._t0 = Date.now();
-    this.setState({ route, menu: false, pop: null, thumb: 0, copied: false, gal: null, galPause: null, slotIdx: {}, now: this._t0 });
+    this.setState({ route, menu: false, pop: null, thumb: 0, copied: false, gal: null, galPause: null, slotIdx: {}, hov: null, now: this._t0 });
     try { history.replaceState(null, '', '#' + (this.state.site ? 'site' : '') + this.routeHash(route)); } catch (e) {}
     const top = () => { if (this._cv) this._cv.scrollTop = 0; window.scrollTo(0, 0); if (document.scrollingElement) document.scrollingElement.scrollTop = 0; };
     top(); requestAnimationFrame(top);
@@ -1371,11 +1376,19 @@ class Component extends DCLogic {
     else this.setState({ edit:true, edGate:false, edOffline:true, edOffCode:st, edBusy:false }); // server not configured yet: edit locally, sending disabled
   }
   // Resolve an image slot: SLOTS override > defaults; in edit mode a pending 'slot' edit previews live.
+  // card hover: image grows 10% over 5s; with 2+ images the next one fades in during the last second, looping while hovered
+  cardLayers(id, imgs, base) {
+    const h = this.state.hov, n = imgs.length, CYC = 4000, FD = 1000, ZOOM = 5000;
+    if (!h || h.id !== id || this._reduce) return imgs.map((src, j) => ({ src, sid:id, op:j === base ? 1 : 0, tf:'scale(1)', tr:'opacity 600ms ease, transform 500ms cubic-bezier(.2,.8,.2,1)' }));
+    const t = Math.max(0, Date.now() - h.t0), c = n > 1 ? Math.floor(t / CYC) : 0, i = (base + c) % n, pi = (i - 1 + n) % n, inFade = n > 1 && c > 0 && t % CYC < FD;
+    const run = 'opacity ' + FD + 'ms ease, transform ' + ZOOM + 'ms linear';
+    return imgs.map((src, j) => j === i ? { src, sid:id, op:1, tf:'scale(1.1)', tr:run } : j === pi && inFade ? { src, sid:id, op:0, tf:'scale(1.1)', tr:run } : { src, sid:id, op:0, tf:'scale(1)', tr:'none' });
+  }
   slot(id, kind, defImgs, label) {
     const s = this.state, d = SLOT_DEF[kind], o = SLOTS[id] || {}, pend = s.edit ? this.edFind('slot', id) : null;
     const imgs = (pend ? pend.items.map(it => it.src || it.thumbUrl) : (o.imgs || defImgs || [])).filter(Boolean);
     const cfg = pend ? { auto:pend.auto, every:pend.every, fade:pend.fade } : { auto:o.auto ?? d.auto, every:o.every || d.every, fade:o.fade ?? d.fade };
-    const n = imgs.length, man = (s.slotIdx || {})[id], auto = cfg.auto && n > 1 && !this._reduce;
+    const n = imgs.length, man = (s.slotIdx || {})[id], auto = kind !== 'card' && cfg.auto && n > 1 && !this._reduce;
     if (auto && man == null) this._clk.add(cfg.every);
     const t = Math.max(0, (s.now || this._t0) - this._t0);
     const i = !n ? 0 : man != null ? ((man % n) + n) % n : auto ? Math.floor(t / cfg.every) % n : 0;
@@ -1383,7 +1396,7 @@ class Component extends DCLogic {
     const stop = e => { if (e) { e.stopPropagation(); e.preventDefault(); } };
     const set = j => e => { stop(e); this.setState({ slotIdx:{ ...(this.state.slotIdx || {}), [id]:((j % n) + n) % n } }); };
     return { id, imgs, n, i, many:n > 1, has:n > 0, none:!n, fade:cfg.fade, cfg, auto, overridden:!!(pend || SLOTS[id]),
-      layers:imgs.map((src, j) => ({ src, op:j === i ? 1 : 0, fd:cfg.fade })),
+      layers:kind === 'card' ? this.cardLayers(id, imgs, i) : imgs.map((src, j) => ({ src, op:j === i ? 1 : 0, fd:cfg.fade, sid:id, tf:'none', tr:'opacity ' + cfg.fade + 'ms ease' })),
       prev:set(i - 1), next:set(i + 1), editLbl:n ? 'תמונות' : 'העלאת תמונות', edit:e => { stop(e); this.edOpenSlot(id); } };
   }
   edProcess(file, cb) {
