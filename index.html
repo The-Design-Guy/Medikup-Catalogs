@@ -24,6 +24,9 @@ button{cursor:pointer}
 [data-pimg="true"] [data-car]{gap:40px!important}
 [data-ppanel="true"]{background:var(--ink);border-radius:var(--r);padding:36px 36px 40px;align-self:start;box-sizing:border-box;min-height:calc(100vh - 200px);min-height:calc(100dvh - 200px)}
 [data-ppanel="true"] [style*="background: var(--primary)"][aria-hidden]{background:var(--accent)!important}
+[data-ppanel="true"] [data-pcta]{margin-top:auto!important;padding-top:24px}
+[data-ppanel="true"] [data-share]{background:transparent!important;border:0!important;color:var(--accent)!important;padding:0!important;height:auto!important;box-shadow:none!important}
+[data-ppanel="true"] [data-share] *{color:var(--accent)!important}
 [data-ppanel="true"] h1{color:var(--accent)!important}
 [data-ppanel="true"] p{color:rgba(255,255,255,.86)!important}
 [data-ppanel="true"] [style*="color: var(--muted)"]:not(button):not(button *),[data-ppanel="true"] [style*="color: var(--ink)"]:not(button):not(button *),[data-ppanel="true"] [style*="color:var(--muted)"]:not(button):not(button *),[data-ppanel="true"] [style*="color:var(--ink)"]:not(button):not(button *){color:#FFFFFF!important}
@@ -781,11 +784,11 @@ button{cursor:pointer}
             <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span style="font:700 28px var(--font);color:var(--ink);font-variant-numeric:tabular-nums">{{ prod.price }}</span><span style="font:600 11px var(--font);padding:3px 8px;border-radius:999px;background:#FFF0D6;color:#7A4B00">{{ prod.priceNote }}</span></div>
           </sc-if>
           <sc-if value="{{ deskCta }}" hint-placeholder-val="{{ false }}">
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
+          <div data-pcta="1" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
             <sc-if value="{{ quoteOn }}" hint-placeholder-val="{{ true }}">
               <button onClick="{{ openQuote }}" style="border:0;background:var(--accent);color:#fff;padding:0 28px;height:52px;border-radius:var(--rb);font:600 16px var(--font);cursor:pointer;transition:filter 160ms ease, transform 160ms ease" style-hover="filter:brightness(.92)" style-active="transform:translateY(1px)">{{ L.requestQuote }}</button>
             </sc-if>
-            <button onClick="{{ sharePage }}" aria-label="{{ shareAria }}" style="height:52px;padding:0 20px;border:1.5px solid var(--accent);border-radius:var(--rb);background:var(--bg);color:var(--ink);display:flex;align-items:center;gap:10px;font:600 15px var(--font);cursor:pointer;transition:background 160ms ease" style-hover="background:#F6F8F9"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4"></path><path d="M15.4 6.5l-6.8 4"></path></svg>{{ prod.shareLabel }}</button>
+            <button data-share="1" onClick="{{ sharePage }}" aria-label="{{ shareAria }}" style="height:52px;padding:0 20px;border:1.5px solid var(--accent);border-radius:var(--rb);background:var(--bg);color:var(--ink);display:flex;align-items:center;gap:10px;font:600 15px var(--font);cursor:pointer;transition:background 160ms ease" style-hover="background:#F6F8F9"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4"></path><path d="M15.4 6.5l-6.8 4"></path></svg>{{ prod.shareLabel }}</button>
           </div>
           </sc-if>
         </div>
@@ -1186,7 +1189,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v065';
+const APP_VER = 'v066';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
