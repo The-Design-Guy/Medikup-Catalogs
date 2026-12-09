@@ -299,7 +299,7 @@ button{cursor:pointer}
 </sc-if>
     </div>
     <sc-if value="{{ notIntro }}" hint-placeholder-val="{{ true }}">
-    <header style="position:sticky;top:0;z-index:30;background:{{ hdrBg }};border-bottom:2px solid var(--accent)">
+    <header style="position:sticky;top:0;z-index:30;background:{{ hdrBg }};border-bottom:{{ hdrBorder }}">
       <div dir="ltr" style="max-width:var(--hdrMax);margin:0 auto;padding:0 var(--hdrPad);height:64px;display:flex;align-items:center;gap:var(--g)">
         <button onClick="{{ goHome }}" aria-label="MEDIKUP home" style="border:0;background:transparent;padding:0;display:flex"><sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}"><img src="assets/medikup-logo-bold-light.svg" alt="MEDIKUP" style="height:37px;width:auto;display:block"></sc-if><sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}"><img src="assets/medikup-logo-header.svg?v=2" alt="MEDIKUP" style="height:37px;width:auto;display:block"></sc-if></button>
         <div style="flex:1"></div>
@@ -350,7 +350,7 @@ button{cursor:pointer}
         </sc-if>
       </div>
       <sc-if value="{{ indDesk }}" hint-placeholder-val="{{ false }}">
-        <div dir="ltr" style="background:var(--bg);border-bottom:1px solid var(--line)"><div style="max-width:var(--hdrMax);margin:0 auto;padding:0 var(--hdrPad);height:36px;display:flex;align-items:center;gap:12px">
+        <div dir="ltr" style="background:var(--bg);border-top:2px solid var(--accent);border-bottom:1px solid var(--line)"><div style="max-width:var(--hdrMax);margin:0 auto;padding:0 var(--hdrPad);height:36px;display:flex;align-items:center;gap:12px">
           <sc-if value="{{ showUnits }}" hint-placeholder-val="{{ true }}">
           <div dir="ltr" role="group" aria-label="Units" style="display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px">
             <sc-for list="{{ unitOpts }}" as="o" hint-placeholder-count="2">
@@ -1131,7 +1131,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v039';
+const APP_VER = 'v040';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1911,7 +1911,7 @@ class Component extends DCLogic {
       hsList: s.hotspots.map((h, i) => ({ label:PRODUCTS[h.pid].name.en + (h.v ? ' · ' + h.v : ''), coords:`x ${h.x.toFixed(2)} · y ${h.y.toFixed(2)}`, remove:() => { const hotspots = s.hotspots.filter((_, j) => j !== i); this.setState({ hotspots, pop:null }); this.persist({ hotspots }); } })),
       // site
       goHome: go({ page:'home' }), goIndustrial: go({ page:'industrial' }), goProject: go({ page:'project', id:'p1' }), goRavProduct: go({ page:'product', id:'rav-ta', v:'2040' }),
-      indDesk: indMenu && !isTouch, oldDesk: !indMenu && !isTouch, indMob: indMenu, oldMob: !indMenu,
+      hdrBorder: indMenu && !isTouch ? '0' : '2px solid var(--accent)', indDesk: indMenu && !isTouch, oldDesk: !indMenu && !isTouch, indMob: indMenu, oldMob: !indMenu,
       indNav: IND_NAV.map((m, i) => { const hasSub = !!m.subs, open = s.navOpen === i, mopen = s.mNavOpen === i, cur = !hasSub && m.r && R.page === m.r.page;
         const subs = (m.subs || []).map(u => { const soon = !u.r, act = u.r && R.page === u.r.page && R.id === u.r.id; return { label:this.tr(u.label), soon, go:soon ? undefined : () => { this.setState({ navOpen:null, mNavOpen:null, menu:false }); this.go(u.r); }, fg:soon ? 'var(--muted)' : act ? 'var(--primary)' : 'var(--ink)', cursor:soon ? 'default' : 'pointer', hov:soon ? '' : 'background:#EEF1F3;color:var(--primary)' }; });
         const nav = () => { if (m.r) { this.setState({ navOpen:null, menu:false }); this.go(m.r); } };
