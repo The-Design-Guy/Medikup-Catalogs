@@ -726,8 +726,8 @@ button{cursor:pointer}
               <div style="display:flex;flex-direction:column;gap:16px;margin-top:12px;align-items:center">
                 <sc-for list="{{ prod.opts }}" as="og" hint-placeholder-count="2">
                   <sc-if value="{{ og.isToggle }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:14px;width:100%"><sc-for list="{{ og.tlist }}" as="tt" hint-placeholder-count="4"><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--g);align-items:center;width:100%">
-                  <span style="grid-column:2 / span 2;font:600 15px var(--font);color:var(--ink);white-space:nowrap">{{ tt.tLabel }}</span>
-                  <button role="switch" aria-checked="{{ tt.tOn }}" aria-label="{{ tt.tLabel }}" onClick="{{ tt.tGo }}" style="grid-column:4;justify-self:start;position:relative;width:42px;height:24px;border:0;border-radius:999px;background:{{ tt.tBg }};padding:0;cursor:pointer;transition:background 220ms ease"><span aria-hidden="true" style="position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25);transform:translateX({{ tt.tKnobX }});transition:transform 220ms cubic-bezier(.2,.8,.2,1)"></span></button>
+                  <span style="grid-column:3 / span 2;font:600 15px var(--font);color:var(--ink);white-space:nowrap">{{ tt.tLabel }}</span>
+                  <button role="switch" aria-checked="{{ tt.tOn }}" aria-label="{{ tt.tLabel }}" onClick="{{ tt.tGo }}" style="grid-column:5;justify-self:start;position:relative;width:42px;height:24px;border:0;border-radius:999px;background:{{ tt.tBg }};padding:0;cursor:pointer;transition:background 220ms ease"><span aria-hidden="true" style="position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25);transform:translateX({{ tt.tKnobX }});transition:transform 220ms cubic-bezier(.2,.8,.2,1)"></span></button>
                 </div></sc-for></div></sc-if>
                 <sc-if value="{{ og.notToggle }}" hint-placeholder-val="{{ true }}"><div role="radiogroup" aria-label="{{ og.label }}" style="display:flex;flex-direction:column;gap:8px;align-items:center">
                     <span style="font:600 14px var(--font);color:var(--ink)">{{ og.label }}</span>
@@ -1244,7 +1244,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v073';
+const APP_VER = 'v074';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
