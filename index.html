@@ -816,12 +816,12 @@ button{cursor:pointer}
               <button onClick="{{ openQuote }}" style="border:0;background:var(--accent);color:#fff;padding:0 28px;height:52px;border-radius:var(--rb);font:600 16px var(--font);cursor:pointer;transition:filter 160ms ease, transform 160ms ease" style-hover="filter:brightness(.92)" style-active="transform:translateY(1px)">{{ L.requestQuote }}</button>
             </sc-if>
             <button data-share="1" onClick="{{ sharePage }}" aria-label="{{ shareAria }}" style="height:52px;padding:0 20px;border:1.5px solid var(--accent);border-radius:var(--rb);background:var(--bg);color:var(--ink);display:flex;align-items:center;gap:10px;font:600 15px var(--font);cursor:pointer;transition:background 160ms ease" style-hover="background:#F6F8F9"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4"></path><path d="M15.4 6.5l-6.8 4"></path></svg>{{ prod.shareLabel }}</button>
-          <sc-if value="{{ prod.capPanel }}" hint-placeholder-val="{{ false }}"><span aria-live="polite" style="margin-inline-start:auto;max-width:60%;text-align:end;font:400 13px/1.45 var(--font);color:rgba(255,255,255,.75)">{{ prod.capText }}</span></sc-if></div>
+          <sc-if value="{{ prod.capPanel }}" hint-placeholder-val="{{ false }}"><span aria-live="polite" style="margin-inline-start:auto;max-width:60%;text-align:end;font:400 13px/1.45 var(--font);color:rgba(255,255,255,.75)">{{ pCapText }}</span></sc-if></div>
           </sc-if>
           </sc-if>
           <sc-if value="{{ pTabOther }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:18px;min-height:100%;animation:famFade 360ms ease both">
-            <h1 style="margin:0;font:var(--wh1) calc(var(--h1) * .78)/1.05 var(--font);letter-spacing:-.02em">{{ prod.title }}</h1>
-            <h2 style="margin:0;font:600 20px/1.3 var(--font);color:#FFFFFF">{{ pTabLabel }}</h2>
+            <h1 style="margin:0;font:var(--wh1) calc(var(--h1) * .78)/1.05 var(--font);letter-spacing:-.02em">{{ pTabH1 }}</h1>
+            <sc-if value="{{ pTabSub }}" hint-placeholder-val="{{ true }}"><h2 style="margin:0;font:600 20px/1.3 var(--font);color:#FFFFFF">{{ pTabLabel }}</h2></sc-if>
             <sc-if value="{{ pt.specs }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:22px">
               <sc-for list="{{ pSpecGroups }}" as="g" hint-placeholder-count="2"><div style="display:flex;flex-direction:column">
                 <div style="font:600 15px var(--font);color:var(--accent);padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.25)">{{ g.title }}</div>
@@ -841,7 +841,7 @@ button{cursor:pointer}
             <sc-if value="{{ pt.proj }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:10px">
               <sc-for list="{{ prod.projects }}" as="q" hint-placeholder-count="1"><button onClick="{{ q.go }}" style="border:0;border-bottom:1px solid rgba(255,255,255,.12);background:transparent;padding:12px 0;text-align:start;font:600 17px var(--font);color:#FFFFFF;cursor:pointer;transition:color 160ms" style-hover="color:var(--accent)">{{ q.title }}</button></sc-for>
             </div></sc-if>
-            <sc-if value="{{ prod.capPanel }}" hint-placeholder-val="{{ false }}"><div style="margin-top:auto;padding-top:24px;display:flex"><span style="margin-inline-start:auto;max-width:60%;text-align:end;font:400 13px/1.45 var(--font);color:rgba(255,255,255,.75)">{{ prod.capText }}</span></div></sc-if>
+            <sc-if value="{{ prod.capPanel }}" hint-placeholder-val="{{ false }}"><div style="margin-top:auto;padding-top:24px;display:flex"><span style="margin-inline-start:auto;max-width:60%;text-align:end;font:400 13px/1.45 var(--font);color:rgba(255,255,255,.75)">{{ pCapText }}</span></div></sc-if>
           </div></sc-if>
         </div>
       </section>
@@ -1250,7 +1250,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v082';
+const APP_VER = 'v083';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1856,7 +1856,7 @@ class Component extends DCLogic {
       prod.opts = cmb ? p.opts.map(o => ({ label:this.tr(o.label), vals:o.vals.map(ov => { const on = cmb.sel[o.k] === ov.v; const ok = p.combos.some(c => c.sel[o.k] === ov.v && Object.keys(c.sel).every(k => k === o.k || c.sel[k] === cmb.sel[k])); return { label:this.tr(ov.label), on, bg:on ? 'var(--primary)' : 'var(--bg)', fg:on ? '#fff' : (ok ? 'var(--ink)' : 'var(--muted)'), bd:on ? 'var(--primary)' : 'var(--line)', bs:ok || on ? 'solid' : 'dashed', go:() => this.pickOpt(p, o.k, ov.v) }; }) })) : [];
       if (!cmb && cur && cur.galBar) { const barGo = on => () => { const nr = { ...this.state.route, v:cur.sku + (on ? '-bar' : '') }; const ci = this._eCtx && this._eCtx.gid === gid ? this._eCtx.gi : 0; this.setState({ route:nr, gal:{ id:p.id + '|' + cur.sku + (on ? '|bar' : ''), i:ci } }); try { history.replaceState(null, '', '#' + (this.state.site ? 'site' : '') + this.routeHash(nr)); } catch (e) {} }; const sg = this.state.gal, curGi = sg && sg.id === gid ? sg.i : 0, viewKey = useBar ? 'bar' : ['empty', 'industrial', 'hitech'][curGi] || 'empty';
         const viewGo = (bar, i) => () => { const nr = { ...this.state.route, v:cur.sku + (bar ? '-bar' : '') }; this.setState({ route:nr, gal:{ id:p.id + '|' + cur.sku + (bar ? '|bar' : ''), i } }); try { history.replaceState(null, '', '#' + (this.state.site ? 'site' : '') + this.routeHash(nr)); } catch (e) {} };
-        const tlist = [['empty', 'סט ריק', 'Empty set', false, 0], ['bar', 'סט עם מוט אבטחה', 'Set with security bar', true, 0], ['industrial', 'המראה התעשייתי', 'Industrial look', false, 1], ['hitech', 'המראה של ההייטק', 'Hi-tech look', false, 2]].map(([k, he, en, bar, i]) => { const on = k === viewKey; return { tLabel:lang === 'he' ? he : en, tOn:on, tGo:viewGo(bar, i), tKnobX:on ? (lang === 'he' ? '-18px' : '18px') : '0px', tBg:on ? 'var(--accent)' : '#C9D0D5' }; });
+        const tlist = [['empty', 'סט ריק', 'Empty set', false, 0], ['bar', 'סט עם מוט אבטחה', 'Set with security bar', true, 0], ['industrial', 'המראה התעשייתי', 'Industrial look', false, 1], ['hitech', 'המראה של ההייטק', 'Hi-tech look', false, 2]].map(([k, he, en, bar, i]) => { const on = k === viewKey; return { tLabel:lang === 'he' ? he : en, tOn:on, tGo:on ? viewGo(false, 0) : viewGo(bar, i), tKnobX:on ? (lang === 'he' ? '-18px' : '18px') : '0px', tBg:on ? 'var(--accent)' : '#C9D0D5' }; });
         prod.opts = [{ isToggle:true, tlist, label:lang === 'he' ? 'מוט אבטחה' : 'Security bar', vals:[[false, lang === 'he' ? 'ללא' : 'Without'], [true, lang === 'he' ? 'עם מוט אבטחה' : 'With bar']].map(([on, label]) => { const sel = on === useBar; return { label, on:sel, bg:sel ? 'var(--primary)' : 'var(--bg)', fg:sel ? '#fff' : 'var(--ink)', bd:sel ? 'var(--primary)' : 'var(--line)', bs:'solid', go:barGo(on) }; }) }]; }
       prod.opts = prod.opts.map(o => ({ ...o, notToggle:!o.isToggle })); prod.hasOpts = prod.opts.length > 0; prod.optsUnder = prod.hasOpts && dev.cols === 12; prod.wideImg = p.id === 'rav-ta'; prod.optsSide = prod.hasOpts && dev.cols !== 12;
       const gsl = this.slot('gallery:' + gid, 'gallery', pgal || (p.img ? [p.img] : []), 'גלריה: ' + (cur ? this.tr(cur.name) : this.tr(p.name)) + (cmb ? ' (' + Object.values(cmb.sel).join(' · ') + ')' : ''));
@@ -1870,7 +1870,7 @@ class Component extends DCLogic {
       const fadeMode = !!(cur && cur.gal && pgal && pgal.length > 1);
       if (cur && cur.gal && pgal) { prod.carousel = true; prod.single = false; prod.slides = fadeMode ? [{ src:pgal[gi], alt:this.tr(cur.name), ol:'none', snap:'start', layers:(cur.galBar && !gsl.overridden ? cur.gal.concat(cur.galBar) : pgal).map(src => ({ src, op:src === pgal[gi] ? 1 : 0, fd:gsl.fade })) }] : pgal.map((src, j) => ({ src, alt:this.tr(cur.name) + (gsl.overridden ? ' — ' + (j + 1) : ' — ' + this.tr(GAL_CAP[cur.galKeys[j]])), ol:'none', snap:j === pgal.length - 1 ? 'end' : 'start', layers:[{ src, op:1, fd:700 }] })); }
       else prod.slides = (prod.slides || []).map(sl => ({ ...sl, layers:[{ src:sl.src, op:1, fd:700 }] }));
-      prod.cap = gsl.overridden ? '' : cur && cur.galKeys ? this.tr(cur.name) + ' – ' + this.tr(GAL_CAP[cur.galKeys[gi]]) : p.galKeys && p.galKeys[gi] ? this.tr(p.name) + ' – ' + this.tr(p.galCap[p.galKeys[gi]]) : ''; prod.hasCap = !!prod.cap;
+      prod.cap = gsl.overridden ? '' : cur && cur.galKeys ? this.tr(cur.name) + ' – ' + (useBar ? (lang === 'he' ? 'עם מוט אבטחה' : 'with security bar') + (gi > 0 ? ', ' : '') : '') + (useBar && gi === 0 ? '' : this.tr(GAL_CAP[cur.galKeys[gi]])) : p.galKeys && p.galKeys[gi] ? this.tr(p.name) + ' – ' + this.tr(p.galCap[p.galKeys[gi]]) : ''; prod.hasCap = !!prod.cap;
       prod.hasCap = !!prod.cap; prod.capPanel = prod.hasCap && dev.cols === 12; prod.capBelow = prod.hasCap && dev.cols !== 12; prod.capText = (lang === 'he' ? 'בתמונה: ' : 'Pictured: ') + (prod.cap || '');
       prod.galMode = galMode; prod.gi = gi; prod.gid = gid; prod.galN = galMode ? pgal.length : 0; prod.singleNav = galMode && !(cur && cur.gal);
       this._pc = fadeMode ? { mode:'fade', gid, n:1, idx:0 } : cur && cur.gal && pgal ? { mode:'gal', gid, n:pgal.length, idx:gi } : { mode:'var', gid, n:vs.length, idx:Math.max(0, vs.indexOf(cur)) };
@@ -2041,7 +2041,7 @@ class Component extends DCLogic {
       backdropBg: indMenu && !isTouch ? 'rgba(0,0,0,0.55)' : 'rgba(0,0,0,0.35)', drawerLogo: indMenu && !isTouch ? 'assets/medikup-logo-on-dark.svg?v=2' : 'assets/medikup-logo-bold-light.svg',
       shareAnchored: !!(s.shareOpen && s.shareRect && dev.cols === 12 && R.page === 'product'),
       deskProd: dev.cols === 12, notDeskProd: dev.cols !== 12,
-      ...(() => { if (R.page !== 'product' || dev.cols !== 12 || !prod) return { pTabsOn:false, pTabAbout:true, pTabOther:false, pt:{}, pTabs:[], pTabRel:[], pTabDiag:false, pTabPhoto:true, pTabDiagSrc:'', pTabLabel:'' };
+      ...(() => { if (R.page !== 'product' || dev.cols !== 12 || !prod) return { pCapText:prod ? prod.capText : '', pTabH1:'', pTabSub:true, pTabsOn:false, pTabAbout:true, pTabOther:false, pt:{}, pTabs:[], pTabRel:[], pTabDiag:false, pTabPhoto:true, pTabDiagSrc:'', pTabLabel:'' };
         const he_ = lang === 'he', defs = [{ k:'about', label:he_ ? 'על המוצר' : 'About' }];
         if (prod.hasSpecs && (prod.specGroups || []).length) defs.push({ k:'specs', label:L.specs });
         if ((prod.table || []).length > 1) defs.push({ k:'sizes', label:L.allSizes });
@@ -2053,7 +2053,9 @@ class Component extends DCLogic {
         const diagSrc = diag && diag.src ? (hovN ? 'assets/vec-tilt-bin-' + hovN + '.svg' : diag.src) : '', showDiag = !!diagSrc && (ck === 'specs' || ck === 'sizes');
         const relImgs = rel ? (cur.rel.items || []).map(q => (q.layers && q.layers[0] && q.layers[0].src) || '') : [], relOn = rel && s.relHov != null && !!relImgs[s.relHov];
         const setHl = k => this.setState({ dimHl:k }), feats = prod.features || [], fh = ck === 'feats' && s.featHov != null ? feats[s.featHov] : null, showFeat = !!(fh && fh.img);
-        return { pTabsOn:defs.length > 1, pTabAbout:ck === 'about', pTabOther:ck !== 'about', pTabLabel:cur.label,
+        const he2 = lang === 'he', base = prod.capText || '', dN = hovN || curN;
+        const capTxt = showDiag ? (he2 ? 'בתמונה: שרטוט מידות – רב תא ' : 'Pictured: dimension drawing – Tilt Bin ') + dN : showFeat ? (he2 ? 'בתמונה: ' : 'Pictured: ') + fh.title : relOn ? (he2 ? 'בתמונה: ' : 'Pictured: ') + ((cur.rel.items || [])[s.relHov] || {}).name : base;
+        return { pCapText:capTxt, pTabH1:rel ? cur.label : prod.title, pTabSub:!rel, pTabsOn:defs.length > 1, pTabAbout:ck === 'about', pTabOther:ck !== 'about', pTabLabel:cur.label,
           pt:{ specs:ck === 'specs', sizes:ck === 'sizes', feats:ck === 'feats', rel, proj:ck === 'proj' },
           pTabRel:rel ? (cur.rel.items || []).map((q, i) => ({ name:q.name, go:q.go, img:(q.layers && q.layers[0] && q.layers[0].src) || '', fg:s.relHov === i ? 'var(--accent)' : '#FFFFFF', enter:() => { clearTimeout(this._rhT); this.setState({ relHov:i }); }, leave:() => { clearTimeout(this._rhT); this._rhT = setTimeout(() => this.setState({ relHov:null }), 250); } })) : [],
           pTabDiag:showDiag, pTabPhoto:!showDiag, pTabDiagSrc:diagSrc, pOptsShow:!!prod.optsUnder && !showDiag, pOptsOp:showFeat || relOn ? 0 : 1, pOptsPe:showFeat || relOn ? 'none' : 'auto', pFeatOv:(ck === 'feats' && feats.some(f => f.img)) || rel, pFeatLayers:rel ? relImgs.map((src, i) => ({ src, bg:'#FFFFFF center / contain no-repeat', op:relOn && s.relHov === i ? 1 : 0 })) : feats.filter(f => f.img).map(f => ({ src:f.img, bg:'var(--surface) center / cover no-repeat', op:showFeat && fh === f ? 1 : 0 })),
