@@ -1083,7 +1083,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v036';
+const APP_VER = 'v037';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1614,8 +1614,9 @@ class Component extends DCLogic {
     const results = [];
     if (q) {
       Object.values(PRODUCTS).forEach(p => {
-        if ((p.name.en + ' ' + (p.name.he || '')).toLowerCase().includes(q)) results.push({ name:this.tr(p.name), meta:this.tr(famOf(p.fam).name), go:go({ page:'product', id:p.id }) });
-        (p.variants || []).forEach(v => { if (v.sku.includes(q) || (v.name.en + ' ' + v.name.he).toLowerCase().includes(q)) results.push({ name:this.tr(v.name), meta:'SKU ' + v.sku, go:go({ page:'product', id:p.id, v:v.sku }) }); });
+        const pf = famOf(p.fam); if (!pf || !p.name) return;
+        if ((p.name.en + ' ' + (p.name.he || '')).toLowerCase().includes(q)) results.push({ name:this.tr(p.name), meta:this.tr(pf.name), go:go({ page:'product', id:p.id }) });
+        (p.variants || []).forEach(v => { if (!v || !v.name) return; if (String(v.sku || '').includes(q) || (v.name.en + ' ' + (v.name.he || '')).toLowerCase().includes(q)) results.push({ name:this.tr(v.name), meta:'SKU ' + v.sku, go:go({ page:'product', id:p.id, v:v.sku }) }); });
       });
     }
 
