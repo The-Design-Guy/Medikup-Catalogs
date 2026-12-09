@@ -22,7 +22,8 @@ button{cursor:pointer}
 :focus-visible{outline:2px solid #00AEA9;outline-offset:2px}
 [data-pimg="true"] [data-ph]{inset:0 80px!important}
 [data-pimg="true"] [data-car]{gap:40px!important}
-[data-ppanel="true"]{background:var(--ink);border-radius:var(--r);padding:36px 36px 40px;align-self:start}
+[data-ppanel="true"]{background:var(--ink);border-radius:var(--r);padding:36px 36px 40px;align-self:start;box-sizing:border-box;min-height:calc(100vh - 200px);min-height:calc(100dvh - 200px)}
+[data-ppanel="true"] [style*="background: var(--primary)"][aria-hidden]{background:var(--accent)!important}
 [data-ppanel="true"] h1{color:var(--accent)!important}
 [data-ppanel="true"] p{color:rgba(255,255,255,.86)!important}
 [data-ppanel="true"] [style*="color: var(--muted)"]:not(button):not(button *),[data-ppanel="true"] [style*="color: var(--ink)"]:not(button):not(button *),[data-ppanel="true"] [style*="color:var(--muted)"]:not(button):not(button *),[data-ppanel="true"] [style*="color:var(--ink)"]:not(button):not(button *){color:#FFFFFF!important}
@@ -1185,7 +1186,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v063';
+const APP_VER = 'v064';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
