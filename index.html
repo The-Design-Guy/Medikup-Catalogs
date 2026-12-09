@@ -434,7 +434,8 @@ button{cursor:pointer}
         <sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}">
           <div style="grid-column:1 / -1;display:flex;flex-direction:column;border-top:1px solid var(--line);margin-bottom:32px">
             <sc-for list="{{ results }}" as="r" hint-placeholder-count="3">
-              <button onClick="{{ r.go }}" style="display:flex;align-items:center;gap:16px;border:0;border-bottom:1px solid var(--line);background:transparent;padding:14px 0;text-align:start;min-height:52px">
+              <button onClick="{{ r.go }}" style="display:flex;align-items:center;gap:16px;border:0;border-bottom:1px solid var(--line);background:transparent;padding:10px 0;text-align:start;min-height:52px;cursor:pointer">
+                <span aria-hidden="true" style="flex:0 0 56px;width:56px;height:56px;border-radius:10px;border:1px solid var(--line);background:var(--surface) center / cover no-repeat url({{ r.img }})"></span>
                 <span style="flex:1;font:500 16px var(--font);color:var(--ink)">{{ r.name }}</span>
                 <span style="font:500 13px var(--font);color:var(--muted);font-variant-numeric:tabular-nums">{{ r.meta }}</span>
               </button>
@@ -1083,7 +1084,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v037';
+const APP_VER = 'v038';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1613,10 +1614,11 @@ class Component extends DCLogic {
     const q = s.query.trim().toLowerCase();
     const results = [];
     if (q) {
+      const thumbOf = p => p.img || (p.gallery && p.gallery[0]) || (p.combos && p.combos[0] && p.combos[0].gal && p.combos[0].gal[0]) || (p.variants && p.variants[0] && p.variants[0].img) || '';
       Object.values(PRODUCTS).forEach(p => {
         const pf = famOf(p.fam); if (!pf || !p.name) return;
-        if ((p.name.en + ' ' + (p.name.he || '')).toLowerCase().includes(q)) results.push({ name:this.tr(p.name), meta:this.tr(pf.name), go:go({ page:'product', id:p.id }) });
-        (p.variants || []).forEach(v => { if (!v || !v.name) return; if (String(v.sku || '').includes(q) || (v.name.en + ' ' + (v.name.he || '')).toLowerCase().includes(q)) results.push({ name:this.tr(v.name), meta:'SKU ' + v.sku, go:go({ page:'product', id:p.id, v:v.sku }) }); });
+        if ((p.name.en + ' ' + (p.name.he || '')).toLowerCase().includes(q)) results.push({ name:this.tr(p.name), meta:this.tr(pf.name), img:thumbOf(p), hasImg:!!thumbOf(p), go:go({ page:'product', id:p.id }) });
+        (p.variants || []).forEach(v => { if (!v || !v.name) return; if (String(v.sku || '').includes(q) || (v.name.en + ' ' + (v.name.he || '')).toLowerCase().includes(q)) results.push({ name:this.tr(v.name), meta:'SKU ' + v.sku, img:v.img || thumbOf(p), hasImg:!!(v.img || thumbOf(p)), go:go({ page:'product', id:p.id, v:v.sku }) }); });
       });
     }
 
