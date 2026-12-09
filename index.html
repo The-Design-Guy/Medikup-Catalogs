@@ -299,7 +299,7 @@ button{cursor:pointer}
 </sc-if>
     </div>
     <sc-if value="{{ notIntro }}" hint-placeholder-val="{{ true }}">
-    <header style="position:sticky;top:0;z-index:30;background:{{ hdrBg }};border-bottom:{{ hdrBorder }}">
+    <header style="position:sticky;top:0;z-index:30;background:{{ hdrBg }};border-bottom:2px solid var(--accent)">
       <div dir="ltr" style="max-width:var(--hdrMax);margin:0 auto;padding:0 var(--hdrPad);height:64px;display:flex;align-items:center;gap:var(--g)">
         <button onClick="{{ goHome }}" aria-label="MEDIKUP home" style="border:0;background:transparent;padding:0;display:flex"><sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}"><img src="assets/medikup-logo-bold-light.svg" alt="MEDIKUP" style="height:37px;width:auto;display:block"></sc-if><sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}"><img src="assets/medikup-logo-header.svg?v=2" alt="MEDIKUP" style="height:37px;width:auto;display:block"></sc-if></button>
         <div style="flex:1"></div>
@@ -349,18 +349,6 @@ button{cursor:pointer}
         <button onClick="{{ toggleMenu }}" aria-label="{{ L.menu }}" aria-expanded="{{ menuOpen }}" style="position:relative;z-index:62;width:48px;height:48px;border:0;border-radius:8px;background:transparent;color:{{ hamColor }};cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex:0 0 48px"><span aria-hidden="true" style="position:relative;width:24px;height:24px;display:block"><span style="position:absolute;inset:0;display:flex;opacity:{{ bgA.op }};transform:{{ bgA.tf }};transition:opacity .25s ease, transform .3s cubic-bezier(.2,.8,.2,1)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M416.19,83.81c-8.35-8.34-21.87-8.34-30.22,0L83.81,385.970c-8.34,8.34-8.34,21.87,0,30.22,4.17,4.170,9.64,6.26,15.11,6.26s10.94-2.090,15.11-6.26L416.19,114.03c8.34-8.34,8.34-21.87,0-30.22Z"></path><path d="M96.51,197.23l100.72-100.72c8.34-8.34,8.34-21.87,0-30.22s-21.87-8.34-30.22,0l-100.72,100.72c-8.34,8.34-8.34,21.87,0,30.22,4.17,4.17,9.64,6.26,15.11,6.26s10.94-2.09,15.11-6.26Z"></path><path d="M433.71,302.77c-8.34-8.34-21.87-8.34-30.22,0l-100.72,100.72c-8.34,8.34-8.34,21.87,0,30.22,4.17,4.17,9.64,6.26,15.11,6.26s10.94-2.09,15.11-6.26l100.72-100.72c8.34-8.34,8.34-21.87,0-30.22Z"></path></svg></span><span style="position:absolute;inset:0;display:flex;opacity:{{ bgB.op }};transform:{{ bgB.tf }};transition:opacity .25s ease, transform .3s cubic-bezier(.2,.8,.2,1)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6 6 18"></path></svg></span></span></button>
         </sc-if>
       </div>
-      <sc-if value="{{ indDesk }}" hint-placeholder-val="{{ false }}">
-        <div dir="ltr" style="background:var(--bg);border-top:2px solid var(--accent);border-bottom:1px solid var(--line)"><div style="max-width:var(--hdrMax);margin:0 auto;padding:0 var(--hdrPad);height:36px;display:flex;align-items:center;gap:12px">
-          <sc-if value="{{ showUnits }}" hint-placeholder-val="{{ true }}">
-          <div dir="ltr" role="group" aria-label="Units" style="display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px">
-            <sc-for list="{{ unitOpts }}" as="o" hint-placeholder-count="2">
-              <button onClick="{{ o.go }}" aria-pressed="{{ o.on }}" style="white-space:nowrap;border:0;min-width:36px;padding:3px 10px;border-radius:999px;font:500 12px var(--font);background:{{ o.bg }};color:{{ o.fg }};cursor:pointer">{{ o.label }}</button>
-            </sc-for>
-          </div>
-          </sc-if>
-          <span title="Version" style="font:500 11px var(--font);color:var(--muted);white-space:nowrap">{{ appVer }}</span>
-        </div></div>
-      </sc-if>
       <div onClick="{{ closeMenu }}" aria-hidden="true" style="position:absolute;top:0;left:0;right:0;height:{{ menuH }};z-index:60;background:rgba(0,0,0,0.35);transition:opacity 220ms ease;opacity:{{ menuBackdropOp }};pointer-events:{{ menuPE }}"></div>
       <div role="menu" aria-label="{{ L.menu }}" style="position:absolute;top:0;left:0;right:0;height:{{ menuH }};z-index:61;background:var(--bg);padding:8px var(--m) calc(97px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;overflow:auto;box-shadow:0 20px 40px rgba(0,0,0,0.12);transition:transform 320ms cubic-bezier(.2,.8,.2,1), visibility 320ms;transform:{{ menuTransform }};visibility:{{ menuVis }}">
         <div dir="ltr" style="display:flex;justify-content:space-between;align-items:center;height:48px">
@@ -409,6 +397,18 @@ button{cursor:pointer}
         <div dir="ltr" title="Version" style="width:100%;max-width:560px;margin:0 auto;text-align:center;direction:ltr;font:500 11px var(--font);color:var(--muted)">{{ appVer }}</div>
       </div>
     </header>
+    </sc-if>
+    <sc-if value="{{ indDesk }}" hint-placeholder-val="{{ false }}">
+        <div dir="ltr"><div style="max-width:var(--hdrMax);margin:0 auto;padding:24px var(--hdrPad) 0;display:flex;align-items:center;gap:12px">
+          <sc-if value="{{ showUnits }}" hint-placeholder-val="{{ true }}">
+          <div dir="ltr" role="group" aria-label="Units" style="display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px">
+            <sc-for list="{{ unitOpts }}" as="o" hint-placeholder-count="2">
+              <button onClick="{{ o.go }}" aria-pressed="{{ o.on }}" style="white-space:nowrap;border:0;min-width:36px;padding:3px 10px;border-radius:999px;font:500 12px var(--font);background:{{ o.bg }};color:{{ o.fg }};cursor:pointer">{{ o.label }}</button>
+            </sc-for>
+          </div>
+          </sc-if>
+          <span title="Version" style="font:500 11px var(--font);color:var(--muted);white-space:nowrap">{{ appVer }}</span>
+        </div></div>
     </sc-if>
 
     <sc-if value="{{ hasCrumbs }}" hint-placeholder-val="{{ false }}">
@@ -1131,7 +1131,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v040';
+const APP_VER = 'v041';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1911,7 +1911,7 @@ class Component extends DCLogic {
       hsList: s.hotspots.map((h, i) => ({ label:PRODUCTS[h.pid].name.en + (h.v ? ' · ' + h.v : ''), coords:`x ${h.x.toFixed(2)} · y ${h.y.toFixed(2)}`, remove:() => { const hotspots = s.hotspots.filter((_, j) => j !== i); this.setState({ hotspots, pop:null }); this.persist({ hotspots }); } })),
       // site
       goHome: go({ page:'home' }), goIndustrial: go({ page:'industrial' }), goProject: go({ page:'project', id:'p1' }), goRavProduct: go({ page:'product', id:'rav-ta', v:'2040' }),
-      hdrBorder: indMenu && !isTouch ? '0' : '2px solid var(--accent)', indDesk: indMenu && !isTouch, oldDesk: !indMenu && !isTouch, indMob: indMenu, oldMob: !indMenu,
+      indDesk: indMenu && !isTouch, oldDesk: !indMenu && !isTouch, indMob: indMenu, oldMob: !indMenu,
       indNav: IND_NAV.map((m, i) => { const hasSub = !!m.subs, open = s.navOpen === i, mopen = s.mNavOpen === i, cur = !hasSub && m.r && R.page === m.r.page;
         const subs = (m.subs || []).map(u => { const soon = !u.r, act = u.r && R.page === u.r.page && R.id === u.r.id; return { label:this.tr(u.label), soon, go:soon ? undefined : () => { this.setState({ navOpen:null, mNavOpen:null, menu:false }); this.go(u.r); }, fg:soon ? 'var(--muted)' : act ? 'var(--primary)' : 'var(--ink)', cursor:soon ? 'default' : 'pointer', hov:soon ? '' : 'background:#EEF1F3;color:var(--primary)' }; });
         const nav = () => { if (m.r) { this.setState({ navOpen:null, menu:false }); this.go(m.r); } };
