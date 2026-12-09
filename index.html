@@ -27,6 +27,17 @@ button{cursor:pointer}
 [data-featov]{inset-inline-start:56px;inset-inline-end:-56px}
 [data-pimg="true"] [data-chev]{display:none!important}
 [data-shhide="true"]{visibility:hidden}
+[data-shdark="true"]{background:var(--ink)!important;color:#FFFFFF!important;box-shadow:none!important}
+[data-shdark="true"] h2{color:#FFFFFF!important}
+[data-shdark="true"] span[style*="#006197"]{color:var(--accent)!important}
+[data-shdark="true"] p{color:rgba(255,255,255,.78)!important}
+[data-shdark="true"] button{color:#FFFFFF!important}
+[data-shdark="true"] button > span[aria-hidden]{background:rgba(255,255,255,.08)!important}
+[data-shdark="true"] [style*="F4F6F7" i],[data-shdark="true"] [style*="244, 246, 247"]{background:rgba(255,255,255,.08)!important}
+[data-shdark="true"] [style*="5B6770" i],[data-shdark="true"] [style*="91, 103, 112"]{color:rgba(255,255,255,.7)!important}
+[data-shdark="true"] button[style*="background: rgb(0, 97, 151)"],[data-shdark="true"] button[style*="background:#006197" i],[data-shdark="true"] button[style*="background: #006197" i]{background:var(--accent)!important}
+[data-shdark="true"] button[style*="#006197"]{color:var(--accent)!important}
+
 [data-ppanel="true"]{background:var(--ink);border-radius:var(--r);padding:36px 36px 40px;align-self:start;box-sizing:border-box;height:calc(100vh - 200px);height:calc(100dvh - 200px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
 [data-ppanel="true"] [style*="background: var(--primary)"][aria-hidden]{background:var(--accent)!important}
 [data-ppanel="true"] [data-pcta]{margin-top:auto!important;padding-top:24px}
@@ -318,7 +329,7 @@ button{cursor:pointer}
 </sc-if>
     <sc-if value="{{ sh.show }}" hint-placeholder-val="{{ false }}">
   <div onClick="{{ sh.close }}" style="position:{{ ovPos }};top:0;left:0;right:0;height:{{ ovH }};z-index:170;background:{{ sh.ovBg }};display:flex;align-items:{{ sh.align }};justify-content:center;padding:{{ sh.pad }}">
-    <div onClick="{{ stop }}" role="dialog" aria-modal="true" aria-label="{{ sh.title }}" dir="{{ dir }}" style="position:relative;width:100%;max-width:480px;background:#FFFFFF;border-radius:{{ sh.radius }};padding:24px 22px calc(24px + env(safe-area-inset-bottom));box-sizing:border-box;display:flex;flex-direction:column;gap:18px;color:#1D2327;box-shadow:0 20px 60px rgba(0,0,0,0.2);font-family:Heebo,sans-serif;{{ sh.anchorCss }}">
+    <div onClick="{{ stop }}" role="dialog" aria-modal="true" aria-label="{{ sh.title }}" dir="{{ dir }}" data-shdark="{{ sh.dark }}" style="position:relative;width:100%;max-width:480px;background:#FFFFFF;border-radius:{{ sh.radius }};padding:24px 22px calc(24px + env(safe-area-inset-bottom));box-sizing:border-box;display:flex;flex-direction:column;gap:18px;color:#1D2327;box-shadow:0 20px 60px rgba(0,0,0,0.2);font-family:Heebo,sans-serif;{{ sh.anchorCss }}">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
         <div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font:500 13px Heebo;color:#006197">{{ sh.kicker }}</span><h2 style="margin:0;font:800 26px/1.15 Heebo;letter-spacing:-.01em">{{ sh.title }}</h2></div>
         <button type="button" onClick="{{ sh.close }}" aria-label="{{ sh.closeLabel }}" style="border:0;background:transparent;color:#1D2327;width:44px;height:44px;margin:-8px -10px 0 -10px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:0 0 44px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12"></path><path d="M18 6 6 18"></path></svg></button>
@@ -1250,7 +1261,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v083';
+const APP_VER = 'v084';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -2106,7 +2117,7 @@ class Component extends DCLogic {
         const copy = async () => { let ok = false; try { await navigator.clipboard.writeText(url); ok = true; } catch (er) {} this.setState({ shareCopy: ok ? 'ok' : 'fail' }); clearTimeout(this._shT); if (ok) this._shT = setTimeout(() => this.setState({ shareCopy:'' }), 1800); };
         const he = lang === 'he', mob = this.touch;
         const ar = s.shareOpen && s.shareRect && dev.cols === 12 && R.page === 'product' ? s.shareRect : null;
-        return { show: !!s.shareOpen, close: () => this.setState({ shareOpen:false, shareRect:null }), url, page, ovBg: ar ? 'transparent' : 'rgba(20,26,30,0.55)', anchorCss: ar ? `position:fixed;top:${ar.top}px;left:${ar.left}px;width:${ar.width}px;height:${ar.height}px;max-width:none;border-radius:var(--r);padding:36px;justify-content:flex-start;animation:famFade 300ms ease both` : '',
+        return { show: !!s.shareOpen, dark: !!ar, close: () => this.setState({ shareOpen:false, shareRect:null }), url, page, ovBg: ar ? 'transparent' : 'rgba(20,26,30,0.55)', anchorCss: ar ? `position:fixed;top:${ar.top}px;left:${ar.left}px;width:${ar.width}px;height:${ar.height}px;max-width:none;border-radius:var(--r);padding:36px;justify-content:flex-start;animation:famFade 300ms ease both` : '',
           align: mob ? 'flex-end' : 'center', pad: mob ? '0' : '20px', radius: mob ? '16px 16px 0 0' : '16px',
           kicker: he ? 'שיתוף' : 'Share', title: he ? 'שיתוף העמוד' : 'Share this page', closeLabel: he ? 'סגירה' : 'Close',
           lWa: 'WhatsApp', lSms: he ? 'הודעה' : 'Messages', lMail: he ? 'אימייל' : 'Email', lCopy: he ? 'העתקה' : 'Copy link',
