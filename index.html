@@ -21,6 +21,9 @@ button,input,select,textarea{font-family:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid #00AEA9;outline-offset:2px}
 [data-pimg="true"] [data-ph]{inset:0!important}
+[data-pimg="true"] [data-pscroll] > div{aspect-ratio:auto!important;height:var(--pImgH)!important}
+[data-pimg="true"] [data-sbox]{aspect-ratio:auto!important;height:var(--pImgH)!important}
+[data-featov]{aspect-ratio:auto!important;height:var(--pImgH)!important}
 [data-pimg="true"][data-wide="true"] [data-ph],[data-pimg="true"][data-wide="true"] [data-sly]{inset:0!important;background-size:100% auto!important}
 [data-pimg="true"] [data-car]{gap:0!important;margin-inline-start:56px!important;margin-inline-end:-56px!important}
 [data-pimg="true"] [data-sbox]{margin-inline-start:56px;margin-inline-end:-56px}
@@ -687,7 +690,7 @@ button{cursor:pointer}
 
     <sc-if value="{{ pProduct }}" hint-placeholder-val="{{ false }}">
       <section data-screen-label="Product" style="max-width:var(--maxw);margin:0 auto;padding:24px var(--m) 0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--g);row-gap:32px">
-        <div data-pimg="{{ deskProd }}" data-wide="{{ prod.wideImg }}" style="grid-column:var(--spA);grid-row:var(--heroRow);position:relative;display:flex;flex-direction:column;gap:12px;min-width:0">
+        <div data-pimg="{{ deskProd }}" data-wide="{{ prod.wideImg }}" style="--pImgH:{{ pImgH }};--optIn:0px;grid-column:var(--spA);grid-row:var(--heroRow);position:relative;display:flex;flex-direction:column;gap:12px;min-width:0">
           <sc-if value="{{ pTabDiag }}" hint-placeholder-val="{{ false }}"><div style="padding:8% 10%;animation:famFade 360ms ease both"><div dir="ltr" style="position:relative;aspect-ratio:418/380;width:100%"><div role="img" aria-label="{{ prod.title }}" style="position:absolute;left:2.392%;top:0;width:95.268%;height:92.632%;background:center / contain no-repeat url({{ pTabDiagSrc }})"></div>{{ pDimSvg }}</div></div></sc-if>
           <sc-if value="{{ pFeatOv }}" hint-placeholder-val="{{ false }}"><div data-featov="1" aria-hidden="true" style="position:absolute;top:0;z-index:3;aspect-ratio:1/1;border-radius:var(--r);overflow:hidden;pointer-events:none"><sc-for list="{{ pFeatLayers }}" as="fl" hint-placeholder-count="0"><div style="position:absolute;inset:0;background:{{ fl.bg }} url({{ fl.src }});opacity:{{ fl.op }};transition:opacity 1000ms ease"></div></sc-for></div></sc-if>
           <sc-if value="{{ pTabPhoto }}" hint-placeholder-val="{{ true }}">
@@ -740,19 +743,17 @@ button{cursor:pointer}
           </sc-if>
             </sc-if>
           <sc-if value="{{ pOptsShow }}" hint-placeholder-val="{{ false }}">
-              <div style="opacity:{{ pOptsOp }};pointer-events:{{ pOptsPe }};transition:opacity 1000ms ease;display:flex;flex-direction:column;gap:16px;margin-top:12px;align-items:center">
-                <sc-for list="{{ prod.opts }}" as="og" hint-placeholder-count="2">
+              <div style="opacity:{{ pOptsOp }};pointer-events:{{ pOptsPe }};transition:opacity 1000ms ease;display:flex;flex-direction:column;gap:10px;margin-top:12px;align-items:center">
+                <sc-for list="{{ pOptsUnder }}" as="og" hint-placeholder-count="2">
                   <sc-if value="{{ og.isToggle }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:14px;width:100%"><sc-for list="{{ og.tlist }}" as="tt" hint-placeholder-count="4"><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--g);align-items:center;width:100%">
                   <span style="grid-column:3 / span 2;font:600 15px var(--font);color:var(--ink);white-space:nowrap">{{ tt.tLabel }}</span>
                   <button role="switch" aria-checked="{{ tt.tOn }}" aria-label="{{ tt.tLabel }}" onClick="{{ tt.tGo }}" style="grid-column:5;justify-self:start;position:relative;width:42px;height:24px;border:0;border-radius:999px;background:{{ tt.tBg }};padding:0;cursor:pointer;transition:background 220ms ease"><span aria-hidden="true" style="position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25);transform:translateX({{ tt.tKnobX }});transition:transform 220ms cubic-bezier(.2,.8,.2,1)"></span></button>
                 </div></sc-for></div></sc-if>
-                <sc-if value="{{ og.notToggle }}" hint-placeholder-val="{{ true }}"><div role="radiogroup" aria-label="{{ og.label }}" style="display:flex;flex-direction:column;gap:8px;align-items:center">
-                    <span style="font:600 14px var(--font);color:var(--ink)">{{ og.label }}</span>
-                    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
-                      <sc-for list="{{ og.vals }}" as="ov" hint-placeholder-count="3">
-                        <button role="radio" aria-checked="{{ ov.on }}" onClick="{{ ov.go }}" style="height:40px;padding:0 16px;border-radius:8px;border:1.5px {{ ov.bs }} {{ ov.bd }};background:{{ ov.bg }};color:{{ ov.fg }};font:600 14px var(--font);cursor:pointer;transition:border-color 160ms, background 160ms" style-hover="border-color:var(--primary)">{{ ov.label }}</button>
-                      </sc-for>
-                    </div>
+                <sc-if value="{{ og.notToggle }}" hint-placeholder-val="{{ true }}"><div role="radiogroup" aria-label="{{ og.label }}" style="display:flex;align-items:center;gap:6px 16px;width:100%;flex-wrap:wrap;margin-inline-start:var(--optIn)">
+                    <span style="flex:0 0 auto;min-width:64px;font:500 13px var(--font);color:var(--muted)">{{ og.label }}</span>
+                    <sc-for list="{{ og.vals }}" as="ov" hint-placeholder-count="3">
+                      <button role="radio" aria-checked="{{ ov.on }}" onClick="{{ ov.go }}" onMouseEnter="{{ ov.enter }}" onMouseLeave="{{ ov.leave }}" style="display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;padding:4px 0;font:600 13px var(--font);color:{{ ov.fg }};cursor:pointer;opacity:{{ ov.op }};transition:color 160ms" style-hover="color:var(--accent)"><span aria-hidden="true" style="flex:0 0 18px;width:18px;height:18px;box-sizing:border-box;border-radius:50%;border:2px solid {{ ov.ring }};background:{{ ov.dot }};box-shadow:inset 0 0 0 3px #FFFFFF;transition:background 160ms, border-color 160ms"></span>{{ ov.label }}</button>
+                    </sc-for>
                   </div></sc-if>
                 </sc-for>
               </div>
@@ -821,6 +822,10 @@ button{cursor:pointer}
           <sc-if value="{{ prod.hasPrice }}" hint-placeholder-val="{{ false }}">
             <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span style="font:700 28px var(--font);color:var(--ink);font-variant-numeric:tabular-nums">{{ prod.price }}</span><span style="font:600 11px var(--font);padding:3px 8px;border-radius:999px;background:#FFF0D6;color:#7A4B00">{{ prod.priceNote }}</span></div>
           </sc-if>
+          <sc-if value="{{ pColor }}" hint-placeholder-val="{{ false }}"><div role="radiogroup" aria-label="{{ pColor.label }}" style="display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.18)">
+            <span style="font:600 16px var(--font);color:var(--accent);padding:16px 0 8px">{{ pColor.label }}</span>
+            <sc-for list="{{ pColor.vals }}" as="cv" hint-placeholder-count="2"><button role="radio" aria-checked="{{ cv.on }}" onClick="{{ cv.go }}" onMouseEnter="{{ cv.enter }}" onMouseLeave="{{ cv.leave }}" style="display:flex;align-items:center;gap:10px;border:0;border-bottom:1px solid rgba(255,255,255,.1);background:transparent;padding:12px 0;font:600 15px var(--font);color:{{ cv.fgD }};cursor:pointer;text-align:start;transition:color 160ms" style-hover="color:var(--accent)"><span aria-hidden="true" style="flex:0 0 18px;width:18px;height:18px;box-sizing:border-box;border-radius:50%;border:2px solid {{ cv.ringD }};background:{{ cv.dotD }};box-shadow:inset 0 0 0 3px var(--ink)"></span>{{ cv.label }}</button></sc-for>
+          </div></sc-if>
           <sc-if value="{{ deskCta }}" hint-placeholder-val="{{ false }}">
           <div data-pcta="1" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;align-items:flex-end">
             <sc-if value="{{ quoteOn }}" hint-placeholder-val="{{ true }}">
@@ -1261,7 +1266,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v084';
+const APP_VER = 'v085';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1572,7 +1577,7 @@ class Component extends DCLogic {
   }
   go(route) {
     this._t0 = Date.now();
-    this.setState({ route, menu: false, pop: null, thumb: 0, copied: false, gal: null, galPause: null, slotIdx: {}, hov: null, famOpen: null, famLast: null, navOpen: null, mNavOpen: null, pTab: route.page === 'product' && this.state.route && this.state.route.id === route.id ? this.state.pTab : null, szHov: null, featHov: null, relHov: null, dimHl: null, now: this._t0 });
+    this.setState({ route, menu: false, pop: null, thumb: 0, copied: false, gal: null, galPause: null, slotIdx: {}, hov: null, famOpen: null, famLast: null, navOpen: null, mNavOpen: null, pTab: route.page === 'product' && this.state.route && this.state.route.id === route.id ? this.state.pTab : null, szHov: null, featHov: null, relHov: null, optHov: null, dimHl: null, now: this._t0 });
     try { history.replaceState(null, '', '#' + (this.state.site ? 'site' : '') + this.routeHash(route)); } catch (e) {}
     const top = () => { if (this._cv) this._cv.scrollTop = 0; window.scrollTo(0, 0); if (document.scrollingElement) document.scrollingElement.scrollTop = 0; };
     top(); requestAnimationFrame(top);
@@ -1864,7 +1869,7 @@ class Component extends DCLogic {
       prod.descFallback = lang === 'he' && p.desc && !p.desc.he;
       prod.hasVariants = vs.length > 0; prod.carousel = vs.length > 1; prod.single = !prod.carousel; prod.slides = vs.map((v, i) => ({ zoom:() => this.setState({ lb:{ src:v.img, alt:this.tr(v.name) } }), src:v.img, alt:this.tr(v.name), ol:'none', snap:i === vs.length - 1 ? 'end' : 'start' }));
       let cmb = p.combos ? this.comboOf(p) : null, pgal = cmb ? cmb.gal : (cur && (useBar ? cur.galBar : cur.gal)) || p.gallery, gid = p.id + (cmb ? '|' + JSON.stringify(cmb.sel) : cur ? '|' + cur.sku + (useBar ? '|bar' : '') : '');
-      prod.opts = cmb ? p.opts.map(o => ({ label:this.tr(o.label), vals:o.vals.map(ov => { const on = cmb.sel[o.k] === ov.v; const ok = p.combos.some(c => c.sel[o.k] === ov.v && Object.keys(c.sel).every(k => k === o.k || c.sel[k] === cmb.sel[k])); return { label:this.tr(ov.label), on, bg:on ? 'var(--primary)' : 'var(--bg)', fg:on ? '#fff' : (ok ? 'var(--ink)' : 'var(--muted)'), bd:on ? 'var(--primary)' : 'var(--line)', bs:ok || on ? 'solid' : 'dashed', go:() => this.pickOpt(p, o.k, ov.v) }; }) })) : [];
+      prod.opts = cmb ? p.opts.map(o => ({ k:o.k, label:this.tr(o.label), vals:o.vals.map(ov => { const on = cmb.sel[o.k] === ov.v; const pc = p.combos.find(c => c.sel[o.k] === ov.v && Object.keys(c.sel).every(k => k === o.k || c.sel[k] === cmb.sel[k])), ok = !!pc; return { v:ov.v, prev:pc && pc.gal ? pc.gal[0] : '', label:this.tr(ov.label), on, ok, bg:on ? 'var(--primary)' : 'var(--bg)', fg:on ? '#fff' : (ok ? 'var(--ink)' : 'var(--muted)'), bd:on ? 'var(--primary)' : 'var(--line)', bs:ok || on ? 'solid' : 'dashed', go:() => this.pickOpt(p, o.k, ov.v) }; }) })) : [];
       if (!cmb && cur && cur.galBar) { const barGo = on => () => { const nr = { ...this.state.route, v:cur.sku + (on ? '-bar' : '') }; const ci = this._eCtx && this._eCtx.gid === gid ? this._eCtx.gi : 0; this.setState({ route:nr, gal:{ id:p.id + '|' + cur.sku + (on ? '|bar' : ''), i:ci } }); try { history.replaceState(null, '', '#' + (this.state.site ? 'site' : '') + this.routeHash(nr)); } catch (e) {} }; const sg = this.state.gal, curGi = sg && sg.id === gid ? sg.i : 0, viewKey = useBar ? 'bar' : ['empty', 'industrial', 'hitech'][curGi] || 'empty';
         const viewGo = (bar, i) => () => { const nr = { ...this.state.route, v:cur.sku + (bar ? '-bar' : '') }; this.setState({ route:nr, gal:{ id:p.id + '|' + cur.sku + (bar ? '|bar' : ''), i } }); try { history.replaceState(null, '', '#' + (this.state.site ? 'site' : '') + this.routeHash(nr)); } catch (e) {} };
         const tlist = [['empty', 'סט ריק', 'Empty set', false, 0], ['bar', 'סט עם מוט אבטחה', 'Set with security bar', true, 0], ['industrial', 'המראה התעשייתי', 'Industrial look', false, 1], ['hitech', 'המראה של ההייטק', 'Hi-tech look', false, 2]].map(([k, he, en, bar, i]) => { const on = k === viewKey; return { tLabel:lang === 'he' ? he : en, tOn:on, tGo:on ? viewGo(false, 0) : viewGo(bar, i), tKnobX:on ? (lang === 'he' ? '-18px' : '18px') : '0px', tBg:on ? 'var(--accent)' : '#C9D0D5' }; });
@@ -2052,7 +2057,7 @@ class Component extends DCLogic {
       backdropBg: indMenu && !isTouch ? 'rgba(0,0,0,0.55)' : 'rgba(0,0,0,0.35)', drawerLogo: indMenu && !isTouch ? 'assets/medikup-logo-on-dark.svg?v=2' : 'assets/medikup-logo-bold-light.svg',
       shareAnchored: !!(s.shareOpen && s.shareRect && dev.cols === 12 && R.page === 'product'),
       deskProd: dev.cols === 12, notDeskProd: dev.cols !== 12,
-      ...(() => { if (R.page !== 'product' || dev.cols !== 12 || !prod) return { pCapText:prod ? prod.capText : '', pTabH1:'', pTabSub:true, pTabsOn:false, pTabAbout:true, pTabOther:false, pt:{}, pTabs:[], pTabRel:[], pTabDiag:false, pTabPhoto:true, pTabDiagSrc:'', pTabLabel:'' };
+      ...(() => { if (R.page !== 'product' || dev.cols !== 12 || !prod) return { pOptsUnder:[], pColor:null, pOptPrev:'', pImgH:'auto', pCapText:prod ? prod.capText : '', pTabH1:'', pTabSub:true, pTabsOn:false, pTabAbout:true, pTabOther:false, pt:{}, pTabs:[], pTabRel:[], pTabDiag:false, pTabPhoto:true, pTabDiagSrc:'', pTabLabel:'' };
         const he_ = lang === 'he', defs = [{ k:'about', label:he_ ? 'על המוצר' : 'About' }];
         if (prod.hasSpecs && (prod.specGroups || []).length) defs.push({ k:'specs', label:L.specs });
         if ((prod.table || []).length > 1) defs.push({ k:'sizes', label:L.allSizes });
@@ -2063,13 +2068,18 @@ class Component extends DCLogic {
         const diag = (prod.diagrams || [])[0], curN = ((prod.table || []).find(r => r.fw === 600) || {}).n, hovN = ck === 'sizes' && s.szHov ? s.szHov : curN;
         const diagSrc = diag && diag.src ? (hovN ? 'assets/vec-tilt-bin-' + hovN + '.svg' : diag.src) : '', showDiag = !!diagSrc && (ck === 'specs' || ck === 'sizes');
         const relImgs = rel ? (cur.rel.items || []).map(q => (q.layers && q.layers[0] && q.layers[0].src) || '') : [], relOn = rel && s.relHov != null && !!relImgs[s.relHov];
+        const optPrevAll = [...new Set((prod.opts || []).flatMap(o => (o.vals || []).map(v => v.prev).filter(Boolean)))], optPrevAny = !rel && ck !== 'feats' && optPrevAll.length > 0, optPrevNow = s.optHov ? (((prod.opts || []).find(o => o.k === s.optHov.k) || { vals:[] }).vals.find(v => v.v === s.optHov.v) || {}).prev : '';
         const setHl = k => this.setState({ dimHl:k }), feats = prod.features || [], fh = ck === 'feats' && s.featHov != null ? feats[s.featHov] : null, showFeat = !!(fh && fh.img);
         const he2 = lang === 'he', base = prod.capText || '', dN = hovN || curN;
         const capTxt = showDiag ? (he2 ? 'בתמונה: שרטוט מידות – רב תא ' : 'Pictured: dimension drawing – Tilt Bin ') + dN : showFeat ? (he2 ? 'בתמונה: ' : 'Pictured: ') + fh.title : relOn ? (he2 ? 'בתמונה: ' : 'Pictured: ') + ((cur.rel.items || [])[s.relHov] || {}).name : base;
-        return { pCapText:capTxt, pTabH1:rel ? cur.label : prod.title, pTabSub:!rel, pTabsOn:defs.length > 1, pTabAbout:ck === 'about', pTabOther:ck !== 'about', pTabLabel:cur.label,
+        const oh = s.optHov, mkV = (o, v) => { const hov = oh && oh.k === o.k && oh.v === v.v; return { ...v, fg:v.on ? 'var(--ink)' : 'var(--muted)', op:v.ok || v.on ? 1 : .45, ring:v.on || hov ? 'var(--accent)' : '#B9C2C8', dot:v.on ? 'var(--accent)' : 'transparent', fgD:v.on || hov ? 'var(--accent)' : '#FFFFFF', ringD:v.on || hov ? 'var(--accent)' : 'rgba(255,255,255,.5)', dotD:v.on ? 'var(--accent)' : 'transparent', enter:v.prev && !v.on ? () => { clearTimeout(this._ohT); this.setState({ optHov:{ k:o.k, v:v.v } }); } : undefined, leave:() => { clearTimeout(this._ohT); this._ohT = setTimeout(() => this.setState({ optHov:null }), 200); } }; };
+        const optsAll = prod.opts || [], colorG = optsAll.find(o => o.k === 'color'), optPrev = oh ? ((optsAll.find(o => o.k === oh.k) || { vals:[] }).vals.find(v => v.v === oh.v) || {}).prev : '';
+        const underG = optsAll.filter(o => o.isToggle || o.k !== 'color').map(o => o.isToggle ? o : { ...o, vals:o.vals.map(v => mkV(o, v)) });
+        const nTog = underG.reduce((n, o) => n + (o.isToggle ? (o.tlist || []).length : 1), 0);
+        return { pOptsUnder:underG, pColor:colorG ? { label:colorG.label, vals:colorG.vals.map(v => mkV(colorG, v)) } : null, pOptPrev:optPrev || '', pImgH:nTog ? `calc(100dvh - 200px - ${nTog * 40 + 28}px)` : 'calc(100dvh - 200px)', pCapText:capTxt, pTabH1:rel ? cur.label : prod.title, pTabSub:!rel, pTabsOn:defs.length > 1, pTabAbout:ck === 'about', pTabOther:ck !== 'about', pTabLabel:cur.label,
           pt:{ specs:ck === 'specs', sizes:ck === 'sizes', feats:ck === 'feats', rel, proj:ck === 'proj' },
           pTabRel:rel ? (cur.rel.items || []).map((q, i) => ({ name:q.name, go:q.go, img:(q.layers && q.layers[0] && q.layers[0].src) || '', fg:s.relHov === i ? 'var(--accent)' : '#FFFFFF', enter:() => { clearTimeout(this._rhT); this.setState({ relHov:i }); }, leave:() => { clearTimeout(this._rhT); this._rhT = setTimeout(() => this.setState({ relHov:null }), 250); } })) : [],
-          pTabDiag:showDiag, pTabPhoto:!showDiag, pTabDiagSrc:diagSrc, pOptsShow:!!prod.optsUnder && !showDiag, pOptsOp:showFeat || relOn ? 0 : 1, pOptsPe:showFeat || relOn ? 'none' : 'auto', pFeatOv:(ck === 'feats' && feats.some(f => f.img)) || rel, pFeatLayers:rel ? relImgs.map((src, i) => ({ src, bg:'#FFFFFF center / contain no-repeat', op:relOn && s.relHov === i ? 1 : 0 })) : feats.filter(f => f.img).map(f => ({ src:f.img, bg:'var(--surface) center / cover no-repeat', op:showFeat && fh === f ? 1 : 0 })),
+          pTabDiag:showDiag, pTabPhoto:!showDiag, pTabDiagSrc:diagSrc, pOptsShow:!!prod.optsUnder && !showDiag, pOptsOp:showFeat || relOn ? 0 : 1, pOptsPe:showFeat || relOn ? 'none' : 'auto', pFeatOv:(ck === 'feats' && feats.some(f => f.img)) || rel || !!optPrevAny, pFeatLayers:optPrevAny ? optPrevAll.map(src => ({ src, bg:'var(--surface) center / contain no-repeat', op:src === (s.optHov ? optPrevNow : '') ? 1 : 0 })) : rel ? relImgs.map((src, i) => ({ src, bg:'#FFFFFF center / contain no-repeat', op:relOn && s.relHov === i ? 1 : 0 })) : feats.filter(f => f.img).map(f => ({ src:f.img, bg:'var(--surface) center / cover no-repeat', op:showFeat && fh === f ? 1 : 0 })),
           pDimSvg:showDiag && hovN ? dimSvg(hovN, L, s.dimHl, setHl) : null,
           pTable:(prod.table || []).map(r => { const rowOn = ck === 'sizes' && s.szHov === r.n, hl = rowOn ? s.dimHl : null, c = k => hl === k ? 'var(--accent)' : 'inherit', b = k => hl === k ? '0 0 .7px currentColor, 0 0 .7px currentColor' : 'none';
             return { ...r, fg:rowOn || r.fw === 600 ? 'var(--accent)' : '#FFFFFF', enter:() => this.setState({ szHov:r.n }), leave:() => this.setState({ szHov:null, dimHl:null }), ew:() => this.setState({ szHov:r.n, dimHl:'w' }), eh:() => this.setState({ szHov:r.n, dimHl:'h' }), ed:() => this.setState({ szHov:r.n, dimHl:'d' }), ex:() => this.setState({ dimHl:null }), cw:c('w'), ch:c('h'), cd:c('d'), bw:b('w'), bh:b('h'), bd:b('d') }; }),
