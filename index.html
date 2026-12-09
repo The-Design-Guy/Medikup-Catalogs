@@ -1155,7 +1155,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v057';
+const APP_VER = 'v058';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1416,7 +1416,7 @@ class Component extends DCLogic {
   }
   parseHash() {
     const raw = (location.hash || '').replace(/^#/, '');
-    const site = true;
+    const site = !/[?&]studio\b/.test(location.search);
     const p = raw.replace(/^site/, '').split('/').filter(Boolean);
     let route = { page: 'home' };
     if (p[0] === 'industrial') route = { page: 'industrial' };
