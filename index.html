@@ -360,15 +360,15 @@ button{cursor:pointer}
         </sc-if>
       </div>
       <div onClick="{{ closeMenu }}" aria-hidden="true" style="position:absolute;top:0;left:0;right:0;height:{{ menuH }};z-index:60;background:rgba(0,0,0,0.35);transition:opacity 220ms ease;opacity:{{ menuBackdropOp }};pointer-events:{{ menuPE }}"></div>
-      <div role="menu" aria-label="{{ L.menu }}" style="position:absolute;top:0;{{ menuBox }}height:{{ menuH }};z-index:61;background:var(--bg);padding:8px var(--m) calc(97px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;overflow:auto;box-shadow:0 20px 40px rgba(0,0,0,0.12);transition:transform 320ms cubic-bezier(.2,.8,.2,1), visibility 320ms;transform:{{ menuTransform }};visibility:{{ menuVis }}">
+      <div role="menu" aria-label="{{ L.menu }}" style="position:absolute;top:0;{{ menuBox }}height:{{ menuH }};z-index:61;background:var(--bg);padding:8px var(--m) calc(97px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;overflow:auto;box-shadow:0 20px 40px rgba(0,0,0,0.12);transition:transform 320ms cubic-bezier(.2,.8,.2,1), visibility 320ms;transform:{{ menuTransform }};visibility:{{ menuVis }};{{ menuExtra }}">
         <div dir="ltr" style="display:flex;justify-content:space-between;align-items:center;height:48px">
           <sc-if value="{{ notDeskDrawer }}" hint-placeholder-val="{{ true }}"><button onClick="{{ goHome }}" aria-label="MEDIKUP home" style="border:0;background:transparent;padding:0;cursor:pointer;display:flex"><img src="assets/medikup-logo-bold-light.svg" alt="" style="display:block;height:37px;width:auto"></button></sc-if>
           <span aria-hidden="true" style="width:48px;height:48px"></span>
         </div>
         <sc-if value="{{ deskDrawer }}" hint-placeholder-val="{{ false }}">
-        <div style="width:100%;margin:24px auto 0;display:flex;flex-direction:column;gap:4px">
+        <div style="width:100%;margin:0;display:flex;flex-direction:column;gap:6px">
           <sc-for list="{{ drawerLinks }}" as="d" hint-placeholder-count="4">
-            <button role="menuitem" onClick="{{ d.go }}" disabled="{{ d.soon }}" style="border:0;background:transparent;text-align:start;padding:0 16px;height:60px;border-radius:8px;font:600 22px var(--font);color:{{ d.fg }};display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:{{ d.cursor }};transition:background 140ms, color 140ms" style-hover="{{ d.hov }}">{{ d.label }}<sc-if value="{{ d.soon }}" hint-placeholder-val="{{ false }}"><span style="font:600 12px var(--font);padding:2px 8px;border-radius:999px;background:var(--surface);color:var(--muted)">{{ L.soon }}</span></sc-if></button>
+            <button role="menuitem" onClick="{{ d.go }}" disabled="{{ d.soon }}" style="border:0;background:transparent;text-align:start;padding:0;height:56px;font:600 22px var(--font);color:{{ d.fg }};display:flex;align-items:center;cursor:{{ d.cursor }};transition:color 140ms" style-hover="{{ d.hov }}">{{ d.label }}</button>
           </sc-for>
         </div>
         </sc-if>
@@ -1153,7 +1153,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v052';
+const APP_VER = 'v053';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1935,7 +1935,7 @@ class Component extends DCLogic {
       goHome: go({ page:'home' }), goIndustrial: go({ page:'industrial' }), goProject: go({ page:'project', id:'p1' }), goRavProduct: go({ page:'product', id:'rav-ta', v:'2040' }),
       fontCls: t.font === 'Heebo' ? 'heebo-latin' : '',
       indDesk: indMenu && !isTouch, oldDesk: !indMenu && !isTouch, indMob: indMenu && isTouch, oldMob: !indMenu, deskDrawer: indMenu && !isTouch, notDeskDrawer: !(indMenu && !isTouch),
-      drawerLinks: [[T2('מוצרים', 'Products'), { page:'industrial' }], [T2('פרויקטים', 'Projects'), { page:'project', id:'p1' }], [T2('הסיפור שלי', 'My Story'), null], [T2('דברו איתי', 'Talk to me'), 'contact']].map(([l, r]) => { const soon = !r, act = r && r.page && R.page === r.page && (!r.id || R.id === r.id); return { label:this.tr(l), soon, fg:soon ? 'var(--muted)' : act ? 'var(--primary)' : 'var(--ink)', cursor:soon ? 'default' : 'pointer', hov:soon ? '' : 'background:#EEF1F3;color:var(--primary)', go:soon ? undefined : () => { if (r === 'contact') this.setState({ menu:false, quote:{ item:lang === 'he' ? 'פנייה כללית' : 'General enquiry', sku:'—', sent:false } }); else { this.setState({ menu:false }); this.go(r); } } }; }),
+      drawerLinks: [[T2('פתרונות', 'Solutions'), { page:'industrial' }], [T2('פרויקטים', 'Projects'), { page:'project', id:'p1' }], [T2('הסיפור שלי', 'My Story'), null], [T2('דברו איתי', 'Talk to me'), 'contact']].map(([l, r]) => { const soon = !r, act = r && r.page && (r.page === 'industrial' ? pageFlag === 'industrial' : R.page === r.page); return { label:this.tr(l), soon, fg:soon ? 'rgba(255,255,255,.38)' : act ? 'var(--accent)' : '#FFFFFF', cursor:soon ? 'default' : 'pointer', hov:soon ? '' : 'color:var(--accent)', go:soon ? undefined : () => { if (r === 'contact') this.setState({ menu:false, quote:{ item:lang === 'he' ? 'פנייה כללית' : 'General enquiry', sku:'—', sent:false } }); else { this.setState({ menu:false }); this.go(r); } } }; }),
       get indNavDesk() { return this.indNav.filter(m => m.hasSub); },
       indNav: IND_NAV.map((m, i) => { const hasSub = !!m.subs, open = s.navOpen === i, mopen = s.mNavOpen === i, cur = !hasSub && m.r && R.page === m.r.page;
         const subs = (m.subs || []).map(u => { const soon = !u.r, act = u.r && R.page === u.r.page && R.id === u.r.id; return { label:this.tr(u.label), soon, go:soon ? undefined : () => { this.setState({ navOpen:null, mNavOpen:null, menu:false }); this.go(u.r); }, fg:soon ? 'var(--muted)' : act ? 'var(--primary)' : 'var(--ink)', cursor:soon ? 'default' : 'pointer', hov:soon ? '' : 'background:#EEF1F3;color:var(--primary)' }; });
@@ -1946,7 +1946,7 @@ class Component extends DCLogic {
           mopen, mrows:mopen ? '1fr' : '0fr', mrot:mopen ? 'rotate(180deg)' : 'none', mfg:mopen || cur ? 'var(--primary)' : m.r || hasSub ? 'var(--ink)' : 'var(--muted)', mclick:hasSub ? () => this.setState({ mNavOpen:mopen ? null : i }) : nav }; }),
       navItems: navItems.map((n, i) => ({ ...n, ...(k => ({ ic_home:k === 'home', ic_industrial:k === 'industrial', ic_medical:k === 'medical', ic_projects:k === 'projects', ic_demo:k === 'demo' }))(navDefs.filter(d => d.on || this.vis(d.f))[i].ic), menuBg: 'transparent', menuFg: n.cur ? 'var(--primary)' : 'var(--ink)' })), isMobile, notMobile: !isMobile, isTouch, titleTop: isTouch, titleSide: !isTouch, deskCta: !isTouch, menuOpen: mo, hamColor: 'var(--accent)', hdrBg: isMobile ? '#F6F8F9' : '#005377', hdrLogo: isMobile ? 'assets/medikup-logo-bold-light.svg' : 'assets/medikup-logo-header.svg?v=2', toggleMenu: () => this.setState({ menu:!s.menu }), closeMenu: () => this.setState({ menu:false }),
       bgA: { op:mo ? 0 : 1, tf:mo ? 'rotate(90deg) scale(.6)' : 'none' }, bgB: { op:mo ? 1 : 0, tf:mo ? 'none' : 'rotate(-90deg) scale(.6)' },
-      menuTransform: mo ? 'none' : (indMenu && !isTouch ? 'translateX(105%)' : 'translateY(-105%)'), menuBox: indMenu && !isTouch ? 'right:0;left:auto;width:440px;max-width:100vw;' : 'left:0;right:0;', showHam: isTouch || (indMenu && !isTouch), menuVis: mo ? 'visible' : 'hidden', menuBackdropOp: mo ? 1 : 0, menuPE: mo ? 'auto' : 'none',
+      menuTransform: mo ? 'none' : (indMenu && !isTouch ? 'translateX(105%)' : 'translateY(-105%)'), menuBox: indMenu && !isTouch ? 'right:0;left:auto;width:332px;max-width:100vw;' : 'left:0;right:0;', menuExtra: indMenu && !isTouch ? 'background:var(--ink);padding:64px 40px 40px 40px;box-shadow:-20px 0 40px rgba(0,0,0,0.18)' : '', showHam: isTouch || (indMenu && !isTouch), menuVis: mo ? 'visible' : 'hidden', menuBackdropOp: mo ? 1 : 0, menuPE: mo ? 'auto' : 'none',
       menuH: s.site ? '100vh' : Math.round((window.innerHeight - 56) / zoom) + 'px',
       barLang: this.seg([{ v:'en', label:'EN' }, { v:'he', label:'עב' }], lang, v => this.setState({ lang:v, unit:null })).map(o => ({ ...o, bg:o.on ? '#006197' : 'transparent', fg:o.on ? '#fff' : '#5B6770', sh:'none' })),
       barUnit: this.seg([{ v:'metric', label:'cm' }, { v:'imperial', label:'in' }], this.unit, v => this.setState({ unit:v })),
