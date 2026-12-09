@@ -1083,7 +1083,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v035';
+const APP_VER = 'v036';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1248,6 +1248,7 @@ const FAMILIES = [
   { id:'sima-iso', name:{ en:'SIMA Systems + ISO 60×40', he:'מערכות סימה + ISO 60x40' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'SIMA SYSTEM PHOTO', img:'assets/sima/sima-iso-cover.webp' },
   { id:'sima-bins', name:{ en:'SIMA Systems & Compartment Bins', he:'מערכות סימה וארגזי תאים' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'SIMA BINS PHOTO', img:'assets/sima/sima-bins-1.webp', imgs:[1,2,3].map(i => 'assets/sima/sima-bins-' + i + '.webp') },
   { id:'top', name:{ en:'TOP Shelving', he:'מדפי טופ' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'TOP SHELVING PHOTO', img:'assets/top/top-1.webp', imgs:[1,2,3].map(i => 'assets/top/top-' + i + '.webp') },
+  { id:'industry', name:{ en:'INDUSTRY System', he:'מערכת INDUSTRY' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'INDUSTRY SYSTEM PHOTO' },
   { id:'shutter', name:{ en:'Shutter Cabinets', he:'ארונות תריס' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'SHUTTER CABINET PHOTO' },
   { id:'wire', name:{ en:'Wire Shelving', he:'מדפי רשת' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'WIRE SHELVING PHOTO' },
   { id:'premium', name:{ en:'Premium Shelving (La Fortezza)', he:'מדפי פרימיום (לה פורטצה)' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'PREMIUM SHELVING PHOTO', img:'assets/premium-cover.webp' }
@@ -1261,6 +1262,7 @@ const FAM_INTRO = {
   'sima-iso':{ he:'מערכות סימה עם מגירות בתקן ISO 60x40 על מסילות טלסקופיות. אחסון מסודר ונגיש לכמויות גדולות של פריטים.', en:'SIMA systems with ISO 60×40 drawers on telescopic runners. Orderly, accessible storage for large numbers of items.' },
   'sima-bins':{ he:'מערכות סימה עם ארגזי תאים מסומנים, לאחסון מאות פריטים בשטח קטן. כל ארגז נשלף במלואו ומחולק לתאים לפי הצורך.', en:'SIMA systems with labelled compartment bins, storing hundreds of items in a small footprint. Each bin pulls out fully and divides as needed.' },
   'top':{ he:'מדפי טופ לחדרי קירור, מקררים ומחסני מזון. מדפים מחורצים שמאפשרים זרימת אוויר וקלים לניקוי.', en:'TOP shelving for cold rooms, fridges and food stores. Slatted shelves that let air flow and are easy to clean.' },
+  'industry':{ he:'מערכת INDUSTRY. תיאור ותמונות בהשלמה.', en:'INDUSTRY system. Description and images pending.' },
   'shutter':{ he:'ארונות תריס לאחסון סגור ומוגן, עם דלת גלילה שאינה תופסת מקום. נתונים מלאים בהשלמה.', en:'Shutter cabinets for closed, protected storage, with a roller door that takes no space. Full data pending.' },
   'wire':{ he:'מדפי רשת לאחסון מאוורר ונקי, למחסנים ולמטבחים תעשייתיים. נתונים מלאים בהשלמה.', en:'Wire shelving for ventilated, clean storage in stores and industrial kitchens. Full data pending.' },
   'premium':{ he:'מדפי פרימיום מסדרת לה פורטצה, לעומסים כבדים ולמראה מוקפד. נתונים מלאים בהשלמה.', en:'Premium La Fortezza shelving for heavy loads and a refined look. Full data pending.' },
