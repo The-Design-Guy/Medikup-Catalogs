@@ -24,6 +24,7 @@ button{cursor:pointer}
 [data-pimg="true"][data-wide="true"] [data-ph],[data-pimg="true"][data-wide="true"] [data-sly]{inset:0!important;background-size:100% auto!important}
 [data-pimg="true"] [data-car]{gap:0!important;margin-inline-start:56px!important;margin-inline-end:-56px!important}
 [data-pimg="true"] [data-sbox]{margin-inline-start:56px;margin-inline-end:-56px}
+[data-featov]{inset-inline-start:56px;inset-inline-end:-56px}
 [data-pimg="true"] [data-chev]{display:none!important}
 [data-shhide="true"]{visibility:hidden}
 [data-ppanel="true"]{background:var(--ink);border-radius:var(--r);padding:36px 36px 40px;align-self:start;box-sizing:border-box;height:calc(100vh - 200px);height:calc(100dvh - 200px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
@@ -675,9 +676,9 @@ button{cursor:pointer}
 
     <sc-if value="{{ pProduct }}" hint-placeholder-val="{{ false }}">
       <section data-screen-label="Product" style="max-width:var(--maxw);margin:0 auto;padding:24px var(--m) 0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--g);row-gap:32px">
-        <div data-pimg="{{ deskProd }}" data-wide="{{ prod.wideImg }}" style="grid-column:var(--spA);grid-row:var(--heroRow);display:flex;flex-direction:column;gap:12px;min-width:0">
+        <div data-pimg="{{ deskProd }}" data-wide="{{ prod.wideImg }}" style="grid-column:var(--spA);grid-row:var(--heroRow);position:relative;display:flex;flex-direction:column;gap:12px;min-width:0">
           <sc-if value="{{ pTabDiag }}" hint-placeholder-val="{{ false }}"><div style="padding:8% 10%;animation:famFade 360ms ease both"><div dir="ltr" style="position:relative;aspect-ratio:418/380;width:100%"><div role="img" aria-label="{{ prod.title }}" style="position:absolute;left:2.392%;top:0;width:95.268%;height:92.632%;background:center / contain no-repeat url({{ pTabDiagSrc }})"></div>{{ pDimSvg }}</div></div></sc-if>
-          <sc-if value="{{ pTabFeat }}" hint-placeholder-val="{{ false }}"><div style="position:relative;aspect-ratio:1/1;border-radius:var(--r);overflow:hidden;background:var(--surface);animation:famFade 300ms ease both"><div role="img" aria-label="{{ prod.title }}" style="position:absolute;inset:0;background:center / cover no-repeat url({{ pTabFeatSrc }})"></div></div></sc-if>
+          <sc-if value="{{ pFeatOv }}" hint-placeholder-val="{{ false }}"><div data-featov="1" aria-hidden="true" style="position:absolute;top:0;z-index:3;aspect-ratio:1/1;border-radius:var(--r);overflow:hidden;pointer-events:none"><sc-for list="{{ pFeatLayers }}" as="fl" hint-placeholder-count="0"><div style="position:absolute;inset:0;background:var(--surface) center / cover no-repeat url({{ fl.src }});opacity:{{ fl.op }};transition:opacity 1000ms ease"></div></sc-for></div></sc-if>
           <sc-if value="{{ pTabPhoto }}" hint-placeholder-val="{{ true }}">
           <sc-if value="{{ titleTop }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:10px;margin-bottom:8px"><h1 style="margin:0;font:var(--wh1) calc(var(--h1) * .78)/1.05 var(--font);letter-spacing:-.02em;color:var(--primary)">{{ prod.title }}</h1>
             <sc-if value="{{ prod.hasSku }}" hint-placeholder-val="{{ true }}">
@@ -728,7 +729,7 @@ button{cursor:pointer}
           </sc-if>
             </sc-if>
           <sc-if value="{{ pOptsShow }}" hint-placeholder-val="{{ false }}">
-              <div style="display:flex;flex-direction:column;gap:16px;margin-top:12px;align-items:center">
+              <div style="opacity:{{ pOptsOp }};pointer-events:{{ pOptsPe }};transition:opacity 1000ms ease;display:flex;flex-direction:column;gap:16px;margin-top:12px;align-items:center">
                 <sc-for list="{{ prod.opts }}" as="og" hint-placeholder-count="2">
                   <sc-if value="{{ og.isToggle }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:14px;width:100%"><sc-for list="{{ og.tlist }}" as="tt" hint-placeholder-count="4"><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--g);align-items:center;width:100%">
                   <span style="grid-column:3 / span 2;font:600 15px var(--font);color:var(--ink);white-space:nowrap">{{ tt.tLabel }}</span>
@@ -1249,7 +1250,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v080';
+const APP_VER = 'v081';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -2054,11 +2055,11 @@ class Component extends DCLogic {
         return { pTabsOn:defs.length > 1, pTabAbout:ck === 'about', pTabOther:ck !== 'about', pTabLabel:cur.label,
           pt:{ specs:ck === 'specs', sizes:ck === 'sizes', feats:ck === 'feats', rel, proj:ck === 'proj' },
           pTabRel:rel ? (cur.rel.items || []).map(q => ({ name:q.name, go:q.go, img:(q.layers && q.layers[0] && q.layers[0].src) || '' })) : [],
-          pTabDiag:showDiag, pTabPhoto:!showDiag && !showFeat, pTabDiagSrc:diagSrc, pTabFeat:showFeat, pTabFeatSrc:showFeat ? fh.img : '', pOptsShow:!!prod.optsUnder && !showDiag && !showFeat,
+          pTabDiag:showDiag, pTabPhoto:!showDiag, pTabDiagSrc:diagSrc, pOptsShow:!!prod.optsUnder && !showDiag, pOptsOp:showFeat ? 0 : 1, pOptsPe:showFeat ? 'none' : 'auto', pFeatOv:ck === 'feats' && feats.some(f => f.img), pFeatLayers:feats.filter(f => f.img).map(f => ({ src:f.img, op:showFeat && fh === f ? 1 : 0 })),
           pDimSvg:showDiag && hovN ? dimSvg(hovN, L, s.dimHl, setHl) : null,
           pTable:(prod.table || []).map(r => { const rowOn = ck === 'sizes' && s.szHov === r.n, hl = rowOn ? s.dimHl : null, c = k => hl === k ? 'var(--accent)' : 'inherit', b = k => hl === k ? '0 0 .7px currentColor, 0 0 .7px currentColor' : 'none';
             return { ...r, fg:rowOn || r.fw === 600 ? 'var(--accent)' : '#FFFFFF', enter:() => this.setState({ szHov:r.n }), leave:() => this.setState({ szHov:null, dimHl:null }), ew:() => this.setState({ szHov:r.n, dimHl:'w' }), eh:() => this.setState({ szHov:r.n, dimHl:'h' }), ed:() => this.setState({ szHov:r.n, dimHl:'d' }), ex:() => this.setState({ dimHl:null }), cw:c('w'), ch:c('h'), cd:c('d'), bw:b('w'), bh:b('h'), bd:b('d') }; }),
-          pFeats:feats.map((f, i) => { const on = ck === 'feats' && s.featHov === i; return { ...f, hasIc:!!f.ic, fg:on ? 'var(--accent)' : '#FFFFFF', enter:() => this.setState({ featHov:i }), leave:() => this.setState({ featHov:null }) }; }),
+          pFeats:feats.map((f, i) => { const on = ck === 'feats' && s.featHov === i; return { ...f, hasIc:!!f.ic, fg:on ? 'var(--accent)' : '#FFFFFF', enter:() => { clearTimeout(this._fhT); this.setState({ featHov:i }); }, leave:() => { clearTimeout(this._fhT); this._fhT = setTimeout(() => this.setState({ featHov:null }), 250); } }; }),
           pSpecGroups:(prod.specGroups || []).map(g => ({ ...g, rows:(g.rows || []).map(r => { const on = !!r.k && r.k === s.dimHl && showDiag; return { ...r, icBg:on ? 'var(--accent)' : '#FFFFFF', lc:on ? 'var(--accent)' : 'rgba(255,255,255,.7)', vc:on ? 'var(--accent)' : '#FFFFFF', vw:on ? 800 : 600, cur:r.k && showDiag ? 'pointer' : 'default', enter:r.k && showDiag ? () => this.setState({ dimHl:r.k }) : undefined, leave:r.k && showDiag ? () => this.setState({ dimHl:null }) : undefined }; }) })),
           pTabs:defs.map(d => { const on = d.k === ck; return { label:d.label, cur:on ? 'page' : undefined, bg:'var(--surface)', fg:on ? 'var(--accent)' : 'var(--muted)', hov:on ? '' : 'color:var(--ink)', go:() => this.setState({ pTab:d.k }) }; }) }; })(),
       fontCls: t.font === 'Heebo' ? 'heebo-latin' : '',
