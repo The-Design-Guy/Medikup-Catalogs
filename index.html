@@ -1311,7 +1311,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v087';
+const APP_VER = 'v088';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1477,9 +1477,9 @@ PRODUCTS['bin-single'] = { id:'bin-single', fam:'sima-bins', name:{ en:'Compartm
     { k:'lbl', label:{ en:'Label', he:'תווית' }, vals:[['0', 'No label', 'ללא תווית'], ['blank', 'Blank label', 'תווית ריקה'], ['code', 'Barcode label', 'תווית ברקוד'], ['txt', 'Contents label', 'תווית תכולה']].map(([v, en, he]) => ({ v, label:{ en, he } })) }],
   combos:[[{ color:'blue', div:'0', lbl:'0' }, 'plain'], [{ color:'grey', div:'0', lbl:'0' }, 'grey'], [{ color:'blue', div:'long', lbl:'0' }, 'div-long'], [{ color:'blue', div:'1', lbl:'0' }, 'div-1'], [{ color:'blue', div:'2', lbl:'0' }, 'div-2'], [{ color:'blue', div:'3', lbl:'0' }, 'div-3'], [{ color:'blue', div:'0', lbl:'blank' }, 'label'], [{ color:'blue', div:'0', lbl:'code' }, 'barcode'], [{ color:'blue', div:'0', lbl:'txt' }, 'contents']].map(([sel, f]) => ({ sel, gal:['assets/bins/bin-' + f + '.webp'] })) };
 PRODUCTS['bin-cab'] = { id:'bin-cab', fam:'sima-bins', name:{ en:'Compartment Bin Cabinet', he:'ארון ארגזי תאים' }, pending:true, projects:[], features:[], img:'assets/bins/cab-2.webp',
-  opts:[{ ...BINC, vals:[1, 2, 3].map(BCOL) }], combos:[1, 2, 3].map(n => ({ sel:{ cols:String(n) }, gal:['assets/bins/cab-' + n + '.webp', 'assets/bins/cab-' + n + '-open.webp'], hot:[[61, 62], [72, 60], [81, 58]][n - 1] })) };
+  opts:[{ ...BINC, vals:[1, 2, 3].map(BCOL) }], combos:[1, 2, 3].map(n => ({ sel:{ cols:String(n) }, gal:['assets/bins/cab-' + n + '.webp', 'assets/bins/cab-' + n + '-open.webp'], hot:[[52, 62], [63, 60], [69, 57]][n - 1] })) };
 PRODUCTS['bin-cart'] = { id:'bin-cart', fam:'sima-bins', name:{ en:'Compartment Bin Cart', he:'עגלת ארגזי תאים' }, pending:true, projects:[], features:[], img:'assets/bins/cart-2.webp',
-  opts:[{ ...BINC, vals:[1, 2].map(BCOL) }], combos:[1, 2].map(n => ({ sel:{ cols:String(n) }, gal:['assets/bins/cart-' + n + '.webp', 'assets/bins/cart-' + n + '-open.webp'], hot:[[66, 52], [78, 50]][n - 1] })) };
+  opts:[{ ...BINC, vals:[1, 2].map(BCOL) }], combos:[1, 2].map(n => ({ sel:{ cols:String(n) }, gal:['assets/bins/cart-' + n + '.webp', 'assets/bins/cart-' + n + '-open.webp'], hot:[[50, 52], [62, 50]][n - 1] })) };
 PRODUCTS['bin-combo'] = { id:'bin-combo', fam:'sima-bins', name:{ en:'Bin Cabinet with Shelves', he:'ארון משולב ארגזי תאים ומדפים' }, pending:true, projects:[], features:[], img:'assets/bins/combo-3.webp',
   opts:[{ ...BINC, vals:[2, 3].map(BCOL) }], combos:[2, 3].map(n => ({ sel:{ cols:String(n) }, gal:['assets/bins/combo-' + n + '.webp'] })) };
 PRODUCTS['shutter-4'] = { id:'shutter-4', fam:'shutter', name:{ en:'Shutter Cabinet, 4 Shelves', he:'ארון תריס 4 מדפים' }, pending:true, projects:[] };
