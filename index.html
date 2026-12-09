@@ -1070,7 +1070,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v029';
+const APP_VER = 'v030';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1232,6 +1232,7 @@ const FAMILIES = [
   { id:'picking', name:{ en:'Picking Bins', he:'ארקליות' }, sub:{ en:'Stackable open-front picking bins in four sizes.', he:'ארקליות פתוחות מלפנים, ניתנות להערמה, בארבעה גדלים.' }, media:'PICKING BINS PHOTO', img:'assets/picking-bins-cover.webp' },
   { id:'shelf-md', direct:'shelf-md', name:{ en:'Medium-Duty Shelving', he:'מדפים לעומס בינוני' }, sub:{ en:'Steel shelving for medium loads, in five widths, two heights and four layouts.', he:'מידוף פלדה לעומס בינוני, בחמישה רוחבים, שני גבהים וארבע תצורות חיבור.' }, media:'SHELVING PHOTO', img:'assets/shelving/shelf-cover-v2.webp' },
   { id:'locker', direct:'locker', name:{ en:'Lockers', he:'לוקרים' }, sub:{ en:'Steel lockers, 2 or 6 doors. Product data pending.', he:'לוקרים מפלדה, 2 או 6 דלתות. נתונים בהשלמה.' }, media:'LOCKER PHOTO', img:'assets/lockers/locker-6-closed.webp' },
+  { id:'sima-iso', name:{ en:'SIMA Systems + ISO 60×40', he:'מערכות סימה + ISO 60x40' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'SIMA SYSTEM PHOTO', img:'assets/sima/sima-iso-cover.webp' },
   { id:'shutter', name:{ en:'Shutter Cabinets', he:'ארונות תריס' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'SHUTTER CABINET PHOTO' },
   { id:'wire', name:{ en:'Wire Shelving', he:'מדפי רשת' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'WIRE SHELVING PHOTO' },
   { id:'premium', name:{ en:'Premium Shelving (La Fortezza)', he:'מדפי פרימיום (לה פורטצה)' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'PREMIUM SHELVING PHOTO', img:'assets/premium-cover.webp' }
