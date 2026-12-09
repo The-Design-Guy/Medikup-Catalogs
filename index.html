@@ -20,9 +20,10 @@ a:hover{color:#00AEA9}
 button,input,select,textarea{font-family:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid #00AEA9;outline-offset:2px}
-[data-pimg="true"] [data-ph]{inset:0 80px!important}
-[data-pimg="true"] [data-car]{gap:40px!important}
-[data-ppanel="true"]{background:var(--ink);border-radius:var(--r);padding:36px 36px 40px;align-self:start;box-sizing:border-box;min-height:calc(100vh - 200px);min-height:calc(100dvh - 200px)}
+[data-pimg="true"] [data-ph]{inset:0!important}
+[data-pimg="true"] [data-car]{gap:0!important}
+[data-pimg="true"] [data-chev]{display:none!important}
+[data-ppanel="true"]{background:var(--ink);border-radius:var(--r);padding:36px 36px 40px;align-self:start;box-sizing:border-box;height:calc(100vh - 200px);height:calc(100dvh - 200px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
 [data-ppanel="true"] [style*="background: var(--primary)"][aria-hidden]{background:var(--accent)!important}
 [data-ppanel="true"] [data-pcta]{margin-top:auto!important;padding-top:24px}
 [data-ppanel="true"] [data-share]{background:transparent!important;border:0!important;color:var(--accent)!important;padding:0!important;height:auto!important;box-shadow:none!important;transition:color 500ms ease!important}
@@ -31,8 +32,10 @@ button{cursor:pointer}
 [data-ppanel="true"] button[aria-expanded]{background:transparent!important;margin-inline:0!important;padding-inline:0!important;transition:color 200ms ease!important}
 [data-ppanel="true"] button[aria-expanded="true"][aria-expanded]{color:var(--accent)!important}
 [data-ppanel="true"] [style*="assets/ic-"]{filter:brightness(0) invert(1)}
-[data-ppanel="true"] button[role="radio"]{background:transparent!important}
-[data-ppanel="true"] button[role="radio"][aria-checked="false"]{border-color:rgba(255,255,255,.16)!important}
+[data-ppanel="true"] button[role="radio"]{background:transparent!important;border:0!important;padding:6px 4px!important}
+[data-ppanel="true"] button[role="radio"] > span:first-child{aspect-ratio:25/12!important}
+[data-ppanel="true"] button[role="radio"] > span:first-child > span{width:80%!important;height:100%!important;aspect-ratio:auto!important}
+[data-ppanel="true"] button[role="radio"][aria-checked="true"] span{color:var(--accent)!important}
 [data-ppanel="true"] button[role="radio"] span{color:#FFFFFF!important;transition:color 200ms ease}
 [data-ppanel="true"] button[role="radio"]:hover span{color:var(--accent)!important}
 [data-ppanel="true"] h1{color:var(--accent)!important}
@@ -675,13 +678,13 @@ button{cursor:pointer}
             </sc-if><div aria-hidden="true" style="align-self:flex-start;width:calc((100% - (var(--infoCols) - 1) * var(--g)) / var(--infoCols));height:4px;margin:6px 0 2px;background:var(--primary)"></div></div></sc-if>
           <sc-if value="{{ prod.carousel }}" hint-placeholder-val="{{ false }}">
             <div data-car="1" style="display:flex;align-items:center;gap:4px;margin-inline:var(--carMx);margin-top:var(--carLift);position:relative;z-index:0"><sc-if value="{{ edOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ prod.gEdit }}" style="pointer-events:auto;position:absolute;top:8px;left:48px;height:30px;padding:0 10px;border:0;border-radius:8px;background:#1D2327;color:#fff;font:600 12px Heebo,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:4">✎ {{ prod.gEditLbl }}</button></sc-if>
-            <button onClick="{{ pPrev }}" aria-label="{{ pPrevLabel }}" style="flex:0 0 40px;width:40px;height:48px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;opacity:{{ pPrevOp }};pointer-events:{{ pPrevPe }};transition:opacity 160ms, color 160ms" style-hover="color:var(--primary)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{ pChevStart }}"><path d="M15 6l-6 6 6 6"></path></svg></button>
+            <button data-chev="1" onClick="{{ pPrev }}" aria-label="{{ pPrevLabel }}" style="flex:0 0 40px;width:40px;height:48px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;opacity:{{ pPrevOp }};pointer-events:{{ pPrevPe }};transition:opacity 160ms, color 160ms" style-hover="color:var(--primary)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{ pChevStart }}"><path d="M15 6l-6 6 6 6"></path></svg></button>
             <div data-pscroll="1" ref="{{ pScrollRef }}" onScroll="{{ pOnScroll }}" onTouchStart="{{ pTs }}" onTouchEnd="{{ pTe }}" style="flex:1;min-width:0;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none">
               <sc-for list="{{ prod.slides }}" as="sl" hint-placeholder-count="2">
                 <div aria-label="{{ sl.alt }}" style="flex:0 0 100%;scroll-snap-align:{{ sl.snap }};position:relative;aspect-ratio:1/1;border-radius:var(--r);background:transparent;overflow:hidden;outline:{{ sl.ol }};outline-offset:-1px"><sc-for list="{{ sl.layers }}" as="ly" hint-placeholder-count="1"><div style="position:absolute;inset:8%;background:center / contain no-repeat url({{ ly.src }});filter:drop-shadow(0 10px 6px rgba(20,32,44,.16)) drop-shadow(0 2px 1.5px rgba(20,32,44,.14));opacity:{{ ly.op }};transition:opacity {{ ly.fd }}ms ease"></div></sc-for><sc-if value="{{ sl.canZoom }}" hint-placeholder-val="{{ false }}"><button onClick="{{ sl.zoom }}" aria-label="{{ L.fullscreen }}" style="position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;border:0;border-radius:8px;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer"><span aria-hidden="true" style="width:24px;height:24px;background:var(--primary);-webkit-mask:url(assets/ic-fullscreen.svg) center / contain no-repeat;mask:url(assets/ic-fullscreen.svg) center / contain no-repeat"></span></button></sc-if></div>
               </sc-for>
             </div>
-            <button onClick="{{ pNext }}" aria-label="{{ pNextLabel }}" style="flex:0 0 40px;width:40px;height:48px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;opacity:{{ pNextOp }};pointer-events:{{ pNextPe }};transition:opacity 160ms, color 160ms" style-hover="color:var(--primary)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{ pChevEnd }}"><path d="M15 6l-6 6 6 6"></path></svg></button>
+            <button data-chev="1" onClick="{{ pNext }}" aria-label="{{ pNextLabel }}" style="flex:0 0 40px;width:40px;height:48px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;opacity:{{ pNextOp }};pointer-events:{{ pNextPe }};transition:opacity 160ms, color 160ms" style-hover="color:var(--primary)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{ pChevEnd }}"><path d="M15 6l-6 6 6 6"></path></svg></button>
             </div>
           <sc-if value="{{ prod.hasCap }}" hint-placeholder-val="{{ false }}">
             <p aria-live="polite" style="margin:0;min-height:1.5em;text-align:center;font:500 15px/1.5 var(--font);color:var(--ink);text-wrap:balance">{{ prod.cap }}</p>
@@ -699,7 +702,7 @@ button{cursor:pointer}
             <sc-for list="{{ prod.photos }}" as="ph" hint-placeholder-count="0">
               <div data-ph="1" role="img" aria-label="{{ ph.alt }}" aria-hidden="{{ ph.hid }}" style="position:absolute;inset:7%;background:center / contain no-repeat url({{ ph.src }});opacity:{{ ph.op }};transition:opacity {{ ph.fd }}ms ease"></div><sc-if value="{{ ph.canZoom }}" hint-placeholder-val="{{ false }}"><button onClick="{{ ph.zoom }}" aria-label="{{ L.fullscreen }}" style="position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;border:0;border-radius:8px;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer"><span aria-hidden="true" style="width:24px;height:24px;background:var(--primary);-webkit-mask:url(assets/ic-fullscreen.svg) center / contain no-repeat;mask:url(assets/ic-fullscreen.svg) center / contain no-repeat"></span></button></sc-if>
             </sc-for>
-            <sc-if value="{{ prod.singleNav }}" hint-placeholder-val="{{ false }}"><button onClick="{{ pPrev }}" aria-label="{{ pPrevLabel }}" style="position:absolute;top:50%;inset-inline-start:4px;transform:translateY(-50%);z-index:2;width:40px;height:48px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;opacity:{{ pPrevOp }};pointer-events:{{ pPrevPe }};transition:opacity 160ms, color 160ms" style-hover="color:var(--primary)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{ pChevStart }}"><path d="M15 6l-6 6 6 6"></path></svg></button><button onClick="{{ pNext }}" aria-label="{{ pNextLabel }}" style="position:absolute;top:50%;inset-inline-end:4px;transform:translateY(-50%);z-index:2;width:40px;height:48px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;opacity:{{ pNextOp }};pointer-events:{{ pNextPe }};transition:opacity 160ms, color 160ms" style-hover="color:var(--primary)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{ pChevEnd }}"><path d="M15 6l-6 6 6 6"></path></svg></button></sc-if>
+            <sc-if value="{{ prod.singleNav }}" hint-placeholder-val="{{ false }}"><button data-chev="1" onClick="{{ pPrev }}" aria-label="{{ pPrevLabel }}" style="position:absolute;top:50%;inset-inline-start:4px;transform:translateY(-50%);z-index:2;width:40px;height:48px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;opacity:{{ pPrevOp }};pointer-events:{{ pPrevPe }};transition:opacity 160ms, color 160ms" style-hover="color:var(--primary)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{ pChevStart }}"><path d="M15 6l-6 6 6 6"></path></svg></button><button data-chev="1" onClick="{{ pNext }}" aria-label="{{ pNextLabel }}" style="position:absolute;top:50%;inset-inline-end:4px;transform:translateY(-50%);z-index:2;width:40px;height:48px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;opacity:{{ pNextOp }};pointer-events:{{ pNextPe }};transition:opacity 160ms, color 160ms" style-hover="color:var(--primary)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{ pChevEnd }}"><path d="M15 6l-6 6 6 6"></path></svg></button></sc-if>
             <sc-if value="{{ edOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ prod.gEdit }}" style="pointer-events:auto;position:absolute;top:8px;left:8px;height:30px;padding:0 10px;border:0;border-radius:8px;background:#1D2327;color:#fff;font:600 12px Heebo,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:4">✎ {{ prod.gEditLbl }}</button></sc-if>
             <sc-if value="{{ prod.noPhoto }}" hint-placeholder-val="{{ false }}">
               <span style="position:absolute;inset-inline-start:16px;bottom:14px;font:500 11px var(--font);letter-spacing:.08em;color:var(--muted)">PRODUCT PHOTO PENDING</span>
@@ -1234,7 +1237,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v069';
+const APP_VER = 'v070';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1268,7 +1271,7 @@ const FLAGS = [
   { id:'shop', label:'Online shop', g:'Future', d:'off', future:true }
 ];
 const DEVICES = {
-  Desktop:{ w:1440, m:80, g:24, cols:12, h1:64, h2:40, h3:22, body:17, sec:112, sp2:'span 6', sp3:'span 4', sp4:'span 3', spA:'7 / span 6', spB:'1 / span 6', heroT:'1 / span 6', heroI:'7 / span 6', fImgA:'1 / span 7', fTxtA:'9 / span 4', fImgB:'6 / span 7', fTxtB:'1 / span 4', ar:'16/9' },
+  Desktop:{ w:1440, m:80, g:24, cols:12, h1:64, h2:40, h3:22, body:17, sec:112, sp2:'span 6', sp3:'span 4', sp4:'span 3', spA:'8 / span 5', spB:'1 / span 7', heroT:'1 / span 6', heroI:'7 / span 6', fImgA:'1 / span 7', fTxtA:'9 / span 4', fImgB:'6 / span 7', fTxtB:'1 / span 4', ar:'16/9' },
   Tablet:{ w:834, m:40, g:20, cols:6, h1:50, h2:34, h3:20, body:16, sec:88, sp2:'span 3', sp3:'span 3', sp4:'span 2', spA:'1 / -1', spB:'1 / -1', heroT:'1 / -1', heroI:'1 / -1', fImgA:'1 / span 6', fTxtA:'1 / span 5', fImgB:'1 / span 6', fTxtB:'1 / span 5', ar:'4/3' },
   Mobile:{ w:390, m:20, g:16, cols:6, h1:38, h2:28, h3:19, body:16, sec:64, sp2:'1 / -1', sp3:'1 / -1', sp4:'span 3', spA:'1 / -1', spB:'1 / -1', heroT:'1 / -1', heroI:'1 / -1', fImgA:'1 / -1', fTxtA:'1 / -1', fImgB:'1 / -1', fTxtB:'1 / -1', ar:'3/4' }
 };
@@ -1774,7 +1777,7 @@ class Component extends DCLogic {
       if (R.page === 'product') { const f = famOf(prodData.fam); if (!f.direct) crumbs.push({ label:this.tr(f.name), r:{ page:'family', id:f.id } }); const cv = (prodData.variants || []).find(v => v.sku === String(R.v || '').replace(/-bar$/, '')) || (prodData.variants || [])[0]; crumbs.push({ label:this.tr(cv ? cv.name : prodData.name) }); }
       if (R.page === 'industrial') crumbs.length = 0;
     }
-    const crumbVals = crumbs.map((c, i) => ({ label:c.label, go:c.r ? go(c.r) : undefined, fg:c.r ? 'var(--muted)' : 'var(--primary)', fw:c.r ? 500 : 600, cur:c.r ? undefined : 'page', sep:i < crumbs.length - 1 ? '/' : '' }));
+    const crumbVals = crumbs.map((c, i) => ({ label:c.label, go:c.r ? go(c.r) : undefined, fg:c.r ? 'var(--muted)' : (pageFlag === 'industrial' ? 'var(--accent)' : 'var(--primary)'), fw:c.r ? 500 : 600, cur:c.r ? undefined : 'page', sep:i < crumbs.length - 1 ? '/' : '' }));
 
     // families
     const famCount = f => Object.values(PRODUCTS).filter(p => p.fam === f.id).length;
@@ -2029,7 +2032,7 @@ class Component extends DCLogic {
           pt:{ specs:ck === 'specs', sizes:ck === 'sizes', feats:ck === 'feats', rel, proj:ck === 'proj' },
           pTabRel:rel ? (cur.rel.items || []).map(q => ({ name:q.name, go:q.go, img:(q.layers && q.layers[0] && q.layers[0].src) || '' })) : [],
           pTabDiag:showDiag, pTabPhoto:!showDiag, pTabDiagSrc:diagSrc,
-          pTabs:defs.map(d => { const on = d.k === ck; return { label:d.label, cur:on ? 'page' : undefined, bg:'var(--surface)', fg:on ? 'var(--primary)' : 'var(--muted)', hov:on ? '' : 'color:var(--ink)', go:() => this.setState({ pTab:d.k }) }; }) }; })(),
+          pTabs:defs.map(d => { const on = d.k === ck; return { label:d.label, cur:on ? 'page' : undefined, bg:'var(--surface)', fg:on ? 'var(--accent)' : 'var(--muted)', hov:on ? '' : 'color:var(--ink)', go:() => this.setState({ pTab:d.k }) }; }) }; })(),
       fontCls: t.font === 'Heebo' ? 'heebo-latin' : '',
       indDesk: indMenu && !isTouch, oldDesk: !indMenu && !isTouch, indMob: indMenu && isTouch, oldMob: !indMenu, deskDrawer: indMenu && !isTouch, notDeskDrawer: !(indMenu && !isTouch),
       drawerLinks: [[T2('פתרונות', 'Solutions'), { page:'industrial' }], [T2('פרויקטים', 'Projects'), { page:'project', id:'p1' }], [T2('הסיפור שלי', 'My Story'), null], [T2('דברו איתי', 'Talk to me'), 'contact']].map(([l, r]) => { const soon = !r, act = r && r.page && (r.page === 'industrial' ? pageFlag === 'industrial' : R.page === r.page); return { label:this.tr(l), soon, fg:soon ? 'rgba(255,255,255,.38)' : act ? 'var(--accent)' : '#FFFFFF', cursor:soon ? 'default' : 'pointer', hov:soon ? '' : 'color:var(--accent)', go:soon ? undefined : () => { if (r === 'contact') this.setState({ menu:false, quote:{ item:lang === 'he' ? 'פנייה כללית' : 'General enquiry', sku:'—', sent:false } }); else { this.setState({ menu:false }); this.go(r); } } }; }),
