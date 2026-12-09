@@ -23,6 +23,16 @@ button{cursor:pointer}
 @keyframes navDrop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @keyframes famFade{from{opacity:0}to{opacity:1}}
 @keyframes famOpen{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@font-face{font-family:'HL-H1';src:url(assets/fonts/heebo-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0041-005A,U+0061-007A;size-adjust:95.3%}
+@font-face{font-family:'HL-H2';src:url(assets/fonts/heebo-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0041-005A,U+0061-007A;size-adjust:92.5%}
+@font-face{font-family:'HL-H3';src:url(assets/fonts/heebo-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0041-005A,U+0061-007A;size-adjust:86.4%}
+@font-face{font-family:'HL-C';src:url(assets/fonts/heebo-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0041-005A,U+0061-007A;size-adjust:93.3%}
+@font-face{font-family:'HL-B';src:url(assets/fonts/heebo-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0041-005A,U+0061-007A;size-adjust:88.2%}
+/* English letters smaller than Hebrew (Heebo only): headings -3px, CTA -1px, body -2px */
+.heebo-latin h1,.heebo-latin [style*="var(--h1)"]{font-family:'HL-H1',Heebo,sans-serif!important}
+.heebo-latin h2,.heebo-latin [style*="var(--h2)"]{font-family:'HL-H2',Heebo,sans-serif!important}
+.heebo-latin h3,.heebo-latin [style*="var(--h3)"]{font-family:'HL-H3',Heebo,sans-serif!important}
+.heebo-latin button{font-family:'HL-C',Heebo,sans-serif!important}
 [data-zoom]{transition:transform 500ms cubic-bezier(.2,.8,.2,1);transform-origin:center}
 @media (hover:hover){[data-card]:hover [data-zoom],[data-card]:focus-visible [data-zoom]{transform:scale(1.05)}}
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
@@ -237,7 +247,7 @@ button{cursor:pointer}
 </sc-if>
 
 <main ref="{{ canvasRef }}" style="flex:1;min-width:0;overflow:{{ mainOv }};height:{{ mainH }};padding:{{ canvasPad }};display:flex;justify-content:center;align-items:flex-start">
-  <div data-screen-label="Site preview" dir="{{ dir }}" lang="{{ lang }}" style="{{ frameStyle }}">
+  <div data-screen-label="Site preview" class="{{ fontCls }}" dir="{{ dir }}" lang="{{ lang }}" style="{{ frameStyle }}">
 
     <sc-if value="{{ gridOn }}" hint-placeholder-val="{{ false }}">
       <div aria-hidden="true" style="position:absolute;inset:0;z-index:40;pointer-events:none">
@@ -1134,7 +1144,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v047';
+const APP_VER = 'v048';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1644,8 +1654,8 @@ class Component extends DCLogic {
     const sh = t.shadow === 'soft' ? '0 1px 2px rgba(16,24,32,.04),0 10px 30px rgba(16,24,32,.06)' : 'none';
     const zoom = s.site ? 1 : Math.min(1, ((s.cw || 1200) - 48) / dev.w);
     const fw = s.site ? '100%' : dev.w + 'px';
-    const frameStyle = `position:relative;width:${fw};zoom:${zoom};min-height:100%;background:${t.bg};color:${t.ink};font-family:'${t.font}',Heebo,sans-serif;${s.site ? '' : 'box-shadow:0 0 0 1px #E3E6E9,0 20px 60px rgba(0,0,0,.08);border-radius:10px;overflow:clip;'}` +
-      `--primary:${t.primary};--accent:${t.accent};--ink:${t.ink};--muted:${t.muted};--bg:${t.bg};--surface:${t.surface};--line:${t.line};--onp:${onp};--accentInk:${accentInk};--font:'${t.font}',Heebo,sans-serif;--wh1:${t.wH1};--wh2:${t.wH2};--wh3:${t.wH3};--r:${t.radius}px;--rb:${rb};--sh:${sh};` +
+    const frameStyle = `position:relative;width:${fw};zoom:${zoom};min-height:100%;background:${t.bg};color:${t.ink};font-family:${t.font === 'Heebo' ? "'HL-B'," : ''}'${t.font}',Heebo,sans-serif;${s.site ? '' : 'box-shadow:0 0 0 1px #E3E6E9,0 20px 60px rgba(0,0,0,.08);border-radius:10px;overflow:clip;'}` +
+      `--primary:${t.primary};--accent:${t.accent};--ink:${t.ink};--muted:${t.muted};--bg:${t.bg};--surface:${t.surface};--line:${t.line};--onp:${onp};--accentInk:${accentInk};--font:${t.font === 'Heebo' ? "'HL-B'," : ''}'${t.font}',Heebo,sans-serif;--wh1:${t.wH1};--wh2:${t.wH2};--wh3:${t.wH3};--r:${t.radius}px;--rb:${rb};--sh:${sh};` +
       `--maxw:1440px;--hdrMax:${dev.cols === 12 ? 'none' : '1440px'};--hdrPad:${dev.cols === 12 ? 40 : dev.m}px;--m:${dev.m}px;--g:${dev.g}px;--cols:${dev.cols};--h1:${dev.h1}px;--h2:${dev.h2}px;--h3:${dev.h3}px;--body:${dev.body}px;--sec:${Math.round(dev.sec * dens)}px;` +
       `--famAR:4/5;--featGap:0px;--featCols:${this.touch ? 2 : 4};--carMx:${this.touch ? 'calc(-1 * var(--m) + 4px)' : '0px'};--carW:${this.touch ? 'none' : '640px'};--infoCols:${dev.cols === 12 ? 5 : dev.cols};--specPadT:0px;--specGap:0px;--accPad:20px;--carLift:${this.device === 'Tablet' ? '-80px' : '0px'};--descLift:${this.device === 'Tablet' ? '-40px' : '0px'};--sp2:${dev.sp2};--sp3:${dev.sp3};--sp3o:${dev.cols === 12 ? 'span 8' : '1 / -1'};--sp4:${dev.sp4};--spA:${dev.spA};--spB:${dev.spB};--spHeroT:${dev.heroT};--spHeroI:${dev.heroI};--fImgA:${dev.fImgA};--fTxtA:${dev.fTxtA};--fImgB:${dev.fImgB};--fTxtB:${dev.fTxtB};--projAR:${dev.ar}`;
 
@@ -1914,6 +1924,7 @@ class Component extends DCLogic {
       hsList: s.hotspots.map((h, i) => ({ label:PRODUCTS[h.pid].name.en + (h.v ? ' · ' + h.v : ''), coords:`x ${h.x.toFixed(2)} · y ${h.y.toFixed(2)}`, remove:() => { const hotspots = s.hotspots.filter((_, j) => j !== i); this.setState({ hotspots, pop:null }); this.persist({ hotspots }); } })),
       // site
       goHome: go({ page:'home' }), goIndustrial: go({ page:'industrial' }), goProject: go({ page:'project', id:'p1' }), goRavProduct: go({ page:'product', id:'rav-ta', v:'2040' }),
+      fontCls: t.font === 'Heebo' ? 'heebo-latin' : '',
       indDesk: indMenu && !isTouch, oldDesk: !indMenu && !isTouch, indMob: indMenu, oldMob: !indMenu,
       indNav: IND_NAV.map((m, i) => { const hasSub = !!m.subs, open = s.navOpen === i, mopen = s.mNavOpen === i, cur = !hasSub && m.r && R.page === m.r.page;
         const subs = (m.subs || []).map(u => { const soon = !u.r, act = u.r && R.page === u.r.page && R.id === u.r.id; return { label:this.tr(u.label), soon, go:soon ? undefined : () => { this.setState({ navOpen:null, mNavOpen:null, menu:false }); this.go(u.r); }, fg:soon ? 'var(--muted)' : act ? 'var(--primary)' : 'var(--ink)', cursor:soon ? 'default' : 'pointer', hov:soon ? '' : 'background:#EEF1F3;color:var(--primary)' }; });
