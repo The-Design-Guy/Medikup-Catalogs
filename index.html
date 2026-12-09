@@ -20,6 +20,7 @@ a:hover{color:#00AEA9}
 button,input,select,textarea{font-family:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid #00AEA9;outline-offset:2px}
+@keyframes navDrop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @keyframes famFade{from{opacity:0}to{opacity:1}}
 @keyframes famOpen{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 [data-zoom]{transition:transform 500ms cubic-bezier(.2,.8,.2,1);transform-origin:center}
@@ -302,14 +303,32 @@ button{cursor:pointer}
       <div dir="ltr" style="max-width:var(--hdrMax);margin:0 auto;padding:0 var(--hdrPad);height:64px;display:flex;align-items:center;gap:var(--g)">
         <button onClick="{{ goHome }}" aria-label="MEDIKUP home" style="border:0;background:transparent;padding:0;display:flex"><sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}"><img src="assets/medikup-logo-bold-light.svg" alt="MEDIKUP" style="height:37px;width:auto;display:block"></sc-if><sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}"><img src="assets/medikup-logo-header.svg?v=2" alt="MEDIKUP" style="height:37px;width:auto;display:block"></sc-if></button>
         <div style="flex:1"></div>
-        <sc-if value="{{ deskCta }}" hint-placeholder-val="{{ false }}">
+        <sc-if value="{{ indDesk }}" hint-placeholder-val="{{ false }}">
+          <nav dir="{{ dir }}" aria-label="{{ L.menu }}" style="display:flex;gap:2px;align-items:center">
+            <sc-for list="{{ indNav }}" as="m" hint-placeholder-count="6">
+              <div onMouseEnter="{{ m.enter }}" onMouseLeave="{{ m.leave }}" style="position:relative">
+                <button onClick="{{ m.click }}" aria-expanded="{{ m.open }}" aria-haspopup="{{ m.hasSub }}" aria-current="{{ m.cur }}" style="border:0;background:{{ m.bg }};padding:8px 12px;border-radius:8px;font:600 15px var(--font);color:{{ m.fg }};display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;transition:color 160ms, background 160ms" style-hover="color:var(--primary);background:#EEF1F3">{{ m.label }}<sc-if value="{{ m.hasSub }}" hint-placeholder-val="{{ true }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 200ms ease;transform:{{ m.rot }}"><path d="M6 9l6 6 6-6"></path></svg></sc-if></button>
+                <sc-if value="{{ m.open }}" hint-placeholder-val="{{ false }}">
+                  <div role="menu" style="position:absolute;top:100%;inset-inline-start:0;padding-top:8px;z-index:40;animation:navDrop 200ms ease both">
+                    <div style="min-width:240px;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 36px rgba(16,24,32,.14);padding:6px;display:flex;flex-direction:column">
+                      <sc-for list="{{ m.subs }}" as="u" hint-placeholder-count="4">
+                        <button role="menuitem" onClick="{{ u.go }}" disabled="{{ u.soon }}" style="border:0;background:transparent;text-align:start;padding:11px 14px;border-radius:8px;font:500 15px var(--font);color:{{ u.fg }};display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:{{ u.cursor }};white-space:nowrap;transition:background 140ms, color 140ms" style-hover="{{ u.hov }}">{{ u.label }}<sc-if value="{{ u.soon }}" hint-placeholder-val="{{ false }}"><span style="font:600 11px var(--font);padding:2px 8px;border-radius:999px;background:var(--surface);color:var(--muted)">{{ L.soon }}</span></sc-if></button>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-for>
+          </nav>
+        </sc-if>
+        <sc-if value="{{ oldDesk }}" hint-placeholder-val="{{ false }}">
           <nav dir="{{ dir }}" style="display:flex;gap:4px">
             <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="3">
               <button onClick="{{ n.go }}" aria-current="{{ n.cur }}" style="border:0;background:transparent;padding:8px 12px;border-radius:8px;font:600 15px var(--font);color:{{ n.menuFg }};display:flex;align-items:center;gap:6px;cursor:pointer;transition:color 160ms, background 160ms" style-hover="color:var(--primary);background:#EEF1F3">{{ n.label }}<sc-if value="{{ n.priv }}" hint-placeholder-val="{{ false }}"><span style="font:600 9px var(--font);letter-spacing:.06em;padding:2px 5px;border-radius:4px;background:#FFF0D6;color:#7A4B00">PRIVATE</span></sc-if></button>
             </sc-for>
           </nav>
         </sc-if>
-        <sc-if value="{{ deskCta }}" hint-placeholder-val="{{ false }}">
+        <sc-if value="{{ oldDesk }}" hint-placeholder-val="{{ false }}">
           <span style="display:inline-flex;align-items:center;gap:12px;margin-inline-end:calc(12px - var(--g))"><span dir="ltr" title="Version" style="direction:ltr;font:500 11px var(--font);color:var(--muted);white-space:nowrap">{{ appVer }}</span><span aria-hidden="true" style="width:1px;height:18px;background:var(--line)"></span></span>
           <sc-if value="{{ showLang }}" hint-placeholder-val="{{ false }}">
           <div dir="ltr" role="group" aria-label="Language" style="display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px">
@@ -330,17 +349,45 @@ button{cursor:pointer}
         <button onClick="{{ toggleMenu }}" aria-label="{{ L.menu }}" aria-expanded="{{ menuOpen }}" style="position:relative;z-index:62;width:48px;height:48px;border:0;border-radius:8px;background:transparent;color:{{ hamColor }};cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex:0 0 48px"><span aria-hidden="true" style="position:relative;width:24px;height:24px;display:block"><span style="position:absolute;inset:0;display:flex;opacity:{{ bgA.op }};transform:{{ bgA.tf }};transition:opacity .25s ease, transform .3s cubic-bezier(.2,.8,.2,1)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M416.19,83.81c-8.35-8.34-21.87-8.34-30.22,0L83.81,385.970c-8.34,8.34-8.34,21.87,0,30.22,4.17,4.170,9.64,6.26,15.11,6.26s10.94-2.090,15.11-6.26L416.19,114.03c8.34-8.34,8.34-21.87,0-30.22Z"></path><path d="M96.51,197.23l100.72-100.72c8.34-8.34,8.34-21.87,0-30.22s-21.87-8.34-30.22,0l-100.72,100.72c-8.34,8.34-8.34,21.87,0,30.22,4.17,4.17,9.64,6.26,15.11,6.26s10.94-2.09,15.11-6.26Z"></path><path d="M433.71,302.77c-8.34-8.34-21.87-8.34-30.22,0l-100.72,100.72c-8.34,8.34-8.34,21.87,0,30.22,4.17,4.17,9.64,6.26,15.11,6.26s10.94-2.09,15.11-6.26l100.72-100.72c8.34-8.34,8.34-21.87,0-30.22Z"></path></svg></span><span style="position:absolute;inset:0;display:flex;opacity:{{ bgB.op }};transform:{{ bgB.tf }};transition:opacity .25s ease, transform .3s cubic-bezier(.2,.8,.2,1)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6 6 18"></path></svg></span></span></button>
         </sc-if>
       </div>
+      <sc-if value="{{ indDesk }}" hint-placeholder-val="{{ false }}">
+        <div dir="ltr" style="background:var(--bg);border-bottom:1px solid var(--line)"><div style="max-width:var(--hdrMax);margin:0 auto;padding:0 var(--hdrPad);height:36px;display:flex;align-items:center;gap:12px">
+          <sc-if value="{{ showUnits }}" hint-placeholder-val="{{ true }}">
+          <div dir="ltr" role="group" aria-label="Units" style="display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px">
+            <sc-for list="{{ unitOpts }}" as="o" hint-placeholder-count="2">
+              <button onClick="{{ o.go }}" aria-pressed="{{ o.on }}" style="white-space:nowrap;border:0;min-width:36px;padding:3px 10px;border-radius:999px;font:500 12px var(--font);background:{{ o.bg }};color:{{ o.fg }};cursor:pointer">{{ o.label }}</button>
+            </sc-for>
+          </div>
+          </sc-if>
+          <span title="Version" style="font:500 11px var(--font);color:var(--muted);white-space:nowrap">{{ appVer }}</span>
+        </div></div>
+      </sc-if>
       <div onClick="{{ closeMenu }}" aria-hidden="true" style="position:absolute;top:0;left:0;right:0;height:{{ menuH }};z-index:60;background:rgba(0,0,0,0.35);transition:opacity 220ms ease;opacity:{{ menuBackdropOp }};pointer-events:{{ menuPE }}"></div>
       <div role="menu" aria-label="{{ L.menu }}" style="position:absolute;top:0;left:0;right:0;height:{{ menuH }};z-index:61;background:var(--bg);padding:8px var(--m) calc(97px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;overflow:auto;box-shadow:0 20px 40px rgba(0,0,0,0.12);transition:transform 320ms cubic-bezier(.2,.8,.2,1), visibility 320ms;transform:{{ menuTransform }};visibility:{{ menuVis }}">
         <div dir="ltr" style="display:flex;justify-content:space-between;align-items:center;height:48px">
           <button onClick="{{ goHome }}" aria-label="MEDIKUP home" style="border:0;background:transparent;padding:0;cursor:pointer;display:flex"><img src="assets/medikup-logo-bold-light.svg" alt="" style="display:block;height:37px;width:auto"></button>
           <span aria-hidden="true" style="width:48px;height:48px"></span>
         </div>
+        <sc-if value="{{ indMob }}" hint-placeholder-val="{{ false }}">
+        <div style="width:100%;max-width:560px;margin:8px auto 0;display:flex;flex-direction:column;gap:2px">
+          <sc-for list="{{ indNav }}" as="m" hint-placeholder-count="6">
+            <div style="display:flex;flex-direction:column">
+              <button role="menuitem" onClick="{{ m.mclick }}" aria-expanded="{{ m.mopen }}" style="border:0;cursor:pointer;border-radius:8px;padding:0 16px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:10px;font:600 17px var(--font);text-align:start;background:transparent;color:{{ m.mfg }}">{{ m.label }}<sc-if value="{{ m.hasSub }}" hint-placeholder-val="{{ true }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 220ms ease;transform:{{ m.mrot }}"><path d="M6 9l6 6 6-6"></path></svg></sc-if></button>
+              <div style="display:grid;grid-template-rows:{{ m.mrows }};transition:grid-template-rows 260ms ease"><div style="overflow:hidden;min-height:0;display:flex;flex-direction:column;padding-inline-start:16px">
+                <sc-for list="{{ m.subs }}" as="u" hint-placeholder-count="3">
+                  <button role="menuitem" onClick="{{ u.go }}" disabled="{{ u.soon }}" style="border:0;background:transparent;border-inline-start:2px solid var(--line);text-align:start;padding:0 16px;height:46px;font:500 16px var(--font);color:{{ u.fg }};display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:{{ u.cursor }}">{{ u.label }}<sc-if value="{{ u.soon }}" hint-placeholder-val="{{ false }}"><span style="font:600 11px var(--font);padding:2px 8px;border-radius:999px;background:var(--surface);color:var(--muted)">{{ L.soon }}</span></sc-if></button>
+                </sc-for>
+              </div></div>
+            </div>
+          </sc-for>
+        </div>
+        </sc-if>
+        <sc-if value="{{ oldMob }}" hint-placeholder-val="{{ true }}">
         <div style="width:100%;max-width:560px;margin:8px auto 0;display:flex;flex-direction:column;gap:6px">
           <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="4">
             <button role="menuitem" onClick="{{ n.go }}" aria-current="{{ n.cur }}" style="border:0;cursor:pointer;border-radius:8px;padding:0 16px;height:56px;display:flex;align-items:center;gap:10px;font:600 17px var(--font);text-align:start;background:{{ n.menuBg }};color:{{ n.menuFg }};transition:color 160ms" style-hover="color:var(--primary)"><sc-if value="{{ n.ic_home }}" hint-placeholder-val="{{ false }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 24px"><path d="M4.5 13 14 4.5 23.5 13"></path><path d="M6.5 11.3V23.5h15V11.3"></path><path d="M11.5 23.5v-6.3h5v6.3"></path></svg></sc-if><sc-if value="{{ n.ic_industrial }}" hint-placeholder-val="{{ false }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 24px"><path d="M3.5 23.5h21"></path><path d="M4.5 23.5V12l5.5 3.6V12l5.5 3.6V12l5.5 3.6"></path><path d="M21 15.6V5.5h2.5v18"></path><path d="M8 19.5h2M13 19.5h2"></path></svg></sc-if><sc-if value="{{ n.ic_medical }}" hint-placeholder-val="{{ false }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 24px"><path d="M11.2 4.5h5.6v6.7h6.7v5.6h-6.7v6.7h-5.6v-6.7H4.5v-5.6h6.7z"></path></svg></sc-if><sc-if value="{{ n.ic_projects }}" hint-placeholder-val="{{ false }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 24px"><path d="M3.5 22.5V8.5a1.5 1.5 0 0 1 1.5-1.5h5l2 2.5h11a1.5 1.5 0 0 1 1.5 1.5v11a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"></path><path d="M10 17.5l2.5-3 2.5 2.5 3-4"></path></svg></sc-if><sc-if value="{{ n.ic_demo }}" hint-placeholder-val="{{ false }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 24px"><rect x="3.5" y="5" width="21" height="14" rx="1.5"></rect><path d="M14 19v4M9.5 23.5h9"></path></svg></sc-if>{{ n.label }}<sc-if value="{{ n.priv }}" hint-placeholder-val="{{ false }}"><span style="font:600 9px var(--font);letter-spacing:.06em;padding:2px 5px;border-radius:4px;background:#FFF0D6;color:#7A4B00">PRIVATE</span></sc-if></button>
           </sc-for>
         </div>
+        </sc-if>
         <div style="width:100%;max-width:560px;margin:auto auto 0;display:flex;flex-direction:row;gap:12px;padding:20px 16px 0;border-top:1px solid var(--line)">
           <sc-if value="{{ showLang }}" hint-placeholder-val="{{ false }}">
             <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><span style="font:500 13px var(--font);color:var(--muted)">{{ L.language }}</span>
@@ -1084,7 +1131,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v038';
+const APP_VER = 'v039';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1246,10 +1293,9 @@ const FAMILIES = [
   { id:'picking', name:{ en:'Picking Bins', he:'ארקליות' }, sub:{ en:'Stackable open-front picking bins in four sizes.', he:'ארקליות פתוחות מלפנים, ניתנות להערמה, בארבעה גדלים.' }, media:'PICKING BINS PHOTO', img:'assets/picking-bins-cover.webp' },
   { id:'shelf-md', direct:'shelf-md', name:{ en:'Medium-Duty Shelving', he:'מדפים לעומס בינוני' }, sub:{ en:'Steel shelving for medium loads, in five widths, two heights and four layouts.', he:'מידוף פלדה לעומס בינוני, בחמישה רוחבים, שני גבהים וארבע תצורות חיבור.' }, media:'SHELVING PHOTO', img:'assets/shelving/shelf-cover-v2.webp' },
   { id:'locker', direct:'locker', name:{ en:'Lockers', he:'לוקרים' }, sub:{ en:'Steel lockers, 2 or 6 doors. Product data pending.', he:'לוקרים מפלדה, 2 או 6 דלתות. נתונים בהשלמה.' }, media:'LOCKER PHOTO', img:'assets/lockers/locker-6-closed.webp' },
-  { id:'sima-iso', name:{ en:'SIMA Systems + ISO 60×40', he:'מערכות סימה + ISO 60x40' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'SIMA SYSTEM PHOTO', img:'assets/sima/sima-iso-cover.webp' },
-  { id:'sima-bins', name:{ en:'SIMA Systems & Compartment Bins', he:'מערכות סימה וארגזי תאים' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'SIMA BINS PHOTO', img:'assets/sima/sima-bins-1.webp', imgs:[1,2,3].map(i => 'assets/sima/sima-bins-' + i + '.webp') },
+  { id:'sima-iso', name:{ en:'INDUSTRY System & ISO 60×40 Drawers', he:'מערכת INDUSTRY ומגירות ISO 60x40' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'SIMA SYSTEM PHOTO', img:'assets/sima/sima-iso-cover.webp' },
+  { id:'sima-bins', name:{ en:'INDUSTRY System & Compartment Bins', he:'מערכת INDUSTRY וארגזי תאים' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'SIMA BINS PHOTO', img:'assets/sima/sima-bins-1.webp', imgs:[1,2,3].map(i => 'assets/sima/sima-bins-' + i + '.webp') },
   { id:'top', name:{ en:'TOP Shelving', he:'מדפי טופ' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'TOP SHELVING PHOTO', img:'assets/top/top-1.webp', imgs:[1,2,3].map(i => 'assets/top/top-' + i + '.webp') },
-  { id:'industry', name:{ en:'INDUSTRY System', he:'מערכת INDUSTRY' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'INDUSTRY SYSTEM PHOTO' },
   { id:'shutter', name:{ en:'Shutter Cabinets', he:'ארונות תריס' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'SHUTTER CABINET PHOTO' },
   { id:'wire', name:{ en:'Wire Shelving', he:'מדפי רשת' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'WIRE SHELVING PHOTO' },
   { id:'premium', name:{ en:'Premium Shelving (La Fortezza)', he:'מדפי פרימיום (לה פורטצה)' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'PREMIUM SHELVING PHOTO', img:'assets/premium-cover.webp' }
@@ -1260,19 +1306,45 @@ const FAM_INTRO = {
   'picking':{ he:'ארקליות פתוחות מלפנים לשליפה מהירה, ניתנות להערמה, בארבעה גדלים ובשני צבעים. מתאימות למדפים, לעגלות ולעמדות ליקוט.', en:'Open-front picking bins for quick access, stackable, in four sizes and two colours. Suited to shelving, carts and picking stations.' },
   'shelf-md':{ he:'מידוף פלדה לעומס בינוני, בחמישה רוחבים, שני גבהים וארבע תצורות חיבור. מערכת מודולרית שגדלה יחד עם המחסן.', en:'Medium-duty steel shelving in five widths, two heights and four layouts. A modular system that grows with your store.' },
   'locker':{ he:'לוקרים מפלדה ב-2 או 6 דלתות, לאחסון ציוד אישי וכלי עבודה. לוקר נעול לכל עובד, בסביבה תעשייתית.', en:'Steel lockers with 2 or 6 doors for personal gear and tools. A lockable compartment for every worker.' },
-  'sima-iso':{ he:'מערכות סימה עם מגירות בתקן ISO 60x40 על מסילות טלסקופיות. אחסון מסודר ונגיש לכמויות גדולות של פריטים.', en:'SIMA systems with ISO 60×40 drawers on telescopic runners. Orderly, accessible storage for large numbers of items.' },
-  'sima-bins':{ he:'מערכות סימה עם ארגזי תאים מסומנים, לאחסון מאות פריטים בשטח קטן. כל ארגז נשלף במלואו ומחולק לתאים לפי הצורך.', en:'SIMA systems with labelled compartment bins, storing hundreds of items in a small footprint. Each bin pulls out fully and divides as needed.' },
+  'sima-iso':{ he:'מערכת INDUSTRY עם מגירות בתקן ISO 60x40 על מסילות טלסקופיות. אחסון מסודר ונגיש לכמויות גדולות של פריטים.', en:'The INDUSTRY system with ISO 60×40 drawers on telescopic runners. Orderly, accessible storage for large numbers of items.' },
+  'sima-bins':{ he:'מערכת INDUSTRY עם ארגזי תאים מסומנים, לאחסון מאות פריטים בשטח קטן. כל ארגז נשלף במלואו ומחולק לתאים לפי הצורך.', en:'The INDUSTRY system with labelled compartment bins, storing hundreds of items in a small footprint. Each bin pulls out fully and divides as needed.' },
   'top':{ he:'מדפי טופ לחדרי קירור, מקררים ומחסני מזון. מדפים מחורצים שמאפשרים זרימת אוויר וקלים לניקוי.', en:'TOP shelving for cold rooms, fridges and food stores. Slatted shelves that let air flow and are easy to clean.' },
-  'industry':{ he:'מערכת INDUSTRY. תיאור ותמונות בהשלמה.', en:'INDUSTRY system. Description and images pending.' },
   'shutter':{ he:'ארונות תריס לאחסון סגור ומוגן, עם דלת גלילה שאינה תופסת מקום. נתונים מלאים בהשלמה.', en:'Shutter cabinets for closed, protected storage, with a roller door that takes no space. Full data pending.' },
   'wire':{ he:'מדפי רשת לאחסון מאוורר ונקי, למחסנים ולמטבחים תעשייתיים. נתונים מלאים בהשלמה.', en:'Wire shelving for ventilated, clean storage in stores and industrial kitchens. Full data pending.' },
   'premium':{ he:'מדפי פרימיום מסדרת לה פורטצה, לעומסים כבדים ולמראה מוקפד. נתונים מלאים בהשלמה.', en:'Premium La Fortezza shelving for heavy loads and a refined look. Full data pending.' },
 };
+const T2 = (he, en) => ({ he, en });
+const IND_NAV = [
+  { label:T2('פתרונות רב תא', 'Tilt Bin Solutions'), subs:[
+    { label:T2('סטים בודדים', 'Single sets'), r:{ page:'family', id:'rav-ta' } },
+    { label:T2('תאים נעים', 'Sliding units'), r:{ page:'product', id:'deluxe' } },
+    { label:T2('מחיצות רב תא', 'Tilt bin partitions'), r:{ page:'product', id:'partition-200' } },
+    { label:T2('מעמדים ועגלות', 'Stands & carts'), r:{ page:'family', id:'rav-ta-systems' } },
+    { label:T2('מתלי קיר', 'Wall rails'), r:{ page:'product', id:'wall-rail' } },
+    { label:T2('ארונות', 'Cabinets'), r:{ page:'product', id:'high-shutter' } }] },
+  { label:T2('ארקליות', 'Picking Bins'), subs:[
+    { label:T2('ארקליות - בסיס', 'Picking bins - basic'), r:{ page:'family', id:'picking' } },
+    { label:T2('על מדפים', 'On shelving') },
+    { label:T2('בארונות', 'In cabinets') }] },
+  { label:T2('ארונות', 'Cabinets'), subs:[
+    { label:T2('משרדיים', 'Office') },
+    { label:T2('טכניים', 'Technical') },
+    { label:T2('לוקרים', 'Lockers'), r:{ page:'product', id:'locker' } }] },
+  { label:T2('פתרונות מידוף', 'Shelving Solutions'), subs:[
+    { label:T2('מערכות לה פורטצה', 'La Fortezza systems'), r:{ page:'family', id:'premium' } },
+    { label:T2('מערכות קינג', 'KING systems') },
+    { label:T2('מערכות טופ', 'TOP systems'), r:{ page:'family', id:'top' } },
+    { label:T2('מערכת STRONG', 'STRONG system'), r:{ page:'product', id:'shelf-md' } }] },
+  { label:T2('מערכות אחסון מורכבות', 'Complex Storage Systems'), subs:[
+    { label:T2('מערכת INDUSTRY וארגזי תאים', 'INDUSTRY system & compartment bins'), r:{ page:'family', id:'sima-bins' } },
+    { label:T2('מערכת INDUSTRY ומגירות ISO 60x40', 'INDUSTRY system & ISO 60×40 drawers'), r:{ page:'family', id:'sima-iso' } }] },
+  { label:T2('פרוייקטים', 'Projects'), r:{ page:'project', id:'p1' } },
+  { label:T2('הסיפור שלי', 'My Story') }];
 const FAM_WIDE = { 'sima-iso':['assets/sima/sima-iso-wide.webp'], 'sima-bins':[1,2,3].map(i => 'assets/sima/sima-bins-wide-' + i + '.webp'), 'top':[1,2,3].map(i => 'assets/top/top-wide-' + i + '.webp') };
 const DEF_HOTSPOTS = [ { x:.3, y:.58, pid:'rav-ta', v:'2040' }, { x:.7, y:.36, pid:'wall-rail-120' } ];
 const UI = {
-  en:{ introTitle:'Storage systems for industry and defense', introCta:'To the catalog', introSec:'Sample projects', home:'Home', industrial:'Industrial', medical:'Medical', projects:'Projects', demo:'Demo', moreSizes:'More sizes', fullscreen:'Full screen', closeLabel:'Close', ravRails:'Systems, rails & stands', prev:'Previous size', next:'Next size', prevImg:'Previous image', nextImg:'Next image', heroTitle:'Storage systems for industry and healthcare.', heroSub:'Multi-cell bins, cabinets, stands and shelving — in two catalogs, Industrial and Medical.', exploreIndustrial:'Explore the Industrial catalog', seeProject:'See a project', catalogs:'Catalogs', industrialCatalog:'Industrial Catalog', medicalCatalog:'Medical Catalog', indSub:'Browse by product family, or search by name or SKU.', search:'Search by name or SKU', noResults:'No products match that search.', dataPending:'Data pending', sku:'SKU', size:'Size', color:'Color', specs:'Specifications', unverified:'Dimensions pending verification', external:'External dimensions', internal:'Internal dimensions', width:'Width', height:'Height', depth:'Depth', allSizes:'Dimensions, all sizes', keyFeatures:'Key features', downloads:'Downloads', compatible:'Rails & stands with Tilt Bins', builtOn:'Systems built on Tilt Bins', basedOn:'Based on', pending:'Pending confirmation', relNote:'Relationship shown for structure only — compatibility not yet confirmed by MEDIKUP.', featuredProjects:'Featured projects', requestQuote:'Request a quote', share:'Copy link to this size', copied:'Link copied', viewProduct:'View product', demoContent:'PLACEHOLDER DEMO CONTENT', productsInProject:'Products in this project', medSub:'Same design system, separate catalog data.', medEmpty:'Medical products are on their way.', medEmptySub:'This catalog is set up and themed; product data hasn’t been added yet.', blocked:'This page isn’t available.', backHome:'Back to home', footer:'© MEDIKUP · Prototype', fallback:'Shown in English — translation pending.', lineupNote:'Front profiles drawn to scale from the source sheet (height × depth). Tap a size to open it.', infoTab:'Benefits', productsTab:'Single Tilt Bins', infoPending:'Info content coming next.', sharePage:'Share this page', menu:'Menu', closeMenu:'Close menu', language:'Language', units:'Units', comingSoon:'Coming soon', products:'products', sizes:'sizes', binWidth:'Single bin width', capacity:'Bin capacity', load:'Max load per bin', wholeUnit:'Product dimensions', perBin:'Single bin', illustrative:'Illustrative diagram — not a certified dimension drawing.', loadNone:'Not specified', loadNote:'* The legacy brochure lists no load limit for Tilt Bin 9. This is not a guaranteed rating — contact MEDIKUP for guidance.', u:{ cm:'cm', in:'in', ml:'mL', floz:'fl oz', kg:'kg', lb:'lb' } },
-  he:{ introTitle:'מערכות אחסון לתחום התעשייתי-בטחוני', introCta:'לקטלוג', introSec:'פרויקטים לדוגמא', home:'בית', industrial:'תעשייה', medical:'רפואה', projects:'פרויקטים', demo:'דמו', moreSizes:'גדלים נוספים', fullscreen:'מסך מלא', closeLabel:'סגירה', ravRails:'מערכות, מתלים ומעמדים', prev:'הגודל הקודם', next:'הגודל הבא', prevImg:'התמונה הקודמת', nextImg:'התמונה הבאה', heroTitle:'מערכות אחסון לתעשייה ולרפואה.', heroSub:'ארגזי רב תא, ארונות, מעמדים ומדפים — בשני קטלוגים: תעשייה ורפואה.', exploreIndustrial:'לקטלוג התעשייה', seeProject:'לפרויקט לדוגמה', catalogs:'קטלוגים', industrialCatalog:'קטלוג תעשייה', medicalCatalog:'קטלוג רפואה', indSub:'גלישה לפי משפחת מוצרים, או חיפוש לפי שם או מק״ט.', search:'חיפוש לפי שם או מק״ט', noResults:'לא נמצאו מוצרים.', dataPending:'נתונים בהשלמה', sku:'מק״ט', size:'גודל', color:'צבע', specs:'מפרט טכני', unverified:'מידות בבדיקה', external:'מידות חיצוניות', internal:'מידות פנימיות', width:'רוחב', height:'גובה', depth:'עומק', allSizes:'מידות כל הגדלים', keyFeatures:'מאפיינים עיקריים', downloads:'הורדות', compatible:'מתלים ומעמדים עם רבי תאים', builtOn:'מערכות מבוססות רב תא', basedOn:'מבוסס על', pending:'ממתין לאישור', relNote:'הקשר מוצג לצורך מבנה בלבד — התאימות טרם אושרה.', featuredProjects:'פרויקטים נבחרים', requestQuote:'בקשת הצעת מחיר', share:'העתקת קישור לגודל', copied:'הקישור הועתק', viewProduct:'לצפייה במוצר', demoContent:'תוכן דמו זמני', productsInProject:'מוצרים בפרויקט', medSub:'אותה מערכת עיצוב, נתוני קטלוג נפרדים.', medEmpty:'מוצרי הרפואה בדרך.', medEmptySub:'הקטלוג מוגדר ומעוצב; נתוני המוצרים טרם הוזנו.', blocked:'הדף אינו זמין.', backHome:'חזרה לדף הבית', footer:'© MEDIKUP · אב טיפוס', fallback:'מוצג באנגלית — תרגום בהשלמה.', lineupNote:'פרופילים קדמיים בקנה מידה לפי טבלת המקור (גובה × עומק). לחצו על גודל.', infoTab:'יתרונות', productsTab:'רבי תאים בודדים', infoPending:'תוכן המידע יתווסף בהמשך.', sharePage:'שיתוף העמוד', menu:'תפריט', closeMenu:'סגירת תפריט', language:'שפה', units:'יחידות מידה', comingSoon:'בקרוב', products:'מוצרים', sizes:'גדלים', binWidth:'רוחב תא בודד', capacity:'נפח תא', load:'עומס מרבי לתא', wholeUnit:'מידות המוצר', perBin:'תא בודד', illustrative:'איור להמחשה — אינו שרטוט מידות מאושר.', loadNone:'לא צוין', loadNote:'* בעלון המקורי לא צוינה מגבלת עומס לרב תא 9. אין לראות בכך דירוג עומס מובטח — לפרטים פנו ל-MEDIKUP.', u:{ cm:'ס״מ', in:'אינץ׳', ml:'מ״ל', floz:'fl oz', kg:'ק״ג', lb:'ליברה' } }
+  en:{ soon:'Soon', introTitle:'Storage systems for industry and defense', introCta:'To the catalog', introSec:'Sample projects', home:'Home', industrial:'Industrial', medical:'Medical', projects:'Projects', demo:'Demo', moreSizes:'More sizes', fullscreen:'Full screen', closeLabel:'Close', ravRails:'Systems, rails & stands', prev:'Previous size', next:'Next size', prevImg:'Previous image', nextImg:'Next image', heroTitle:'Storage systems for industry and healthcare.', heroSub:'Multi-cell bins, cabinets, stands and shelving — in two catalogs, Industrial and Medical.', exploreIndustrial:'Explore the Industrial catalog', seeProject:'See a project', catalogs:'Catalogs', industrialCatalog:'Industrial Catalog', medicalCatalog:'Medical Catalog', indSub:'Browse by product family, or search by name or SKU.', search:'Search by name or SKU', noResults:'No products match that search.', dataPending:'Data pending', sku:'SKU', size:'Size', color:'Color', specs:'Specifications', unverified:'Dimensions pending verification', external:'External dimensions', internal:'Internal dimensions', width:'Width', height:'Height', depth:'Depth', allSizes:'Dimensions, all sizes', keyFeatures:'Key features', downloads:'Downloads', compatible:'Rails & stands with Tilt Bins', builtOn:'Systems built on Tilt Bins', basedOn:'Based on', pending:'Pending confirmation', relNote:'Relationship shown for structure only — compatibility not yet confirmed by MEDIKUP.', featuredProjects:'Featured projects', requestQuote:'Request a quote', share:'Copy link to this size', copied:'Link copied', viewProduct:'View product', demoContent:'PLACEHOLDER DEMO CONTENT', productsInProject:'Products in this project', medSub:'Same design system, separate catalog data.', medEmpty:'Medical products are on their way.', medEmptySub:'This catalog is set up and themed; product data hasn’t been added yet.', blocked:'This page isn’t available.', backHome:'Back to home', footer:'© MEDIKUP · Prototype', fallback:'Shown in English — translation pending.', lineupNote:'Front profiles drawn to scale from the source sheet (height × depth). Tap a size to open it.', infoTab:'Benefits', productsTab:'Single Tilt Bins', infoPending:'Info content coming next.', sharePage:'Share this page', menu:'Menu', closeMenu:'Close menu', language:'Language', units:'Units', comingSoon:'Coming soon', products:'products', sizes:'sizes', binWidth:'Single bin width', capacity:'Bin capacity', load:'Max load per bin', wholeUnit:'Product dimensions', perBin:'Single bin', illustrative:'Illustrative diagram — not a certified dimension drawing.', loadNone:'Not specified', loadNote:'* The legacy brochure lists no load limit for Tilt Bin 9. This is not a guaranteed rating — contact MEDIKUP for guidance.', u:{ cm:'cm', in:'in', ml:'mL', floz:'fl oz', kg:'kg', lb:'lb' } },
+  he:{ soon:'בקרוב', introTitle:'מערכות אחסון לתחום התעשייתי-בטחוני', introCta:'לקטלוג', introSec:'פרויקטים לדוגמא', home:'בית', industrial:'תעשייה', medical:'רפואה', projects:'פרויקטים', demo:'דמו', moreSizes:'גדלים נוספים', fullscreen:'מסך מלא', closeLabel:'סגירה', ravRails:'מערכות, מתלים ומעמדים', prev:'הגודל הקודם', next:'הגודל הבא', prevImg:'התמונה הקודמת', nextImg:'התמונה הבאה', heroTitle:'מערכות אחסון לתעשייה ולרפואה.', heroSub:'ארגזי רב תא, ארונות, מעמדים ומדפים — בשני קטלוגים: תעשייה ורפואה.', exploreIndustrial:'לקטלוג התעשייה', seeProject:'לפרויקט לדוגמה', catalogs:'קטלוגים', industrialCatalog:'קטלוג תעשייה', medicalCatalog:'קטלוג רפואה', indSub:'גלישה לפי משפחת מוצרים, או חיפוש לפי שם או מק״ט.', search:'חיפוש לפי שם או מק״ט', noResults:'לא נמצאו מוצרים.', dataPending:'נתונים בהשלמה', sku:'מק״ט', size:'גודל', color:'צבע', specs:'מפרט טכני', unverified:'מידות בבדיקה', external:'מידות חיצוניות', internal:'מידות פנימיות', width:'רוחב', height:'גובה', depth:'עומק', allSizes:'מידות כל הגדלים', keyFeatures:'מאפיינים עיקריים', downloads:'הורדות', compatible:'מתלים ומעמדים עם רבי תאים', builtOn:'מערכות מבוססות רב תא', basedOn:'מבוסס על', pending:'ממתין לאישור', relNote:'הקשר מוצג לצורך מבנה בלבד — התאימות טרם אושרה.', featuredProjects:'פרויקטים נבחרים', requestQuote:'בקשת הצעת מחיר', share:'העתקת קישור לגודל', copied:'הקישור הועתק', viewProduct:'לצפייה במוצר', demoContent:'תוכן דמו זמני', productsInProject:'מוצרים בפרויקט', medSub:'אותה מערכת עיצוב, נתוני קטלוג נפרדים.', medEmpty:'מוצרי הרפואה בדרך.', medEmptySub:'הקטלוג מוגדר ומעוצב; נתוני המוצרים טרם הוזנו.', blocked:'הדף אינו זמין.', backHome:'חזרה לדף הבית', footer:'© MEDIKUP · אב טיפוס', fallback:'מוצג באנגלית — תרגום בהשלמה.', lineupNote:'פרופילים קדמיים בקנה מידה לפי טבלת המקור (גובה × עומק). לחצו על גודל.', infoTab:'יתרונות', productsTab:'רבי תאים בודדים', infoPending:'תוכן המידע יתווסף בהמשך.', sharePage:'שיתוף העמוד', menu:'תפריט', closeMenu:'סגירת תפריט', language:'שפה', units:'יחידות מידה', comingSoon:'בקרוב', products:'מוצרים', sizes:'גדלים', binWidth:'רוחב תא בודד', capacity:'נפח תא', load:'עומס מרבי לתא', wholeUnit:'מידות המוצר', perBin:'תא בודד', illustrative:'איור להמחשה — אינו שרטוט מידות מאושר.', loadNone:'לא צוין', loadNote:'* בעלון המקורי לא צוינה מגבלת עומס לרב תא 9. אין לראות בכך דירוג עומס מובטח — לפרטים פנו ל-MEDIKUP.', u:{ cm:'ס״מ', in:'אינץ׳', ml:'מ״ל', floz:'fl oz', kg:'ק״ג', lb:'ליברה' } }
 };
 const clone = o => JSON.parse(JSON.stringify(o));
 const hexLum = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255].map(c => { c /= 255; return c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); }).reduce((a, c, i) => a + c * [.2126, .7152, .0722][i], 0); };
@@ -1366,7 +1438,7 @@ class Component extends DCLogic {
   }
   go(route) {
     this._t0 = Date.now();
-    this.setState({ route, menu: false, pop: null, thumb: 0, copied: false, gal: null, galPause: null, slotIdx: {}, hov: null, famOpen: null, famLast: null, now: this._t0 });
+    this.setState({ route, menu: false, pop: null, thumb: 0, copied: false, gal: null, galPause: null, slotIdx: {}, hov: null, famOpen: null, famLast: null, navOpen: null, mNavOpen: null, now: this._t0 });
     try { history.replaceState(null, '', '#' + (this.state.site ? 'site' : '') + this.routeHash(route)); } catch (e) {}
     const top = () => { if (this._cv) this._cv.scrollTop = 0; window.scrollTo(0, 0); if (document.scrollingElement) document.scrollingElement.scrollTop = 0; };
     top(); requestAnimationFrame(top);
@@ -1581,6 +1653,7 @@ class Component extends DCLogic {
     const cA = contrast(accentInk, t.bg); if (cA < 4.5) warnings.push({ text: `Accent labels fall back to Primary, which is ${cA.toFixed(1)}:1 on Background (needs 4.5:1).` });
 
     const go = r => () => this.go(r);
+    const indMenu = pageFlag === 'industrial';
     const navDefs = [
       { label:L.home, ic:'home', r:{ page:'home' }, on:true, act:R.page === 'home' },
       { label:L.industrial, ic:'industrial', r:{ page:'industrial' }, f:'industrial', act:cat === 'industrial' },
@@ -1838,6 +1911,14 @@ class Component extends DCLogic {
       hsList: s.hotspots.map((h, i) => ({ label:PRODUCTS[h.pid].name.en + (h.v ? ' · ' + h.v : ''), coords:`x ${h.x.toFixed(2)} · y ${h.y.toFixed(2)}`, remove:() => { const hotspots = s.hotspots.filter((_, j) => j !== i); this.setState({ hotspots, pop:null }); this.persist({ hotspots }); } })),
       // site
       goHome: go({ page:'home' }), goIndustrial: go({ page:'industrial' }), goProject: go({ page:'project', id:'p1' }), goRavProduct: go({ page:'product', id:'rav-ta', v:'2040' }),
+      indDesk: indMenu && !isTouch, oldDesk: !indMenu && !isTouch, indMob: indMenu, oldMob: !indMenu,
+      indNav: IND_NAV.map((m, i) => { const hasSub = !!m.subs, open = s.navOpen === i, mopen = s.mNavOpen === i, cur = !hasSub && m.r && R.page === m.r.page;
+        const subs = (m.subs || []).map(u => { const soon = !u.r, act = u.r && R.page === u.r.page && R.id === u.r.id; return { label:this.tr(u.label), soon, go:soon ? undefined : () => { this.setState({ navOpen:null, mNavOpen:null, menu:false }); this.go(u.r); }, fg:soon ? 'var(--muted)' : act ? 'var(--primary)' : 'var(--ink)', cursor:soon ? 'default' : 'pointer', hov:soon ? '' : 'background:#EEF1F3;color:var(--primary)' }; });
+        const nav = () => { if (m.r) { this.setState({ navOpen:null, menu:false }); this.go(m.r); } };
+        return { label:this.tr(m.label), hasSub, open:open && hasSub, subs, rot:open ? 'rotate(180deg)' : 'none', bg:open ? '#EEF1F3' : 'transparent', fg:open || cur ? 'var(--primary)' : m.r || hasSub ? 'var(--ink)' : 'var(--muted)', cur:cur ? 'page' : undefined,
+          enter:() => { if (hasSub) this.setState({ navOpen:i }); }, leave:() => { if (this.state.navOpen === i) this.setState({ navOpen:null }); },
+          click:hasSub ? () => this.setState({ navOpen:open ? null : i }) : nav,
+          mopen, mrows:mopen ? '1fr' : '0fr', mrot:mopen ? 'rotate(180deg)' : 'none', mfg:mopen || cur ? 'var(--primary)' : m.r || hasSub ? 'var(--ink)' : 'var(--muted)', mclick:hasSub ? () => this.setState({ mNavOpen:mopen ? null : i }) : nav }; }),
       navItems: navItems.map((n, i) => ({ ...n, ...(k => ({ ic_home:k === 'home', ic_industrial:k === 'industrial', ic_medical:k === 'medical', ic_projects:k === 'projects', ic_demo:k === 'demo' }))(navDefs.filter(d => d.on || this.vis(d.f))[i].ic), menuBg: 'transparent', menuFg: n.cur ? 'var(--primary)' : 'var(--ink)' })), isMobile, notMobile: !isMobile, isTouch, titleTop: isTouch, titleSide: !isTouch, deskCta: !isTouch, menuOpen: mo, hamColor: 'var(--accent)', hdrBg: isMobile ? '#F6F8F9' : '#005377', hdrLogo: isMobile ? 'assets/medikup-logo-bold-light.svg' : 'assets/medikup-logo-header.svg?v=2', toggleMenu: () => this.setState({ menu:!s.menu }), closeMenu: () => this.setState({ menu:false }),
       bgA: { op:mo ? 0 : 1, tf:mo ? 'rotate(90deg) scale(.6)' : 'none' }, bgB: { op:mo ? 1 : 0, tf:mo ? 'none' : 'rotate(-90deg) scale(.6)' },
       menuTransform: mo ? 'translateY(0)' : 'translateY(-105%)', menuVis: mo ? 'visible' : 'hidden', menuBackdropOp: mo ? 1 : 0, menuPE: mo ? 'auto' : 'none',
