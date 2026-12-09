@@ -507,7 +507,7 @@ button{cursor:pointer}
               <div style="position:absolute;inset:0;opacity:{{ f.narrowOp }};transition:opacity 520ms ease"><sc-for list="{{ f.layers }}" as="ly" hint-placeholder-count="1"><div role="img" aria-label="{{ f.name }}" data-sid="{{ ly.sid }}" style="position:absolute;inset:0;background:center / cover no-repeat url({{ ly.src }});opacity:{{ ly.op }};transform:{{ ly.tf }};transition:{{ ly.tr }}"></div></sc-for></div>
               <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position:absolute;top:14px;inset-inline-end:14px;z-index:3;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 1px 4px rgba(16,24,32,.18);display:flex;align-items:center;justify-content:center;color:var(--ink);animation:famFade 400ms ease both"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></span></sc-if>
               <div style="position:absolute;top:0;bottom:0;inset-inline-start:0;z-index:3;box-sizing:border-box;width:calc((100% - 7 * var(--g)) * 3 / 8 + 2 * var(--g));padding:28px 28px 28px;display:flex;flex-direction:column;gap:12px;background:var(--ink);opacity:{{ f.sideOp }};transform:{{ f.sideTf }};pointer-events:{{ f.sidePE }};transition:opacity 420ms ease {{ f.sideDelay }}, transform 520ms cubic-bezier(.2,.8,.2,1) {{ f.sideDelay }}">
-                <span style="font:var(--wh3) calc(var(--h3) * 1.15)/1.2 var(--font);color:#FFFFFF">{{ f.name }}</span>
+                <span style="font:var(--wh3) calc(var(--h3) * 1.15)/1.2 var(--font);color:var(--accent)">{{ f.name }}</span>
                 <p style="margin:0;font:400 var(--body)/1.6 var(--font);color:rgba(255,255,255,.9);text-wrap:pretty">{{ f.intro }}</p>
                 <div style="flex:1"></div>
                 <button onClick="{{ f.ctaGo }}" tabindex="{{ f.sideTab }}" style="align-self:flex-start;border:0;background:var(--accent);color:#fff;padding:0 20px 0 16px;min-height:46px;border-radius:var(--rb);font:600 15px var(--font);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:filter 160ms ease" style-hover="filter:brightness(.92)">{{ f.cta }}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
@@ -1144,7 +1144,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v049';
+const APP_VER = 'v050';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
