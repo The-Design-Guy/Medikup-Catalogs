@@ -1155,7 +1155,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v055';
+const APP_VER = 'v056';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1935,7 +1935,7 @@ class Component extends DCLogic {
       hsList: s.hotspots.map((h, i) => ({ label:PRODUCTS[h.pid].name.en + (h.v ? ' · ' + h.v : ''), coords:`x ${h.x.toFixed(2)} · y ${h.y.toFixed(2)}`, remove:() => { const hotspots = s.hotspots.filter((_, j) => j !== i); this.setState({ hotspots, pop:null }); this.persist({ hotspots }); } })),
       // site
       goHome: go({ page:'home' }), goIndustrial: go({ page:'industrial' }), goProject: go({ page:'project', id:'p1' }), goRavProduct: go({ page:'product', id:'rav-ta', v:'2040' }),
-      backdropBg: indMenu && !isTouch ? 'rgba(0,0,0,0.55)' : 'rgba(0,0,0,0.35)', drawerLogo: indMenu && !isTouch ? 'assets/medikup-logo-on-dark.svg' : 'assets/medikup-logo-bold-light.svg',
+      backdropBg: indMenu && !isTouch ? 'rgba(0,0,0,0.55)' : 'rgba(0,0,0,0.35)', drawerLogo: indMenu && !isTouch ? 'assets/medikup-logo-on-dark.svg?v=2' : 'assets/medikup-logo-bold-light.svg',
       fontCls: t.font === 'Heebo' ? 'heebo-latin' : '',
       indDesk: indMenu && !isTouch, oldDesk: !indMenu && !isTouch, indMob: indMenu && isTouch, oldMob: !indMenu, deskDrawer: indMenu && !isTouch, notDeskDrawer: !(indMenu && !isTouch),
       drawerLinks: [[T2('פתרונות', 'Solutions'), { page:'industrial' }], [T2('פרויקטים', 'Projects'), { page:'project', id:'p1' }], [T2('הסיפור שלי', 'My Story'), null], [T2('דברו איתי', 'Talk to me'), 'contact']].map(([l, r]) => { const soon = !r, act = r && r.page && (r.page === 'industrial' ? pageFlag === 'industrial' : R.page === r.page); return { label:this.tr(l), soon, fg:soon ? 'rgba(255,255,255,.38)' : act ? 'var(--accent)' : '#FFFFFF', cursor:soon ? 'default' : 'pointer', hov:soon ? '' : 'color:var(--accent)', go:soon ? undefined : () => { if (r === 'contact') this.setState({ menu:false, quote:{ item:lang === 'he' ? 'פנייה כללית' : 'General enquiry', sku:'—', sent:false } }); else { this.setState({ menu:false }); this.go(r); } } }; }),
