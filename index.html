@@ -1185,7 +1185,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v062';
+const APP_VER = 'v063';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1793,7 +1793,7 @@ class Component extends DCLogic {
       prod.gEdit = gsl.edit; prod.gEditLbl = gsl.editLbl;
       this._eCtx = { p, cur, pgal, gi, gid };
       prod.gal = (pgal || []).length > 1 ? pgal.map((src, i) => ({ src, on:i === gi, bd:i === gi ? 'var(--primary)' : 'var(--line)', aria:this.tr(p.name) + ' ' + (i + 1), go:() => this.setState({ gal:{ id:gid, i } }) })) : [];
-      prod.hasGal = prod.gal.length > 0; prod.galCol = !!prod.hasGal && dev.cols === 12; prod.galRow = !!prod.hasGal && dev.cols !== 12;
+      prod.hasGal = prod.gal.length > 0; prod.galCol = false; prod.galRow = !!prod.hasGal && dev.cols !== 12;
       const galMode = !!(pgal && pgal.length > 1);
       const fadeMode = !!(cur && cur.gal && pgal && pgal.length > 1);
       if (cur && cur.gal && pgal) { prod.carousel = true; prod.single = false; prod.slides = fadeMode ? [{ src:pgal[gi], alt:this.tr(cur.name), ol:'none', snap:'start', layers:(cur.galBar && !gsl.overridden ? cur.gal.concat(cur.galBar) : pgal).map(src => ({ src, op:src === pgal[gi] ? 1 : 0, fd:gsl.fade })) }] : pgal.map((src, j) => ({ src, alt:this.tr(cur.name) + (gsl.overridden ? ' — ' + (j + 1) : ' — ' + this.tr(GAL_CAP[cur.galKeys[j]])), ol:'none', snap:j === pgal.length - 1 ? 'end' : 'start', layers:[{ src, op:1, fd:700 }] })); }
