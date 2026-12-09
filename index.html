@@ -25,8 +25,16 @@ button{cursor:pointer}
 [data-ppanel="true"]{background:var(--ink);border-radius:var(--r);padding:36px 36px 40px;align-self:start;box-sizing:border-box;min-height:calc(100vh - 200px);min-height:calc(100dvh - 200px)}
 [data-ppanel="true"] [style*="background: var(--primary)"][aria-hidden]{background:var(--accent)!important}
 [data-ppanel="true"] [data-pcta]{margin-top:auto!important;padding-top:24px}
-[data-ppanel="true"] [data-share]{background:transparent!important;border:0!important;color:var(--accent)!important;padding:0!important;height:auto!important;box-shadow:none!important}
-[data-ppanel="true"] [data-share] *{color:var(--accent)!important}
+[data-ppanel="true"] [data-share]{background:transparent!important;border:0!important;color:var(--accent)!important;padding:0!important;height:auto!important;box-shadow:none!important;transition:color 500ms ease!important}
+[data-ppanel="true"] [data-share]:hover{color:#FFFFFF!important}
+[data-ppanel="true"] [data-share] svg{color:var(--accent)!important}
+[data-ppanel="true"] button[aria-expanded]{background:transparent!important;margin-inline:0!important;padding-inline:0!important;transition:color 200ms ease!important}
+[data-ppanel="true"] button[aria-expanded="true"][aria-expanded]{color:var(--accent)!important}
+[data-ppanel="true"] [style*="assets/ic-"]{filter:brightness(0) invert(1)}
+[data-ppanel="true"] button[role="radio"]{background:transparent!important}
+[data-ppanel="true"] button[role="radio"][aria-checked="false"]{border-color:rgba(255,255,255,.16)!important}
+[data-ppanel="true"] button[role="radio"] span{color:#FFFFFF!important;transition:color 200ms ease}
+[data-ppanel="true"] button[role="radio"]:hover span{color:var(--accent)!important}
 [data-ppanel="true"] h1{color:var(--accent)!important}
 [data-ppanel="true"] p{color:rgba(255,255,255,.86)!important}
 [data-ppanel="true"] [style*="color: var(--muted)"]:not(button):not(button *),[data-ppanel="true"] [style*="color: var(--ink)"]:not(button):not(button *),[data-ppanel="true"] [style*="color:var(--muted)"]:not(button):not(button *),[data-ppanel="true"] [style*="color:var(--ink)"]:not(button):not(button *){color:#FFFFFF!important}
@@ -1189,7 +1197,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v066';
+const APP_VER = 'v067';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
