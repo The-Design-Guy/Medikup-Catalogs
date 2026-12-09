@@ -504,7 +504,7 @@ button{cursor:pointer}
                     <button onClick="{{ f.ctaGo }}" tabindex="{{ f.ctaTab }}" style="border:0;background:var(--accent);color:#fff;padding:0 22px;height:46px;border-radius:var(--rb);font:600 15px var(--font);cursor:pointer;transition:filter 160ms ease" style-hover="filter:brightness(.92)">{{ f.cta }}</button>
                   </div>
                 </div>
-                <sc-if value="{{ f.pendClosed }}" hint-placeholder-val="{{ false }}"><span style="display:flex;gap:8px;align-items:center"><span style="font:600 11px var(--font);padding:2px 8px;border-radius:999px;background:var(--surface);color:var(--muted)">{{ L.dataPending }}</span></span></sc-if>
+                <sc-if value="{{ false }}" hint-placeholder-val="{{ false }}"><span style="display:flex;gap:8px;align-items:center"><span style="font:600 11px var(--font);padding:2px 8px;border-radius:999px;background:var(--surface);color:var(--muted)">{{ L.dataPending }}</span></span></sc-if>
               </div>
             </div>
           </div>
@@ -607,7 +607,7 @@ button{cursor:pointer}
               <sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="{{ p.name }}" style="position:relative;aspect-ratio:4/5;width:100%;background:var(--bg);box-sizing:border-box;overflow:hidden"><sc-for list="{{ p.layers }}" as="ly" hint-placeholder-count="1"><span data-sid="{{ ly.sid }}" style="position:absolute;inset:0;background:center / cover no-repeat url({{ ly.src }});opacity:{{ ly.op }};transform:{{ ly.tf }};transition:{{ ly.tr }}"></span></sc-for></div></sc-if><sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><div style="aspect-ratio:4/5;width:100%;background:repeating-linear-gradient(135deg,var(--surface) 0 12px,color-mix(in srgb,var(--surface),var(--ink) 5%) 12px 24px);display:flex;align-items:flex-end;padding:14px;font:500 11px var(--font);letter-spacing:.08em;color:var(--muted)">PRODUCT PHOTO</div></sc-if>
               <div style="padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px">
                 <span style="font:var(--wh3) var(--h3)/1.2 var(--font);color:var(--ink)">{{ p.name }}</span>
-                <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:500 13px var(--font);color:var(--muted)">{{ p.sub }}<sc-if value="{{ p.pending }}" hint-placeholder-val="{{ false }}"><span style="font:600 11px var(--font);padding:2px 8px;border-radius:999px;background:var(--surface);color:var(--muted)">{{ L.dataPending }}</span></sc-if></span>
+                <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:500 13px var(--font);color:var(--muted)">{{ p.sub }}<sc-if value="{{ false }}" hint-placeholder-val="{{ false }}"><span style="font:600 11px var(--font);padding:2px 8px;border-radius:999px;background:var(--surface);color:var(--muted)">{{ L.dataPending }}</span></sc-if></span>
               </div>
             </button><div style="position:absolute;left:0;right:0;top:0;aspect-ratio:4/5;z-index:3;pointer-events:none"><sc-if value="{{ p.sl.many }}" hint-placeholder-val="{{ false }}"><button onClick="{{ p.sl.prev }}" aria-label="{{ L.prevImg }}" style="pointer-events:auto;position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 1px 4px rgba(16,24,32,.18);display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;padding:0;inset-inline-start:8px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{ cvS }}"><path d="M15 6l-6 6 6 6"></path></svg></button><button onClick="{{ p.sl.next }}" aria-label="{{ L.nextImg }}" style="pointer-events:auto;position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 1px 4px rgba(16,24,32,.18);display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;padding:0;inset-inline-end:8px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{ cvE }}"><path d="M15 6l-6 6 6 6"></path></svg></button></sc-if><sc-if value="{{ edOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ p.sl.edit }}" style="pointer-events:auto;position:absolute;top:8px;left:8px;height:30px;padding:0 10px;border:0;border-radius:8px;background:#1D2327;color:#fff;font:600 12px Heebo,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)">✎ {{ p.sl.editLbl }}</button></sc-if></div></div>
           </sc-for>
@@ -1128,7 +1128,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v044';
+const APP_VER = 'v045';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1289,13 +1289,13 @@ const FAMILIES = [
   { id:'rav-ta-systems', name:{ en:'Tilt Bin Cabinets & Stands', he:'ארונות ומעמדי רב תא' }, sub:{ en:'Systems listed in the product sheet. SKUs, dimensions and photos are still missing.', he:'מערכות מטבלת המוצרים. מק״טים, מידות ותמונות חסרים.' }, media:'CABINETS & STANDS PHOTO' },
   { id:'picking', name:{ en:'Picking Bins', he:'ארקליות' }, sub:{ en:'Stackable open-front picking bins in four sizes.', he:'ארקליות פתוחות מלפנים, ניתנות להערמה, בארבעה גדלים.' }, media:'PICKING BINS PHOTO', img:'assets/picking-bins-cover.webp' },
   { id:'shelf-md', direct:'shelf-md', name:{ en:'Medium-Duty Shelving', he:'מדפים לעומס בינוני' }, sub:{ en:'Steel shelving for medium loads, in five widths, two heights and four layouts.', he:'מידוף פלדה לעומס בינוני, בחמישה רוחבים, שני גבהים וארבע תצורות חיבור.' }, media:'SHELVING PHOTO', img:'assets/shelving/shelf-cover-v2.webp' },
-  { id:'locker', direct:'locker', name:{ en:'Lockers', he:'לוקרים' }, sub:{ en:'Steel lockers, 2 or 6 doors. Product data pending.', he:'לוקרים מפלדה, 2 או 6 דלתות. נתונים בהשלמה.' }, media:'LOCKER PHOTO', img:'assets/lockers/locker-6-closed.webp' },
-  { id:'sima-iso', name:{ en:'INDUSTRY System & ISO 60×40 Drawers', he:'מערכת INDUSTRY ומגירות ISO 60x40' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'SIMA SYSTEM PHOTO', img:'assets/sima/sima-iso-cover.webp' },
-  { id:'sima-bins', name:{ en:'INDUSTRY System & Compartment Bins', he:'מערכת INDUSTRY וארגזי תאים' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'SIMA BINS PHOTO', img:'assets/sima/sima-bins-1.webp', imgs:[1,2,3].map(i => 'assets/sima/sima-bins-' + i + '.webp') },
-  { id:'top', name:{ en:'TOP Shelving', he:'מדפי טופ' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'TOP SHELVING PHOTO', img:'assets/top/top-1.webp', imgs:[1,2,3].map(i => 'assets/top/top-' + i + '.webp') },
-  { id:'shutter', name:{ en:'Shutter Cabinets', he:'ארונות תריס' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'SHUTTER CABINET PHOTO' },
-  { id:'wire', name:{ en:'Wire Shelving', he:'מדפי רשת' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'WIRE SHELVING PHOTO' },
-  { id:'premium', name:{ en:'Premium Shelving (La Fortezza)', he:'מדפי פרימיום (לה פורטצה)' }, sub:{ en:'Product data pending.', he:'נתונים בהשלמה.' }, media:'PREMIUM SHELVING PHOTO', img:'assets/premium-cover.webp' }
+  { id:'locker', direct:'locker', name:{ en:'Lockers', he:'לוקרים' }, sub:{ en:'Steel lockers, 2 or 6 doors.', he:'לוקרים מפלדה, 2 או 6 דלתות.' }, media:'LOCKER PHOTO', img:'assets/lockers/locker-6-closed.webp' },
+  { id:'sima-iso', name:{ en:'INDUSTRY System & ISO 60×40 Drawers', he:'מערכת INDUSTRY ומגירות ISO 60x40' }, sub:{ en:'', he:'' }, media:'SIMA SYSTEM PHOTO', img:'assets/sima/sima-iso-cover.webp' },
+  { id:'sima-bins', name:{ en:'INDUSTRY System & Compartment Bins', he:'מערכת INDUSTRY וארגזי תאים' }, sub:{ en:'', he:'' }, media:'SIMA BINS PHOTO', img:'assets/sima/sima-bins-1.webp', imgs:[1,2,3].map(i => 'assets/sima/sima-bins-' + i + '.webp') },
+  { id:'top', name:{ en:'TOP Shelving', he:'מדפי טופ' }, sub:{ en:'', he:'' }, media:'TOP SHELVING PHOTO', img:'assets/top/top-1.webp', imgs:[1,2,3].map(i => 'assets/top/top-' + i + '.webp') },
+  { id:'shutter', name:{ en:'Shutter Cabinets', he:'ארונות תריס' }, sub:{ en:'', he:'' }, media:'SHUTTER CABINET PHOTO' },
+  { id:'wire', name:{ en:'Wire Shelving', he:'מדפי רשת' }, sub:{ en:'', he:'' }, media:'WIRE SHELVING PHOTO' },
+  { id:'premium', name:{ en:'Premium Shelving (La Fortezza)', he:'מדפי פרימיום (לה פורטצה)' }, sub:{ en:'', he:'' }, media:'PREMIUM SHELVING PHOTO', img:'assets/premium-cover.webp' }
 ];
 const FAM_INTRO = {
   'rav-ta':{ he:'ארגזי רב תא עם תאים שקופים ונטויים לאחסון פריטים קטנים, רכיבים וחלקי חילוף. שישה גדלים ברוחב 60 ס״מ, להרכבה על קיר, מעמד או ארון.', en:'Tilt bins with clear, angled compartments for small parts, components and spares. Six sizes, all 60 cm wide, for wall, stand or cabinet mounting.' },
@@ -1306,9 +1306,9 @@ const FAM_INTRO = {
   'sima-iso':{ he:'מערכת INDUSTRY עם מגירות בתקן ISO 60x40 על מסילות טלסקופיות. אחסון מסודר ונגיש לכמויות גדולות של פריטים.', en:'The INDUSTRY system with ISO 60×40 drawers on telescopic runners. Orderly, accessible storage for large numbers of items.' },
   'sima-bins':{ he:'מערכת INDUSTRY עם ארגזי תאים מסומנים, לאחסון מאות פריטים בשטח קטן. כל ארגז נשלף במלואו ומחולק לתאים לפי הצורך.', en:'The INDUSTRY system with labelled compartment bins, storing hundreds of items in a small footprint. Each bin pulls out fully and divides as needed.' },
   'top':{ he:'מדפי טופ לחדרי קירור, מקררים ומחסני מזון. מדפים מחורצים שמאפשרים זרימת אוויר וקלים לניקוי.', en:'TOP shelving for cold rooms, fridges and food stores. Slatted shelves that let air flow and are easy to clean.' },
-  'shutter':{ he:'ארונות תריס לאחסון סגור ומוגן, עם דלת גלילה שאינה תופסת מקום. נתונים מלאים בהשלמה.', en:'Shutter cabinets for closed, protected storage, with a roller door that takes no space. Full data pending.' },
-  'wire':{ he:'מדפי רשת לאחסון מאוורר ונקי, למחסנים ולמטבחים תעשייתיים. נתונים מלאים בהשלמה.', en:'Wire shelving for ventilated, clean storage in stores and industrial kitchens. Full data pending.' },
-  'premium':{ he:'מדפי פרימיום מסדרת לה פורטצה, לעומסים כבדים ולמראה מוקפד. נתונים מלאים בהשלמה.', en:'Premium La Fortezza shelving for heavy loads and a refined look. Full data pending.' },
+  'shutter':{ he:'ארונות תריס לאחסון סגור ומוגן, עם דלת גלילה שאינה תופסת מקום.', en:'Shutter cabinets for closed, protected storage, with a roller door that takes no space.' },
+  'wire':{ he:'מדפי רשת לאחסון מאוורר ונקי, למחסנים ולמטבחים תעשייתיים.', en:'Wire shelving for ventilated, clean storage in stores and industrial kitchens.' },
+  'premium':{ he:'מדפי פרימיום מסדרת לה פורטצה, לעומסים כבדים ולמראה מוקפד.', en:'Premium La Fortezza shelving for heavy loads and a refined look.' },
 };
 const T2 = (he, en) => ({ he, en });
 const IND_NAV = [
@@ -1708,7 +1708,7 @@ class Component extends DCLogic {
           { title:L.builtOn, items:Object.values(PRODUCTS).filter(p => p.fam === 'rav-ta-systems').map(card) }
         ];
       } else fam.groups = items.length ? [{ title:L.products, items:items.map(card) }] : [];
-      if (!items.length && f.id !== 'rav-ta') fam.groups = [{ title:L.dataPending, items:[] }];
+      if (!items.length && f.id !== 'rav-ta') fam.groups = [];
     }
 
     // product page
