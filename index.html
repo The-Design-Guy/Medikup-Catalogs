@@ -29,6 +29,9 @@ button{cursor:pointer}
 [data-pimg="true"] [data-sbox]{margin-inline-start:56px;margin-inline-end:-56px}
 [data-featov]{inset-inline-start:56px;inset-inline-end:-56px}
 [data-pimg="true"] [data-chev]{display:none!important}
+@keyframes drwPulse{0%{transform:scale(1.9);opacity:0}35%{opacity:.9}100%{transform:scale(.55);opacity:0}}
+[data-drwring]{animation:drwPulse 1.6s ease-in infinite}
+[data-drw]:hover [data-drwring]{animation-duration:.9s}
 [data-pimg="true"] [data-sbox]{background:transparent!important}
 [data-pimg="true"] div[style*="url("]:not([style*="cover"]){background-color:var(--bg)!important}
 [data-shhide="true"]{visibility:hidden}
@@ -731,6 +734,10 @@ button{cursor:pointer}
         <div data-pimg="{{ deskProd }}" data-wide="{{ prod.wideImg }}" style="--pImgH:{{ pImgH }};--optIn:0px;grid-column:var(--spA);grid-row:var(--heroRow);position:relative;display:flex;flex-direction:column;gap:12px;min-width:0">
           <sc-if value="{{ pTabDiag }}" hint-placeholder-val="{{ false }}"><div style="padding:8% 10%;animation:famFade 360ms ease both"><div dir="ltr" style="position:relative;aspect-ratio:418/380;width:100%"><div role="img" aria-label="{{ prod.title }}" style="position:absolute;left:2.392%;top:0;width:95.268%;height:92.632%;background:center / contain no-repeat url({{ pTabDiagSrc }})"></div>{{ pDimSvg }}</div></div></sc-if>
           <sc-if value="{{ pFeatOv }}" hint-placeholder-val="{{ false }}"><div data-featov="1" aria-hidden="true" style="position:absolute;top:0;z-index:3;aspect-ratio:1/1;border-radius:var(--r);overflow:hidden;pointer-events:none"><sc-for list="{{ pFeatLayers }}" as="fl" hint-placeholder-count="0"><div style="position:absolute;inset:0;background:{{ fl.bg }} url({{ fl.src }});opacity:{{ fl.op }};transition:opacity 1000ms ease"></div></sc-for></div></sc-if>
+          <sc-if value="{{ pDrw }}" hint-placeholder-val="{{ false }}"><div data-featov="1" style="position:absolute;top:0;z-index:3;display:flex;align-items:center;justify-content:center;pointer-events:none"><div style="position:relative;height:100%;max-width:100%;aspect-ratio:1120/1400">
+            <div aria-hidden="true" style="position:absolute;inset:0;background:var(--bg) center / contain no-repeat url({{ pDrw.open }});opacity:{{ pDrw.op }};transition:opacity 1000ms ease"></div>
+            <button data-drw="1" onClick="{{ pDrw.go }}" aria-label="{{ pDrw.label }}" title="{{ pDrw.label }}" style="position:absolute;left:{{ pDrw.x }};top:{{ pDrw.y }};width:44px;height:44px;margin:-22px 0 0 -22px;border:0;border-radius:50%;background:transparent;padding:0;cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center"><span data-drwring="1" style="position:absolute;inset:0;border-radius:50%;border:2px solid {{ pDrw.dot }}"></span><span style="width:14px;height:14px;border-radius:50%;background:{{ pDrw.dot }};box-shadow:0 0 0 4px #FFFFFF"></span></button>
+          </div></div></sc-if>
           <sc-if value="{{ pTabPhoto }}" hint-placeholder-val="{{ true }}">
           <sc-if value="{{ titleTop }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:10px;margin-bottom:8px"><h1 style="margin:0;font:var(--wh1) calc(var(--h1) * .78)/1.05 var(--font);letter-spacing:-.02em;color:var(--primary)">{{ prod.title }}</h1>
             <sc-if value="{{ prod.hasSku }}" hint-placeholder-val="{{ true }}">
@@ -1304,7 +1311,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v086';
+const APP_VER = 'v087';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1463,6 +1470,18 @@ PRODUCTS['locker'] = { id:'locker', fam:'locker', name:{ en:'Steel Locker', he:'
   img:'assets/lockers/locker-6-closed.webp',
   opts:[{ k:'d', label:{ en:'Doors', he:'דלתות' }, vals:[{ v:'2', label:{ en:'2 doors', he:'2 דלתות' } }, { v:'6', label:{ en:'6 doors', he:'6 דלתות' } }] }],
   combos:['2','6'].map(d => ({ sel:{ d }, gal:['closed','open'].map(k => 'assets/lockers/locker-' + d + '-' + k + '.webp') })) };
+const BCOL = n => ({ v:String(n), label:{ en:n + (n > 1 ? ' columns' : ' column'), he:n > 1 ? n + ' טורים' : 'טור 1' } }), BINC = { k:'cols', label:{ en:'Columns', he:'טורים' } };
+PRODUCTS['bin-single'] = { id:'bin-single', fam:'sima-bins', name:{ en:'Compartment Bin', he:'ארגז תאים' }, pending:true, projects:[], features:[], img:'assets/bins/bin-plain.webp',
+  opts:[{ k:'color', label:{ en:'Colour', he:'צבע' }, vals:[{ v:'blue', label:{ en:'Blue', he:'כחול' } }, { v:'grey', label:{ en:'Grey', he:'אפור' } }] },
+    { k:'div', label:{ en:'Dividers', he:'מחיצות' }, vals:[['0', 'No dividers', 'ללא מחיצות'], ['long', '1 lengthwise divider', 'מחיצה אחת לאורך'], ['1', '1 crosswise divider', 'מחיצה אחת לרוחב'], ['2', '2 crosswise dividers', '2 מחיצות לרוחב'], ['3', '3 crosswise dividers', '3 מחיצות לרוחב']].map(([v, en, he]) => ({ v, label:{ en, he } })) },
+    { k:'lbl', label:{ en:'Label', he:'תווית' }, vals:[['0', 'No label', 'ללא תווית'], ['blank', 'Blank label', 'תווית ריקה'], ['code', 'Barcode label', 'תווית ברקוד'], ['txt', 'Contents label', 'תווית תכולה']].map(([v, en, he]) => ({ v, label:{ en, he } })) }],
+  combos:[[{ color:'blue', div:'0', lbl:'0' }, 'plain'], [{ color:'grey', div:'0', lbl:'0' }, 'grey'], [{ color:'blue', div:'long', lbl:'0' }, 'div-long'], [{ color:'blue', div:'1', lbl:'0' }, 'div-1'], [{ color:'blue', div:'2', lbl:'0' }, 'div-2'], [{ color:'blue', div:'3', lbl:'0' }, 'div-3'], [{ color:'blue', div:'0', lbl:'blank' }, 'label'], [{ color:'blue', div:'0', lbl:'code' }, 'barcode'], [{ color:'blue', div:'0', lbl:'txt' }, 'contents']].map(([sel, f]) => ({ sel, gal:['assets/bins/bin-' + f + '.webp'] })) };
+PRODUCTS['bin-cab'] = { id:'bin-cab', fam:'sima-bins', name:{ en:'Compartment Bin Cabinet', he:'ארון ארגזי תאים' }, pending:true, projects:[], features:[], img:'assets/bins/cab-2.webp',
+  opts:[{ ...BINC, vals:[1, 2, 3].map(BCOL) }], combos:[1, 2, 3].map(n => ({ sel:{ cols:String(n) }, gal:['assets/bins/cab-' + n + '.webp', 'assets/bins/cab-' + n + '-open.webp'], hot:[[61, 62], [72, 60], [81, 58]][n - 1] })) };
+PRODUCTS['bin-cart'] = { id:'bin-cart', fam:'sima-bins', name:{ en:'Compartment Bin Cart', he:'עגלת ארגזי תאים' }, pending:true, projects:[], features:[], img:'assets/bins/cart-2.webp',
+  opts:[{ ...BINC, vals:[1, 2].map(BCOL) }], combos:[1, 2].map(n => ({ sel:{ cols:String(n) }, gal:['assets/bins/cart-' + n + '.webp', 'assets/bins/cart-' + n + '-open.webp'], hot:[[66, 52], [78, 50]][n - 1] })) };
+PRODUCTS['bin-combo'] = { id:'bin-combo', fam:'sima-bins', name:{ en:'Bin Cabinet with Shelves', he:'ארון משולב ארגזי תאים ומדפים' }, pending:true, projects:[], features:[], img:'assets/bins/combo-3.webp',
+  opts:[{ ...BINC, vals:[2, 3].map(BCOL) }], combos:[2, 3].map(n => ({ sel:{ cols:String(n) }, gal:['assets/bins/combo-' + n + '.webp'] })) };
 PRODUCTS['shutter-4'] = { id:'shutter-4', fam:'shutter', name:{ en:'Shutter Cabinet, 4 Shelves', he:'ארון תריס 4 מדפים' }, pending:true, projects:[] };
 const FAMILIES = [
   { id:'rav-ta', name:{ en:'Tilt Bins', he:'רב תא' }, sub:{ en:'Modular storage units with clear tilt-out bins, in six sizes, all 60 cm wide.', he:'פתרונות אחסון מודולריים לפריטים קטנים, רכיבים וחלקי חילוף. תאים שקופים, מגוון גדלים ואפשרויות התקנה המאפשרים לשמור על סביבת עבודה מסודרת ונגישה.' }, media:'TILT BINS FAMILY PHOTO' },
@@ -1920,12 +1939,13 @@ class Component extends DCLogic {
       this._eCtx = { p, cur, pgal, gi, gid };
       prod.gal = (pgal || []).length > 1 ? pgal.map((src, i) => ({ src, on:i === gi, bd:i === gi ? 'var(--primary)' : 'var(--line)', aria:this.tr(p.name) + ' ' + (i + 1), go:() => this.setState({ gal:{ id:gid, i } }) })) : [];
       prod.hasGal = prod.gal.length > 0; prod.galCol = false; prod.galRow = !!prod.hasGal && dev.cols !== 12;
-      const galMode = !!(pgal && pgal.length > 1);
+      let galMode = !!(pgal && pgal.length > 1);
       const fadeMode = !!(cur && cur.gal && pgal && pgal.length > 1);
       if (cur && cur.gal && pgal) { prod.carousel = true; prod.single = false; prod.slides = fadeMode ? [{ src:pgal[gi], alt:this.tr(cur.name), ol:'none', snap:'start', layers:(cur.galBar && !gsl.overridden ? cur.gal.concat(cur.galBar) : pgal).map(src => ({ src, op:src === pgal[gi] ? 1 : 0, fd:gsl.fade })) }] : pgal.map((src, j) => ({ src, alt:this.tr(cur.name) + (gsl.overridden ? ' — ' + (j + 1) : ' — ' + this.tr(GAL_CAP[cur.galKeys[j]])), ol:'none', snap:j === pgal.length - 1 ? 'end' : 'start', layers:[{ src, op:1, fd:700 }] })); }
       else prod.slides = (prod.slides || []).map(sl => ({ ...sl, layers:[{ src:sl.src, op:1, fd:700 }] }));
       prod.cap = gsl.overridden ? '' : cur && cur.galKeys ? this.tr(cur.name) + ' – ' + (useBar ? (lang === 'he' ? 'עם מוט אבטחה' : 'with security bar') + (gi > 0 ? ', ' : '') : '') + (useBar && gi === 0 ? '' : this.tr(GAL_CAP[cur.galKeys[gi]])) : p.galKeys && p.galKeys[gi] ? this.tr(p.name) + ' – ' + this.tr(p.galCap[p.galKeys[gi]]) : ''; prod.hasCap = !!prod.cap;
       prod.hasCap = !!prod.cap; prod.capPanel = prod.hasCap && dev.cols === 12; prod.capBelow = prod.hasCap && dev.cols !== 12; prod.capText = (lang === 'he' ? 'בתמונה: ' : 'Pictured: ') + (prod.cap || '');
+      { const hot = cmb && cmb.hot && pgal && pgal.length > 1 && dev.cols === 12 && !gsl.overridden; const op = hot && s.drw === gid; prod.drw = hot ? { x:cmb.hot[0] + '%', y:cmb.hot[1] + '%', open:pgal[1], op:op ? 1 : 0, label:lang === 'he' ? (op ? 'סגור מגירה' : 'פתח מגירה') : (op ? 'Close drawer' : 'Open drawer'), go:() => this.setState({ drw:this.state.drw === gid ? null : gid }), dot:op ? 'var(--ink)' : 'var(--accent)' } : null; if (hot) { galMode = false; } }
       prod.galMode = galMode; prod.gi = gi; prod.gid = gid; prod.galN = galMode ? pgal.length : 0; prod.singleNav = galMode && !(cur && cur.gal);
       this._pc = fadeMode ? { mode:'fade', gid, n:1, idx:0 } : cur && cur.gal && pgal ? { mode:'gal', gid, n:pgal.length, idx:gi } : { mode:'var', gid, n:vs.length, idx:Math.max(0, vs.indexOf(cur)) };
       prod.hasPhoto = !!cur; prod.noPhoto = !cur && !pgal && !p.img; prod.singleAr = vs.length ? '5/4' : '4/5';
@@ -2093,6 +2113,7 @@ class Component extends DCLogic {
       // site
       goHome: go({ page:'home' }), goIndustrial: go({ page:'industrial' }), goProject: go({ page:'project', id:'p1' }), goRavProduct: go({ page:'product', id:'rav-ta', v:'2040' }),
       backdropBg: indMenu && !isTouch ? 'rgba(0,0,0,0.55)' : 'rgba(0,0,0,0.35)', drawerLogo: indMenu && !isTouch ? 'assets/medikup-logo-on-dark.svg?v=2' : 'assets/medikup-logo-bold-light.svg',
+      pDrw: prod && prod.drw ? prod.drw : null,
       shareAnchored: !!(s.shareOpen && s.shareRect && dev.cols === 12 && R.page === 'product'),
       deskProd: dev.cols === 12, notDeskProd: dev.cols !== 12,
       ...(() => { if (R.page !== 'product' || dev.cols !== 12 || !prod) return { pOptsUnder:[], pColor:null, pOptPrev:'', pImgH:'auto', pCapText:prod ? prod.capText : '', pTabH1:'', pTabSub:true, pTabsOn:false, pTabAbout:true, pTabOther:false, pt:{}, pTabs:[], pTabRel:[], pTabDiag:false, pTabPhoto:true, pTabDiagSrc:'', pTabLabel:'' };
