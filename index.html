@@ -22,7 +22,8 @@ button{cursor:pointer}
 :focus-visible{outline:2px solid #00AEA9;outline-offset:2px}
 [data-pimg="true"] [data-ph]{inset:0!important}
 [data-pimg="true"][data-wide="true"] [data-ph],[data-pimg="true"][data-wide="true"] [data-sly]{inset:0!important;background-size:100% auto!important}
-[data-pimg="true"] [data-car]{gap:0!important}
+[data-pimg="true"] [data-car]{gap:0!important;margin-inline-start:56px!important}
+[data-pimg="true"] [data-sbox]{margin-inline-start:56px}
 [data-pimg="true"] [data-chev]{display:none!important}
 [data-ppanel="true"]{background:var(--ink);border-radius:var(--r);padding:36px 36px 40px;align-self:start;box-sizing:border-box;height:calc(100vh - 200px);height:calc(100dvh - 200px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
 [data-ppanel="true"] [style*="background: var(--primary)"][aria-hidden]{background:var(--accent)!important}
@@ -699,7 +700,7 @@ button{cursor:pointer}
           </sc-if>
           </sc-if>
           <sc-if value="{{ prod.single }}" hint-placeholder-val="{{ true }}">
-          <div style="position:relative;aspect-ratio:{{ prod.singleAr }};border-radius:var(--r);background:radial-gradient(120% 90% at 50% 45%,var(--bg) 0%,var(--surface) 72%);overflow:hidden">
+          <div data-sbox="1" style="position:relative;aspect-ratio:{{ prod.singleAr }};border-radius:var(--r);background:radial-gradient(120% 90% at 50% 45%,var(--bg) 0%,var(--surface) 72%);overflow:hidden">
             <sc-for list="{{ prod.photos }}" as="ph" hint-placeholder-count="0">
               <div data-ph="1" role="img" aria-label="{{ ph.alt }}" aria-hidden="{{ ph.hid }}" style="position:absolute;inset:7%;background:center / contain no-repeat url({{ ph.src }});opacity:{{ ph.op }};transition:opacity {{ ph.fd }}ms ease"></div><sc-if value="{{ ph.canZoom }}" hint-placeholder-val="{{ false }}"><button onClick="{{ ph.zoom }}" aria-label="{{ L.fullscreen }}" style="position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;border:0;border-radius:8px;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer"><span aria-hidden="true" style="width:24px;height:24px;background:var(--primary);-webkit-mask:url(assets/ic-fullscreen.svg) center / contain no-repeat;mask:url(assets/ic-fullscreen.svg) center / contain no-repeat"></span></button></sc-if>
             </sc-for>
@@ -724,10 +725,10 @@ button{cursor:pointer}
           <sc-if value="{{ prod.optsUnder }}" hint-placeholder-val="{{ false }}">
               <div style="display:flex;flex-direction:column;gap:16px;margin-top:12px;align-items:center">
                 <sc-for list="{{ prod.opts }}" as="og" hint-placeholder-count="2">
-                  <sc-if value="{{ og.isToggle }}" hint-placeholder-val="{{ false }}"><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--g);align-items:center;width:100%">
-                  <span style="grid-column:2 / span 2;font:600 15px var(--font);color:var(--ink);white-space:nowrap">{{ og.tLabel }}</span>
-                  <button role="switch" aria-checked="{{ og.tOn }}" aria-label="{{ og.label }}" onClick="{{ og.tGo }}" style="grid-column:4;justify-self:start;position:relative;width:42px;height:24px;border:0;border-radius:999px;background:{{ og.tBg }};padding:0;cursor:pointer;transition:background 220ms ease"><span aria-hidden="true" style="position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25);transform:translateX({{ og.tKnobX }});transition:transform 220ms cubic-bezier(.2,.8,.2,1)"></span></button>
-                </div></sc-if>
+                  <sc-if value="{{ og.isToggle }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:14px;width:100%"><sc-for list="{{ og.tlist }}" as="tt" hint-placeholder-count="4"><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--g);align-items:center;width:100%">
+                  <span style="grid-column:2 / span 2;font:600 15px var(--font);color:var(--ink);white-space:nowrap">{{ tt.tLabel }}</span>
+                  <button role="switch" aria-checked="{{ tt.tOn }}" aria-label="{{ tt.tLabel }}" onClick="{{ tt.tGo }}" style="grid-column:4;justify-self:start;position:relative;width:42px;height:24px;border:0;border-radius:999px;background:{{ tt.tBg }};padding:0;cursor:pointer;transition:background 220ms ease"><span aria-hidden="true" style="position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25);transform:translateX({{ tt.tKnobX }});transition:transform 220ms cubic-bezier(.2,.8,.2,1)"></span></button>
+                </div></sc-for></div></sc-if>
                 <sc-if value="{{ og.notToggle }}" hint-placeholder-val="{{ true }}"><div role="radiogroup" aria-label="{{ og.label }}" style="display:flex;flex-direction:column;gap:8px;align-items:center">
                     <span style="font:600 14px var(--font);color:var(--ink)">{{ og.label }}</span>
                     <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
@@ -1243,7 +1244,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v072';
+const APP_VER = 'v073';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1843,7 +1844,10 @@ class Component extends DCLogic {
       prod.hasVariants = vs.length > 0; prod.carousel = vs.length > 1; prod.single = !prod.carousel; prod.slides = vs.map((v, i) => ({ zoom:() => this.setState({ lb:{ src:v.img, alt:this.tr(v.name) } }), src:v.img, alt:this.tr(v.name), ol:'none', snap:i === vs.length - 1 ? 'end' : 'start' }));
       let cmb = p.combos ? this.comboOf(p) : null, pgal = cmb ? cmb.gal : (cur && (useBar ? cur.galBar : cur.gal)) || p.gallery, gid = p.id + (cmb ? '|' + JSON.stringify(cmb.sel) : cur ? '|' + cur.sku + (useBar ? '|bar' : '') : '');
       prod.opts = cmb ? p.opts.map(o => ({ label:this.tr(o.label), vals:o.vals.map(ov => { const on = cmb.sel[o.k] === ov.v; const ok = p.combos.some(c => c.sel[o.k] === ov.v && Object.keys(c.sel).every(k => k === o.k || c.sel[k] === cmb.sel[k])); return { label:this.tr(ov.label), on, bg:on ? 'var(--primary)' : 'var(--bg)', fg:on ? '#fff' : (ok ? 'var(--ink)' : 'var(--muted)'), bd:on ? 'var(--primary)' : 'var(--line)', bs:ok || on ? 'solid' : 'dashed', go:() => this.pickOpt(p, o.k, ov.v) }; }) })) : [];
-      if (!cmb && cur && cur.galBar) { const barGo = on => () => { const nr = { ...this.state.route, v:cur.sku + (on ? '-bar' : '') }; const ci = this._eCtx && this._eCtx.gid === gid ? this._eCtx.gi : 0; this.setState({ route:nr, gal:{ id:p.id + '|' + cur.sku + (on ? '|bar' : ''), i:ci } }); try { history.replaceState(null, '', '#' + (this.state.site ? 'site' : '') + this.routeHash(nr)); } catch (e) {} }; prod.opts = [{ isToggle:true, tOn:useBar, tLabel:useBar ? (lang === 'he' ? 'עם מוט אבטחה' : 'With security bar') : (lang === 'he' ? 'ללא מוט אבטחה' : 'Without security bar'), tGo:barGo(!useBar), tKnobX:useBar ? (lang === 'he' ? '-18px' : '18px') : '0px', tBg:useBar ? 'var(--accent)' : '#C9D0D5', label:lang === 'he' ? 'מוט אבטחה' : 'Security bar', vals:[[false, lang === 'he' ? 'ללא' : 'Without'], [true, lang === 'he' ? 'עם מוט אבטחה' : 'With bar']].map(([on, label]) => { const sel = on === useBar; return { label, on:sel, bg:sel ? 'var(--primary)' : 'var(--bg)', fg:sel ? '#fff' : 'var(--ink)', bd:sel ? 'var(--primary)' : 'var(--line)', bs:'solid', go:barGo(on) }; }) }]; }
+      if (!cmb && cur && cur.galBar) { const barGo = on => () => { const nr = { ...this.state.route, v:cur.sku + (on ? '-bar' : '') }; const ci = this._eCtx && this._eCtx.gid === gid ? this._eCtx.gi : 0; this.setState({ route:nr, gal:{ id:p.id + '|' + cur.sku + (on ? '|bar' : ''), i:ci } }); try { history.replaceState(null, '', '#' + (this.state.site ? 'site' : '') + this.routeHash(nr)); } catch (e) {} }; const sg = this.state.gal, curGi = sg && sg.id === gid ? sg.i : 0, viewKey = useBar ? 'bar' : ['empty', 'industrial', 'hitech'][curGi] || 'empty';
+        const viewGo = (bar, i) => () => { const nr = { ...this.state.route, v:cur.sku + (bar ? '-bar' : '') }; this.setState({ route:nr, gal:{ id:p.id + '|' + cur.sku + (bar ? '|bar' : ''), i } }); try { history.replaceState(null, '', '#' + (this.state.site ? 'site' : '') + this.routeHash(nr)); } catch (e) {} };
+        const tlist = [['empty', 'סט ריק', 'Empty set', false, 0], ['bar', 'סט עם מוט אבטחה', 'Set with security bar', true, 0], ['industrial', 'המראה התעשייתי', 'Industrial look', false, 1], ['hitech', 'המראה של ההייטק', 'Hi-tech look', false, 2]].map(([k, he, en, bar, i]) => { const on = k === viewKey; return { tLabel:lang === 'he' ? he : en, tOn:on, tGo:viewGo(bar, i), tKnobX:on ? (lang === 'he' ? '-18px' : '18px') : '0px', tBg:on ? 'var(--accent)' : '#C9D0D5' }; });
+        prod.opts = [{ isToggle:true, tlist, label:lang === 'he' ? 'מוט אבטחה' : 'Security bar', vals:[[false, lang === 'he' ? 'ללא' : 'Without'], [true, lang === 'he' ? 'עם מוט אבטחה' : 'With bar']].map(([on, label]) => { const sel = on === useBar; return { label, on:sel, bg:sel ? 'var(--primary)' : 'var(--bg)', fg:sel ? '#fff' : 'var(--ink)', bd:sel ? 'var(--primary)' : 'var(--line)', bs:'solid', go:barGo(on) }; }) }]; }
       prod.opts = prod.opts.map(o => ({ ...o, notToggle:!o.isToggle })); prod.hasOpts = prod.opts.length > 0; prod.optsUnder = prod.hasOpts && dev.cols === 12; prod.wideImg = p.id === 'rav-ta'; prod.optsSide = prod.hasOpts && dev.cols !== 12;
       const gsl = this.slot('gallery:' + gid, 'gallery', pgal || (p.img ? [p.img] : []), 'גלריה: ' + (cur ? this.tr(cur.name) : this.tr(p.name)) + (cmb ? ' (' + Object.values(cmb.sel).join(' · ') + ')' : ''));
       if (gsl.overridden) pgal = gsl.imgs.length ? gsl.imgs : null;
