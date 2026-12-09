@@ -20,6 +20,13 @@ a:hover{color:#00AEA9}
 button,input,select,textarea{font-family:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid #00AEA9;outline-offset:2px}
+[data-ppanel="true"]{background:var(--ink);border-radius:var(--r);padding:36px 36px 40px;align-self:start}
+[data-ppanel="true"] h1{color:var(--accent)!important}
+[data-ppanel="true"] p{color:rgba(255,255,255,.86)!important}
+[data-ppanel="true"] [style*="color: var(--muted)"]:not(button):not(button *),[data-ppanel="true"] [style*="color: var(--ink)"]:not(button):not(button *),[data-ppanel="true"] [style*="color:var(--muted)"]:not(button):not(button *),[data-ppanel="true"] [style*="color:var(--ink)"]:not(button):not(button *){color:#FFFFFF!important}
+[data-ppanel="true"] button[style*="background:transparent"]{color:rgba(255,255,255,.7)!important}
+[data-ppanel="true"] button[aria-expanded]{color:#FFFFFF!important;border-color:rgba(255,255,255,.18)!important}
+[data-ppanel="true"] [style*="background:var(--line)"]{background:rgba(255,255,255,.18)!important}
 @keyframes navDrop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @keyframes famFade{from{opacity:0}to{opacity:1}}
 @keyframes famOpen{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
@@ -663,7 +670,7 @@ button{cursor:pointer}
           <sc-if value="{{ prod.hasCap }}" hint-placeholder-val="{{ false }}">
             <p aria-live="polite" style="margin:0;min-height:1.5em;text-align:center;font:500 15px/1.5 var(--font);color:var(--ink);text-wrap:balance">{{ prod.cap }}</p>
           </sc-if>
-          <sc-if value="{{ prod.hasGal }}" hint-placeholder-val="{{ false }}">
+          <sc-if value="{{ prod.galRow }}" hint-placeholder-val="{{ false }}">
             <div role="group" aria-label="{{ prod.title }}" style="display:flex;justify-content:center;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px">
               <sc-for list="{{ prod.gal }}" as="gp" hint-placeholder-count="3">
                 <button onClick="{{ gp.go }}" aria-label="{{ gp.aria }}" aria-pressed="{{ gp.on }}" style="flex:0 0 64px;width:64px;aspect-ratio:4/5;border:1.5px solid {{ gp.bd }};border-radius:8px;background:var(--bg) center / contain no-repeat url({{ gp.src }});padding:0;cursor:pointer;transition:border-color 160ms" style-hover="border-color:var(--primary)"></button>
@@ -685,7 +692,7 @@ button{cursor:pointer}
           <sc-if value="{{ prod.hasCap }}" hint-placeholder-val="{{ false }}">
             <p aria-live="polite" style="margin:0;min-height:1.5em;text-align:center;font:500 15px/1.5 var(--font);color:var(--ink);text-wrap:balance">{{ prod.cap }}</p>
           </sc-if>
-          <sc-if value="{{ prod.hasGal }}" hint-placeholder-val="{{ false }}">
+          <sc-if value="{{ prod.galRow }}" hint-placeholder-val="{{ false }}">
             <div role="group" aria-label="{{ prod.title }}" style="display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px">
               <sc-for list="{{ prod.gal }}" as="gp" hint-placeholder-count="3">
                 <button onClick="{{ gp.go }}" aria-label="{{ gp.aria }}" aria-pressed="{{ gp.on }}" style="flex:0 0 64px;width:64px;aspect-ratio:4/5;border:1.5px solid {{ gp.bd }};border-radius:8px;background:var(--bg) center / contain no-repeat url({{ gp.src }});padding:0;cursor:pointer;transition:border-color 160ms" style-hover="border-color:var(--primary)"></button>
@@ -693,8 +700,29 @@ button{cursor:pointer}
             </div>
           </sc-if>
           </sc-if>
+            <sc-if value="{{ prod.optsUnder }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:16px;margin-top:12px;align-items:center">
+                <sc-for list="{{ prod.opts }}" as="og" hint-placeholder-count="2">
+                  <div role="radiogroup" aria-label="{{ og.label }}" style="display:flex;flex-direction:column;gap:8px;align-items:center">
+                    <span style="font:600 14px var(--font);color:var(--ink)">{{ og.label }}</span>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
+                      <sc-for list="{{ og.vals }}" as="ov" hint-placeholder-count="3">
+                        <button role="radio" aria-checked="{{ ov.on }}" onClick="{{ ov.go }}" style="height:40px;padding:0 16px;border-radius:8px;border:1.5px {{ ov.bs }} {{ ov.bd }};background:{{ ov.bg }};color:{{ ov.fg }};font:600 14px var(--font);cursor:pointer;transition:border-color 160ms, background 160ms" style-hover="border-color:var(--primary)">{{ ov.label }}</button>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
         </div>
-        <div style="grid-column:var(--spB);grid-row:var(--heroRow);display:flex;flex-direction:column;gap:20px;margin-top:var(--descLift);position:relative">
+        <sc-if value="{{ prod.galCol }}" hint-placeholder-val="{{ false }}">
+          <div role="group" aria-label="{{ prod.title }}" style="grid-column:12 / span 1;grid-row:var(--heroRow);display:flex;flex-direction:column;gap:10px;min-width:0">
+            <sc-for list="{{ prod.gal }}" as="gp" hint-placeholder-count="3">
+              <button onClick="{{ gp.go }}" aria-label="{{ gp.aria }}" aria-pressed="{{ gp.on }}" style="width:100%;aspect-ratio:4/5;border:1.5px solid {{ gp.bd }};border-radius:10px;background:var(--bg) center / contain no-repeat url({{ gp.src }});padding:0;cursor:pointer;box-shadow:var(--sh);transition:border-color 160ms" style-hover="border-color:var(--primary)"></button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <div data-ppanel="{{ deskProd }}" style="grid-column:var(--spB);grid-row:var(--heroRow);display:flex;flex-direction:column;gap:20px;margin-top:var(--descLift);position:relative">
           <div style="display:flex;flex-direction:column;gap:10px">
             <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ false }}"><button onClick="{{ prod.goFam }}" style="align-self:flex-start;border:0;background:transparent;padding:0;font:500 13px var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--accentInk)">{{ prod.famName }}</button></sc-if>
             <sc-if value="{{ titleSide }}" hint-placeholder-val="{{ true }}"><h1 style="margin:0;font:var(--wh1) calc(var(--h1) * .78)/1.05 var(--font);letter-spacing:-.02em;color:var(--primary)">{{ prod.title }}</h1>
@@ -705,7 +733,7 @@ button{cursor:pointer}
             <p style="margin:4px 0 0;font:400 var(--body)/1.55 var(--font);color:var(--muted);text-wrap:pretty">{{ prod.desc }}</p>
             <sc-if value="{{ prod.descFallback }}" hint-placeholder-val="{{ false }}"><span style="font:500 11px var(--font);color:var(--muted)">{{ L.fallback }}</span></sc-if>
           </div>
-          <sc-if value="{{ prod.hasOpts }}" hint-placeholder-val="{{ false }}">
+          <sc-if value="{{ prod.optsSide }}" hint-placeholder-val="{{ false }}">
             <div style="display:flex;flex-direction:column;gap:16px">
               <sc-for list="{{ prod.opts }}" as="og" hint-placeholder-count="2">
                 <div role="radiogroup" aria-label="{{ og.label }}" style="display:flex;flex-direction:column;gap:8px">
@@ -1155,7 +1183,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v058';
+const APP_VER = 'v060';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1189,7 +1217,7 @@ const FLAGS = [
   { id:'shop', label:'Online shop', g:'Future', d:'off', future:true }
 ];
 const DEVICES = {
-  Desktop:{ w:1440, m:80, g:24, cols:12, h1:64, h2:40, h3:22, body:17, sec:112, sp2:'span 6', sp3:'span 4', sp4:'span 3', spA:'6 / span 7', spB:'1 / span 5', heroT:'1 / span 6', heroI:'7 / span 6', fImgA:'1 / span 7', fTxtA:'9 / span 4', fImgB:'6 / span 7', fTxtB:'1 / span 4', ar:'16/9' },
+  Desktop:{ w:1440, m:80, g:24, cols:12, h1:64, h2:40, h3:22, body:17, sec:112, sp2:'span 6', sp3:'span 4', sp4:'span 3', spA:'7 / span 5', spB:'1 / span 6', heroT:'1 / span 6', heroI:'7 / span 6', fImgA:'1 / span 7', fTxtA:'9 / span 4', fImgB:'6 / span 7', fTxtB:'1 / span 4', ar:'16/9' },
   Tablet:{ w:834, m:40, g:20, cols:6, h1:50, h2:34, h3:20, body:16, sec:88, sp2:'span 3', sp3:'span 3', sp4:'span 2', spA:'1 / -1', spB:'1 / -1', heroT:'1 / -1', heroI:'1 / -1', fImgA:'1 / span 6', fTxtA:'1 / span 5', fImgB:'1 / span 6', fTxtB:'1 / span 5', ar:'4/3' },
   Mobile:{ w:390, m:20, g:16, cols:6, h1:38, h2:28, h3:19, body:16, sec:64, sp2:'1 / -1', sp3:'1 / -1', sp4:'span 3', spA:'1 / -1', spB:'1 / -1', heroT:'1 / -1', heroI:'1 / -1', fImgA:'1 / -1', fTxtA:'1 / -1', fImgB:'1 / -1', fTxtB:'1 / -1', ar:'3/4' }
 };
@@ -1750,20 +1778,20 @@ class Component extends DCLogic {
       prod.title = cur ? this.tr(cur.name) : this.tr(p.name);
       prod.famName = this.tr(f.name); prod.goFam = go({ page:'family', id:f.id });
       prod.hasSku = !!cur; prod.sku = cur ? cur.sku : '';
-      prod.desc = cur && cur.descHe && lang === 'he' ? cur.descHe : p.desc ? this.tr(p.desc) : (lang === 'he' ? 'מק״ט, מידות, תמונות ותיאור ממתינים לנתוני MEDIKUP.' : 'SKU, dimensions, photos and description are awaiting MEDIKUP product data.');
+      prod.desc = cur && cur.descHe && lang === 'he' ? cur.descHe : p.desc ? this.tr(p.desc) : '';
       prod.descFallback = lang === 'he' && p.desc && !p.desc.he;
       prod.hasVariants = vs.length > 0; prod.carousel = vs.length > 1; prod.single = !prod.carousel; prod.slides = vs.map((v, i) => ({ zoom:() => this.setState({ lb:{ src:v.img, alt:this.tr(v.name) } }), src:v.img, alt:this.tr(v.name), ol:'none', snap:i === vs.length - 1 ? 'end' : 'start' }));
       let cmb = p.combos ? this.comboOf(p) : null, pgal = cmb ? cmb.gal : (cur && (useBar ? cur.galBar : cur.gal)) || p.gallery, gid = p.id + (cmb ? '|' + JSON.stringify(cmb.sel) : cur ? '|' + cur.sku + (useBar ? '|bar' : '') : '');
       prod.opts = cmb ? p.opts.map(o => ({ label:this.tr(o.label), vals:o.vals.map(ov => { const on = cmb.sel[o.k] === ov.v; const ok = p.combos.some(c => c.sel[o.k] === ov.v && Object.keys(c.sel).every(k => k === o.k || c.sel[k] === cmb.sel[k])); return { label:this.tr(ov.label), on, bg:on ? 'var(--primary)' : 'var(--bg)', fg:on ? '#fff' : (ok ? 'var(--ink)' : 'var(--muted)'), bd:on ? 'var(--primary)' : 'var(--line)', bs:ok || on ? 'solid' : 'dashed', go:() => this.pickOpt(p, o.k, ov.v) }; }) })) : [];
       if (!cmb && cur && cur.galBar) { const barGo = on => () => { const nr = { ...this.state.route, v:cur.sku + (on ? '-bar' : '') }; const ci = this._eCtx && this._eCtx.gid === gid ? this._eCtx.gi : 0; this.setState({ route:nr, gal:{ id:p.id + '|' + cur.sku + (on ? '|bar' : ''), i:ci } }); try { history.replaceState(null, '', '#' + (this.state.site ? 'site' : '') + this.routeHash(nr)); } catch (e) {} }; prod.opts = [{ label:lang === 'he' ? 'מוט אבטחה' : 'Security bar', vals:[[false, lang === 'he' ? 'ללא' : 'Without'], [true, lang === 'he' ? 'עם מוט אבטחה' : 'With bar']].map(([on, label]) => { const sel = on === useBar; return { label, on:sel, bg:sel ? 'var(--primary)' : 'var(--bg)', fg:sel ? '#fff' : 'var(--ink)', bd:sel ? 'var(--primary)' : 'var(--line)', bs:'solid', go:barGo(on) }; }) }]; }
-      prod.hasOpts = prod.opts.length > 0;
+      prod.hasOpts = prod.opts.length > 0; prod.optsUnder = prod.hasOpts && dev.cols === 12; prod.optsSide = prod.hasOpts && dev.cols !== 12;
       const gsl = this.slot('gallery:' + gid, 'gallery', pgal || (p.img ? [p.img] : []), 'גלריה: ' + (cur ? this.tr(cur.name) : this.tr(p.name)) + (cmb ? ' (' + Object.values(cmb.sel).join(' · ') + ')' : ''));
       if (gsl.overridden) pgal = gsl.imgs.length ? gsl.imgs : null;
       const gi = pgal && s.gal && s.gal.id === gid ? Math.min(s.gal.i, pgal.length - 1) : pgal && gsl.auto ? gsl.i : 0;
       prod.gEdit = gsl.edit; prod.gEditLbl = gsl.editLbl;
       this._eCtx = { p, cur, pgal, gi, gid };
       prod.gal = (pgal || []).length > 1 ? pgal.map((src, i) => ({ src, on:i === gi, bd:i === gi ? 'var(--primary)' : 'var(--line)', aria:this.tr(p.name) + ' ' + (i + 1), go:() => this.setState({ gal:{ id:gid, i } }) })) : [];
-      prod.hasGal = prod.gal.length > 0;
+      prod.hasGal = prod.gal.length > 0; prod.galCol = !!prod.hasGal && dev.cols === 12; prod.galRow = !!prod.hasGal && dev.cols !== 12;
       const galMode = !!(pgal && pgal.length > 1);
       const fadeMode = !!(cur && cur.gal && pgal && pgal.length > 1);
       if (cur && cur.gal && pgal) { prod.carousel = true; prod.single = false; prod.slides = fadeMode ? [{ src:pgal[gi], alt:this.tr(cur.name), ol:'none', snap:'start', layers:(cur.galBar && !gsl.overridden ? cur.gal.concat(cur.galBar) : pgal).map(src => ({ src, op:src === pgal[gi] ? 1 : 0, fd:gsl.fade })) }] : pgal.map((src, j) => ({ src, alt:this.tr(cur.name) + (gsl.overridden ? ' — ' + (j + 1) : ' — ' + this.tr(GAL_CAP[cur.galKeys[j]])), ol:'none', snap:j === pgal.length - 1 ? 'end' : 'start', layers:[{ src, op:1, fd:700 }] })); }
@@ -1936,6 +1964,7 @@ class Component extends DCLogic {
       // site
       goHome: go({ page:'home' }), goIndustrial: go({ page:'industrial' }), goProject: go({ page:'project', id:'p1' }), goRavProduct: go({ page:'product', id:'rav-ta', v:'2040' }),
       backdropBg: indMenu && !isTouch ? 'rgba(0,0,0,0.55)' : 'rgba(0,0,0,0.35)', drawerLogo: indMenu && !isTouch ? 'assets/medikup-logo-on-dark.svg?v=2' : 'assets/medikup-logo-bold-light.svg',
+      deskProd: dev.cols === 12,
       fontCls: t.font === 'Heebo' ? 'heebo-latin' : '',
       indDesk: indMenu && !isTouch, oldDesk: !indMenu && !isTouch, indMob: indMenu && isTouch, oldMob: !indMenu, deskDrawer: indMenu && !isTouch, notDeskDrawer: !(indMenu && !isTouch),
       drawerLinks: [[T2('פתרונות', 'Solutions'), { page:'industrial' }], [T2('פרויקטים', 'Projects'), { page:'project', id:'p1' }], [T2('הסיפור שלי', 'My Story'), null], [T2('דברו איתי', 'Talk to me'), 'contact']].map(([l, r]) => { const soon = !r, act = r && r.page && (r.page === 'industrial' ? pageFlag === 'industrial' : R.page === r.page); return { label:this.tr(l), soon, fg:soon ? 'rgba(255,255,255,.38)' : act ? 'var(--accent)' : '#FFFFFF', cursor:soon ? 'default' : 'pointer', hov:soon ? '' : 'color:var(--accent)', go:soon ? undefined : () => { if (r === 'contact') this.setState({ menu:false, quote:{ item:lang === 'he' ? 'פנייה כללית' : 'General enquiry', sku:'—', sent:false } }); else { this.setState({ menu:false }); this.go(r); } } }; }),
