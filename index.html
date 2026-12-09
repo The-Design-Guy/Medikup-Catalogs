@@ -427,7 +427,7 @@ button{cursor:pointer}
           </div>
           </sc-if>
           <span title="Version" style="font:500 11px var(--font);color:var(--muted);white-space:nowrap">{{ appVer }}</span>
-          <sc-if value="{{ pIndustrial }}" hint-placeholder-val="{{ false }}"><div style="margin-left:40px;width:320px;max-width:30vw"><input type="search" value="{{ query }}" onChange="{{ onQuery }}" placeholder="{{ L.search }}" aria-label="{{ L.search }}" dir="rtl" style="width:100%;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:var(--rb);background:var(--surface);font:400 15px var(--font);color:var(--ink);outline-color:var(--accentInk)"></div></sc-if>
+          
         </div></div>
     </sc-if>
 
@@ -491,9 +491,10 @@ button{cursor:pointer}
 
     <sc-if value="{{ pIndustrial }}" hint-placeholder-val="{{ false }}">
       <section data-screen-label="Industrial catalog" style="max-width:var(--maxw);margin:0 auto;padding:24px var(--m) var(--sec);display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--g);row-gap:var(--g)">
-        <div style="grid-column:1 / -1;display:flex;flex-direction:column;gap:16px;margin-bottom:24px">
+        <div style="grid-column:var(--titleCol);display:flex;flex-direction:column;gap:16px;margin-bottom:24px">
           <h1 style="margin:0;font:var(--wh1) var(--h1)/1.02 var(--font);letter-spacing:-.025em;color:var(--ink)">{{ L.industrialCatalog }}</h1>
         </div>
+        <div style="grid-column:var(--searchCol);align-self:end;margin-bottom:24px"><input type="search" value="{{ query }}" onChange="{{ onQuery }}" placeholder="{{ L.search }}" aria-label="{{ L.search }}" dir="rtl" style="width:100%;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:var(--rb);background:var(--surface);font:400 15px var(--font);color:var(--ink);outline-color:var(--accentInk)"></div>
         <sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}">
           <div style="grid-column:1 / -1;display:flex;flex-direction:column;border-top:1px solid var(--line);margin-bottom:32px">
             <sc-for list="{{ results }}" as="r" hint-placeholder-count="3">
@@ -1153,7 +1154,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v053';
+const APP_VER = 'v054';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1666,7 +1667,7 @@ class Component extends DCLogic {
     const frameStyle = `position:relative;width:${fw};zoom:${zoom};min-height:100%;background:${t.bg};color:${t.ink};font-family:${t.font === 'Heebo' ? "'HL-B'," : ''}'${t.font}',Heebo,sans-serif;${s.site ? '' : 'box-shadow:0 0 0 1px #E3E6E9,0 20px 60px rgba(0,0,0,.08);border-radius:10px;overflow:clip;'}` +
       `--primary:${t.primary};--accent:${t.accent};--ink:${t.ink};--muted:${t.muted};--bg:${t.bg};--surface:${t.surface};--line:${t.line};--onp:${onp};--accentInk:${accentInk};--font:${t.font === 'Heebo' ? "'HL-B'," : ''}'${t.font}',Heebo,sans-serif;--wh1:${t.wH1};--wh2:${t.wH2};--wh3:${t.wH3};--r:${t.radius}px;--rb:${rb};--sh:${sh};` +
       `--maxw:1440px;--hdrMax:${dev.cols === 12 ? 'none' : '1440px'};--hdrPad:${dev.cols === 12 ? 40 : dev.m}px;--m:${dev.m}px;--g:${dev.g}px;--cols:${dev.cols};--h1:${dev.h1}px;--h2:${dev.h2}px;--h3:${dev.h3}px;--body:${dev.body}px;--sec:${Math.round(dev.sec * dens)}px;` +
-      `--famAR:4/5;--featGap:0px;--featCols:${this.touch ? 2 : 4};--carMx:${this.touch ? 'calc(-1 * var(--m) + 4px)' : '0px'};--carW:${this.touch ? 'none' : '640px'};--infoCols:${dev.cols === 12 ? 5 : dev.cols};--specPadT:0px;--specGap:0px;--accPad:20px;--carLift:${this.device === 'Tablet' ? '-80px' : '0px'};--descLift:${this.device === 'Tablet' ? '-40px' : '0px'};--sp2:${dev.sp2};--sp3:${dev.sp3};--sp3o:${dev.cols === 12 ? 'span 8' : '1 / -1'};--sp4:${dev.sp4};--spA:${dev.spA};--spB:${dev.spB};--spHeroT:${dev.heroT};--spHeroI:${dev.heroI};--fImgA:${dev.fImgA};--fTxtA:${dev.fTxtA};--fImgB:${dev.fImgB};--fTxtB:${dev.fTxtB};--projAR:${dev.ar}`;
+      `--famAR:4/5;--featGap:0px;--featCols:${this.touch ? 2 : 4};--carMx:${this.touch ? 'calc(-1 * var(--m) + 4px)' : '0px'};--carW:${this.touch ? 'none' : '640px'};--infoCols:${dev.cols === 12 ? 5 : dev.cols};--specPadT:0px;--specGap:0px;--accPad:20px;--carLift:${this.device === 'Tablet' ? '-80px' : '0px'};--descLift:${this.device === 'Tablet' ? '-40px' : '0px'};--sp2:${dev.sp2};--sp3:${dev.sp3};--titleCol:${dev.cols === 12 ? '1 / span 8' : '1 / -1'};--searchCol:${dev.cols === 12 ? '9 / span 4' : '1 / -1'};--sp3o:${dev.cols === 12 ? 'span 8' : '1 / -1'};--sp4:${dev.sp4};--spA:${dev.spA};--spB:${dev.spB};--spHeroT:${dev.heroT};--spHeroI:${dev.heroI};--fImgA:${dev.fImgA};--fTxtA:${dev.fTxtA};--fImgB:${dev.fImgB};--fTxtB:${dev.fTxtB};--projAR:${dev.ar}`;
 
     const warnings = [];
     const cP = contrast(onp, t.primary); if (cP < 4.5) warnings.push({ text: `Button text on Primary is ${cP.toFixed(1)}:1 (needs 4.5:1).` });
