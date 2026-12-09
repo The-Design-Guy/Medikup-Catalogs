@@ -22,19 +22,20 @@ button{cursor:pointer}
 :focus-visible{outline:2px solid #00AEA9;outline-offset:2px}
 [data-pimg="true"] [data-ph]{inset:0!important}
 [data-pimg="true"][data-wide="true"] [data-ph],[data-pimg="true"][data-wide="true"] [data-sly]{inset:0!important;background-size:100% auto!important}
-[data-pimg="true"] [data-car]{gap:0!important;margin-inline-start:56px!important}
-[data-pimg="true"] [data-sbox]{margin-inline-start:56px}
+[data-pimg="true"] [data-car]{gap:0!important;margin-inline-start:56px!important;margin-inline-end:-56px!important}
+[data-pimg="true"] [data-sbox]{margin-inline-start:56px;margin-inline-end:-56px}
 [data-pimg="true"] [data-chev]{display:none!important}
+[data-shhide="true"]{visibility:hidden}
 [data-ppanel="true"]{background:var(--ink);border-radius:var(--r);padding:36px 36px 40px;align-self:start;box-sizing:border-box;height:calc(100vh - 200px);height:calc(100dvh - 200px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
 [data-ppanel="true"] [style*="background: var(--primary)"][aria-hidden]{background:var(--accent)!important}
 [data-ppanel="true"] [data-pcta]{margin-top:auto!important;padding-top:24px}
-[data-ppanel="true"] [data-share]{background:transparent!important;border:0!important;color:var(--accent)!important;padding:0!important;height:auto!important;box-shadow:none!important;transition:color 500ms ease!important}
+[data-ppanel="true"] [data-share]{background:transparent!important;border:0!important;color:var(--primary)!important;padding:0!important;height:auto!important;box-shadow:none!important;transition:color 500ms ease!important}
 [data-ppanel="true"] [data-share]:hover{color:#FFFFFF!important}
-[data-ppanel="true"] [data-share] svg{color:var(--accent)!important}
+[data-ppanel="true"] [data-share] svg{color:inherit!important}
 [data-ppanel="true"] button[aria-expanded]{background:transparent!important;margin-inline:0!important;padding-inline:0!important;transition:color 200ms ease!important}
-[data-ppanel="true"] button[aria-expanded="true"][aria-expanded]{color:var(--accent)!important}
-[data-ppanel="true"] [style*="assets/ic-"]{filter:brightness(0) invert(1)}
-[data-ppanel="true"] button[role="radio"]{background:transparent!important;border:0!important;padding:6px 4px!important}
+[data-ppanel="true"] button[aria-expanded="true"][aria-expanded]{color:var(--accent)!important;border-bottom-color:transparent!important}
+[data-ppanel="true"] [style*="assets/ic-"]{filter:brightness(0) saturate(100%) invert(56%) sepia(76%) saturate(2560%) hue-rotate(141deg) brightness(93%) contrast(101%)}
+[data-ppanel="true"] button[role="radio"]{background:transparent!important;border:0!important;padding:6px 4px!important;gap:2px!important}
 [data-ppanel="true"] button[role="radio"] > span:first-child{aspect-ratio:25/12!important}
 [data-ppanel="true"] button[role="radio"] > span:first-child > span{width:80%!important;height:100%!important;aspect-ratio:auto!important}
 [data-ppanel="true"] button[role="radio"][aria-checked="true"] span{color:var(--accent)!important}
@@ -312,8 +313,8 @@ button{cursor:pointer}
   </div>
 </sc-if>
     <sc-if value="{{ sh.show }}" hint-placeholder-val="{{ false }}">
-  <div onClick="{{ sh.close }}" style="position:{{ ovPos }};top:0;left:0;right:0;height:{{ ovH }};z-index:170;background:rgba(20,26,30,0.55);display:flex;align-items:{{ sh.align }};justify-content:center;padding:{{ sh.pad }}">
-    <div onClick="{{ stop }}" role="dialog" aria-modal="true" aria-label="{{ sh.title }}" dir="{{ dir }}" style="position:relative;width:100%;max-width:480px;background:#FFFFFF;border-radius:{{ sh.radius }};padding:24px 22px calc(24px + env(safe-area-inset-bottom));box-sizing:border-box;display:flex;flex-direction:column;gap:18px;color:#1D2327;box-shadow:0 20px 60px rgba(0,0,0,0.2);font-family:Heebo,sans-serif">
+  <div onClick="{{ sh.close }}" style="position:{{ ovPos }};top:0;left:0;right:0;height:{{ ovH }};z-index:170;background:{{ sh.ovBg }};display:flex;align-items:{{ sh.align }};justify-content:center;padding:{{ sh.pad }}">
+    <div onClick="{{ stop }}" role="dialog" aria-modal="true" aria-label="{{ sh.title }}" dir="{{ dir }}" style="position:relative;width:100%;max-width:480px;background:#FFFFFF;border-radius:{{ sh.radius }};padding:24px 22px calc(24px + env(safe-area-inset-bottom));box-sizing:border-box;display:flex;flex-direction:column;gap:18px;color:#1D2327;box-shadow:0 20px 60px rgba(0,0,0,0.2);font-family:Heebo,sans-serif;{{ sh.anchorCss }}">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
         <div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font:500 13px Heebo;color:#006197">{{ sh.kicker }}</span><h2 style="margin:0;font:800 26px/1.15 Heebo;letter-spacing:-.01em">{{ sh.title }}</h2></div>
         <button type="button" onClick="{{ sh.close }}" aria-label="{{ sh.closeLabel }}" style="border:0;background:transparent;color:#1D2327;width:44px;height:44px;margin:-8px -10px 0 -10px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:0 0 44px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12"></path><path d="M18 6 6 18"></path></svg></button>
@@ -748,7 +749,7 @@ button{cursor:pointer}
             </sc-for>
           </div>
         </sc-if>
-        <div data-ppanel="{{ deskProd }}" style="grid-column:var(--spB);grid-row:var(--heroRow);display:flex;flex-direction:column;gap:20px;margin-top:var(--descLift);position:relative">
+        <div data-ppanel="{{ deskProd }}" data-shhide="{{ shareAnchored }}" style="grid-column:var(--spB);grid-row:var(--heroRow);display:flex;flex-direction:column;gap:20px;margin-top:var(--descLift);position:relative">
           <sc-if value="{{ pTabAbout }}" hint-placeholder-val="{{ true }}">
           <div style="display:flex;flex-direction:column;gap:10px">
             <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ false }}"><button onClick="{{ prod.goFam }}" style="align-self:flex-start;border:0;background:transparent;padding:0;font:500 13px var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--accentInk)">{{ prod.famName }}</button></sc-if>
@@ -819,7 +820,7 @@ button{cursor:pointer}
             <sc-if value="{{ pt.specs }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:22px">
               <sc-for list="{{ prod.specGroups }}" as="g" hint-placeholder-count="2"><div style="display:flex;flex-direction:column">
                 <div style="font:600 15px var(--font);color:var(--accent);padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.25)">{{ g.title }}</div>
-                <sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);font:500 15px var(--font)"><span style="color:rgba(255,255,255,.7)">{{ r.label }}</span><span style="color:#FFFFFF;font-weight:600">{{ r.value }}</span></div></sc-for>
+                <sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);font:500 15px var(--font)"><span style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.7)"><sc-if value="{{ r.ic }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex:0 0 20px;width:20px;height:20px;background:var(--accent);-webkit-mask:center / contain no-repeat url({{ r.ic }});mask:center / contain no-repeat url({{ r.ic }})"></span></sc-if>{{ r.label }}</span><span style="color:#FFFFFF;font-weight:600">{{ r.value }}</span></div></sc-for>
               </div></sc-for>
             </div></sc-if>
             <sc-if value="{{ pt.sizes }}" hint-placeholder-val="{{ false }}"><div style="overflow:auto;max-height:calc(100dvh - 380px)"><table style="width:100%;border-collapse:collapse;font:500 14px var(--font);font-variant-numeric:tabular-nums;color:#FFFFFF">
@@ -1244,7 +1245,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v074';
+const APP_VER = 'v075';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -2029,6 +2030,7 @@ class Component extends DCLogic {
       // site
       goHome: go({ page:'home' }), goIndustrial: go({ page:'industrial' }), goProject: go({ page:'project', id:'p1' }), goRavProduct: go({ page:'product', id:'rav-ta', v:'2040' }),
       backdropBg: indMenu && !isTouch ? 'rgba(0,0,0,0.55)' : 'rgba(0,0,0,0.35)', drawerLogo: indMenu && !isTouch ? 'assets/medikup-logo-on-dark.svg?v=2' : 'assets/medikup-logo-bold-light.svg',
+      shareAnchored: !!(s.shareOpen && s.shareRect && dev.cols === 12 && R.page === 'product'),
       deskProd: dev.cols === 12, notDeskProd: dev.cols !== 12,
       ...(() => { if (R.page !== 'product' || dev.cols !== 12 || !prod) return { pTabsOn:false, pTabAbout:true, pTabOther:false, pt:{}, pTabs:[], pTabRel:[], pTabDiag:false, pTabPhoto:true, pTabDiagSrc:'', pTabLabel:'' };
         const he_ = lang === 'he', defs = [{ k:'about', label:he_ ? 'על המוצר' : 'About' }];
@@ -2075,7 +2077,7 @@ class Component extends DCLogic {
       families, fam, prod, proj, famMob, famDesk: !famMob, famTabs, famTabInfo: s.famTab === 'info', famTabProducts: s.famTab === 'products', famChips, famCards, famScrollRef: this.famScrollRef, famFeatures: ((PRODUCTS['rav-ta'] || {}).features || []).filter(ft => ft.img).map(ft => ({ title:this.tr(ft.title), body:this.tr(ft.body), img:ft.img, ic:ft.ic || '' })), ...(() => { const rtl = lang === 'he'; if (prod.galMode) { const n = prod.galN, i = prod.gi, sw = j => () => { if (j < 0 || j >= n) return; this.setState({ gal:{ id:prod.gid, i:j } }); }; return { pPrevLabel:L.prevImg, pNextLabel:L.nextImg, pPrev:sw(i - 1), pNext:sw(i + 1), pPrevOp:i > 0 ? 1 : .25, pNextOp:i < n - 1 ? 1 : .25, pPrevPe:i > 0 ? 'auto' : 'none', pNextPe:i < n - 1 ? 'auto' : 'none', pChevStart:rtl ? 'scaleX(-1)' : 'none', pChevEnd:rtl ? 'none' : 'scaleX(-1)' }; } const vs = (prodData && prodData.variants) || []; const i = Math.max(0, vs.findIndex(v => v.sku === R.v)); const sw = j => () => { const v = vs[j]; if (!v) return; const nr = { ...R, v:v.sku }; this.setState({ route:nr, thumb:0 }, () => requestAnimationFrame(() => this.pScrollTo(true))); try { history.replaceState(null, '', '#' + (s.site ? 'site' : '') + this.routeHash(nr)); } catch (e) {} }; return { pPrevLabel:L.prev, pNextLabel:L.next, pPrev:sw(i - 1), pNext:sw(i + 1), pPrevOp:i > 0 ? 1 : .25, pNextOp:i < vs.length - 1 ? 1 : .25, pPrevPe:i > 0 ? 'auto' : 'none', pNextPe:i < vs.length - 1 ? 'auto' : 'none', pChevStart:rtl ? 'scaleX(-1)' : 'none', pChevEnd:rtl ? 'none' : 'scaleX(-1)' }; })(),  pScrollRef: this.pScrollRef, pOnScroll: this.pOnScroll, pTs: this.pTs, pTe: this.pTe, ...(() => { const hd = o => o ? { bg:'#EEF1F3', fg:'var(--ink)', mx:'calc(-1 * var(--m))', px:'var(--m)' } : { bg:'transparent', fg:'var(--ink)', mx:'0px', px:'0px' }; return { hdSizes:hd(!!s.sizesOpen), hdColor:hd(!!s.colorOpen), hdSpecs:hd(!s.specsClosed), hdTable:hd(!!s.tableOpen), hdFeat:hd(!!s.featOpen), hdFamTable:hd(!!s.famTableOpen) }; })(), goRavSystems: go({ page:'family', id:'rav-ta-systems' }), famPrev: () => this.famGoTo(Math.max(0, s.famIdx - 1)), famNext: () => this.famGoTo(Math.min(RAV.length - 1, s.famIdx + 1)), famChevStart: lang === 'he' ? 'scaleX(-1)' : 'none', famChevEnd: lang === 'he' ? 'none' : 'scaleX(-1)', famPrevOp: s.famIdx > 0 ? 1 : .25, famNextOp: s.famIdx < RAV.length - 1 ? 1 : .25, famPrevPe: s.famIdx > 0 ? 'auto' : 'none', famNextPe: s.famIdx < RAV.length - 1 ? 'auto' : 'none', toggleFamTable: () => this.setState({ famTableOpen:!s.famTableOpen }), famTableOpen: !!s.famTableOpen, famTableChev: s.famTableOpen ? 'rotate(180deg)' : 'none', famTable: ((PRODUCTS['rav-ta'] || {}).variants || []).map(v => ({ name:this.tr(v.name), sku:v.sku, w:this.fmt(v.w), h:this.fmt(v.h), d:this.fmt(v.d), ml:this.vol(v.ml).v, kg:this.load(v.kg).v, bg:'transparent', fw:400, go:go({ page:'product', id:'rav-ta', v:v.sku }) })), toggleFeat: () => this.setState({ featOpen:!s.featOpen }), featOpen: !!s.featOpen, featShown: !isMobile || !!s.featOpen, featChev: s.featOpen ? 'rotate(180deg)' : 'none', toggleSpecs: () => this.setState({ specsClosed:!s.specsClosed }), specsOpen: !s.specsClosed, specsShown: !isMobile || !s.specsClosed, specsChev: s.specsClosed ? 'none' : 'rotate(180deg)', toggleTable: () => this.setState({ tableOpen:!s.tableOpen }), tableOpen: !!s.tableOpen, tableShown: (!isMobile || !!s.tableOpen) && prod.table.length > 0, tableBtn: isMobile && prod.table.length > 0, hasDiagram: prod.diagrams && prod.diagrams.length > 0, tableChev: s.tableOpen ? 'rotate(180deg)' : 'none', toggleColor: () => this.setState({ colorOpen:!s.colorOpen }), colorOpen: !!s.colorOpen, colorShown: !isMobile || !!s.colorOpen, colorChev: s.colorOpen ? 'rotate(180deg)' : 'none', toggleSizes: () => this.setState({ sizesOpen:!s.sizesOpen }), sizesOpen: !!s.sizesOpen, sizesShown: !isMobile || !!s.sizesOpen, sizesChev: s.sizesOpen ? 'rotate(180deg)' : 'none', famOnScroll: this.famOnScroll, demoRows, arrow: lang === 'he' ? '←' : '→',
       stop: e => e.stopPropagation(),
       openQuote: () => this.setState({ quote:{ item:prod.title || (R.page === 'family' ? fam.name : (lang === 'he' ? 'פנייה כללית' : 'General enquiry')), sku:prod.sku || '—', sent:false } }),
-      sharePage: () => this.setState({ shareOpen:true, shareCopy:'' }),
+      sharePage: () => { const el = dev.cols === 12 && R.page === 'product' ? document.querySelector('[data-ppanel="true"]') : null, r = el ? el.getBoundingClientRect() : null; this.setState({ shareOpen:true, shareCopy:'', shareRect:r ? { top:r.top, left:r.left, width:r.width, height:r.height } : null }); },
       lb: { show:!!s.lb, src:s.lb ? s.lb.src : '', alt:s.lb ? s.lb.alt : '', close:() => this.setState({ lb:null }) },
       sh: (() => {
         const url = location.href.split('#')[0] + '#site' + this.routeHash();
@@ -2084,7 +2086,8 @@ class Component extends DCLogic {
         const open = u => { window.open(u, '_blank', 'noopener,noreferrer'); };
         const copy = async () => { let ok = false; try { await navigator.clipboard.writeText(url); ok = true; } catch (er) {} this.setState({ shareCopy: ok ? 'ok' : 'fail' }); clearTimeout(this._shT); if (ok) this._shT = setTimeout(() => this.setState({ shareCopy:'' }), 1800); };
         const he = lang === 'he', mob = this.touch;
-        return { show: !!s.shareOpen, close: () => this.setState({ shareOpen:false }), url, page,
+        const ar = s.shareOpen && s.shareRect && dev.cols === 12 && R.page === 'product' ? s.shareRect : null;
+        return { show: !!s.shareOpen, close: () => this.setState({ shareOpen:false, shareRect:null }), url, page, ovBg: ar ? 'transparent' : 'rgba(20,26,30,0.55)', anchorCss: ar ? `position:fixed;top:${ar.top}px;left:${ar.left}px;width:${ar.width}px;height:${ar.height}px;max-width:none;border-radius:var(--r);padding:36px;justify-content:flex-start;animation:famFade 300ms ease both` : '',
           align: mob ? 'flex-end' : 'center', pad: mob ? '0' : '20px', radius: mob ? '16px 16px 0 0' : '16px',
           kicker: he ? 'שיתוף' : 'Share', title: he ? 'שיתוף העמוד' : 'Share this page', closeLabel: he ? 'סגירה' : 'Close',
           lWa: 'WhatsApp', lSms: he ? 'הודעה' : 'Messages', lMail: he ? 'אימייל' : 'Email', lCopy: he ? 'העתקה' : 'Copy link',
