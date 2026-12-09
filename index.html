@@ -408,6 +408,7 @@ button{cursor:pointer}
           </div>
           </sc-if>
           <span title="Version" style="font:500 11px var(--font);color:var(--muted);white-space:nowrap">{{ appVer }}</span>
+          <sc-if value="{{ pIndustrial }}" hint-placeholder-val="{{ false }}"><div style="margin-left:40px;width:320px;max-width:30vw"><input type="search" value="{{ query }}" onChange="{{ onQuery }}" placeholder="{{ L.search }}" aria-label="{{ L.search }}" dir="rtl" style="width:100%;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:var(--rb);background:var(--surface);font:400 15px var(--font);color:var(--ink);outline-color:var(--accentInk)"></div></sc-if>
         </div></div>
     </sc-if>
 
@@ -474,9 +475,6 @@ button{cursor:pointer}
         <div style="grid-column:1 / -1;display:flex;flex-direction:column;gap:16px;margin-bottom:24px">
           <h1 style="margin:0;font:var(--wh1) var(--h1)/1.02 var(--font);letter-spacing:-.025em;color:var(--ink)">{{ L.industrialCatalog }}</h1>
           <p style="margin:0;font:400 calc(var(--body) * 1.1)/1.5 var(--font);color:var(--muted);max-width:36em">{{ L.indSub }}</p>
-          <div style="position:relative;max-width:520px;margin-top:8px">
-            <input type="search" value="{{ query }}" onChange="{{ onQuery }}" placeholder="{{ L.search }}" aria-label="{{ L.search }}" style="width:100%;height:48px;padding:0 18px;border:1px solid var(--line);border-radius:var(--rb);background:var(--surface);font:400 16px var(--font);color:var(--ink);outline-color:var(--accentInk)">
-          </div>
         </div>
         <sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}">
           <div style="grid-column:1 / -1;display:flex;flex-direction:column;border-top:1px solid var(--line);margin-bottom:32px">
@@ -1131,7 +1129,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v042';
+const APP_VER = 'v043';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
