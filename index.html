@@ -33,11 +33,11 @@ button{cursor:pointer}
 @keyframes navDrop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @keyframes famFade{from{opacity:0}to{opacity:1}}
 @keyframes famOpen{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
-@font-face{font-family:'HL-H1';src:url(assets/fonts/heebo-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0041-005A,U+0061-007A;size-adjust:95.3%}
-@font-face{font-family:'HL-H2';src:url(assets/fonts/heebo-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0041-005A,U+0061-007A;size-adjust:92.5%}
-@font-face{font-family:'HL-H3';src:url(assets/fonts/heebo-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0041-005A,U+0061-007A;size-adjust:86.4%}
-@font-face{font-family:'HL-C';src:url(assets/fonts/heebo-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0041-005A,U+0061-007A;size-adjust:93.3%}
-@font-face{font-family:'HL-B';src:url(assets/fonts/heebo-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0041-005A,U+0061-007A;size-adjust:88.2%}
+@font-face{font-family:'HL-H1';src:url(assets/fonts/heebo-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0030-0039,U+0041-005A,U+0061-007A;size-adjust:95.3%}
+@font-face{font-family:'HL-H2';src:url(assets/fonts/heebo-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0030-0039,U+0041-005A,U+0061-007A;size-adjust:92.5%}
+@font-face{font-family:'HL-H3';src:url(assets/fonts/heebo-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0030-0039,U+0041-005A,U+0061-007A;size-adjust:86.4%}
+@font-face{font-family:'HL-C';src:url(assets/fonts/heebo-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0030-0039,U+0041-005A,U+0061-007A;size-adjust:93.3%}
+@font-face{font-family:'HL-B';src:url(assets/fonts/heebo-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0030-0039,U+0041-005A,U+0061-007A;size-adjust:88.2%}
 /* English letters smaller than Hebrew (Heebo only): headings -3px, CTA -1px, body -2px */
 .heebo-latin h1,.heebo-latin [style*="var(--h1)"]{font-family:'HL-H1',Heebo,sans-serif!important}
 .heebo-latin h2,.heebo-latin [style*="var(--h2)"]{font-family:'HL-H2',Heebo,sans-serif!important}
@@ -1186,7 +1186,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v064';
+const APP_VER = 'v065';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
