@@ -310,11 +310,11 @@ button{cursor:pointer}
     </div>
     <sc-if value="{{ notIntro }}" hint-placeholder-val="{{ true }}">
     <header style="position:sticky;top:0;z-index:30;background:{{ hdrBg }};border-bottom:2px solid var(--accent)">
-      <div dir="ltr" style="max-width:var(--hdrMax);margin:0 auto;padding:0 var(--hdrPad);height:64px;display:flex;align-items:center;gap:var(--g)">
+      <div dir="ltr" style="position:relative;max-width:var(--hdrMax);margin:0 auto;padding:0 var(--hdrPad);height:64px;display:flex;align-items:center;gap:var(--g)">
         <button onClick="{{ goHome }}" aria-label="MEDIKUP home" style="border:0;background:transparent;padding:0;display:flex"><sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}"><img src="assets/medikup-logo-bold-light.svg" alt="MEDIKUP" style="height:37px;width:auto;display:block"></sc-if><sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}"><img src="assets/medikup-logo-header.svg?v=2" alt="MEDIKUP" style="height:37px;width:auto;display:block"></sc-if></button>
         <div style="flex:1"></div>
         <sc-if value="{{ indDesk }}" hint-placeholder-val="{{ false }}">
-          <nav dir="{{ dir }}" aria-label="{{ L.menu }}" style="display:flex;gap:2px;align-items:center">
+          <nav dir="{{ dir }}" aria-label="{{ L.menu }}" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:2px;align-items:center;white-space:nowrap">
             <sc-for list="{{ indNav }}" as="m" hint-placeholder-count="6">
               <div onMouseEnter="{{ m.enter }}" onMouseLeave="{{ m.leave }}" style="position:relative">
                 <button onClick="{{ m.click }}" aria-expanded="{{ m.open }}" aria-haspopup="{{ m.hasSub }}" aria-current="{{ m.cur }}" style="border:0;background:{{ m.bg }};padding:8px 12px;border-radius:8px;font:600 15px var(--font);color:{{ m.fg }};display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;transition:color 160ms, background 160ms" style-hover="color:var(--primary);background:#EEF1F3">{{ m.label }}<sc-if value="{{ m.hasSub }}" hint-placeholder-val="{{ true }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 200ms ease;transform:{{ m.rot }}"><path d="M6 9l6 6 6-6"></path></svg></sc-if></button>
@@ -355,12 +355,12 @@ button{cursor:pointer}
           </div>
           </sc-if>
         </sc-if>
-        <sc-if value="{{ isTouch }}" hint-placeholder-val="{{ false }}">
+        <sc-if value="{{ showHam }}" hint-placeholder-val="{{ false }}">
         <button onClick="{{ toggleMenu }}" aria-label="{{ L.menu }}" aria-expanded="{{ menuOpen }}" style="position:relative;z-index:62;width:48px;height:48px;border:0;border-radius:8px;background:transparent;color:{{ hamColor }};cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex:0 0 48px"><span aria-hidden="true" style="position:relative;width:24px;height:24px;display:block"><span style="position:absolute;inset:0;display:flex;opacity:{{ bgA.op }};transform:{{ bgA.tf }};transition:opacity .25s ease, transform .3s cubic-bezier(.2,.8,.2,1)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M416.19,83.81c-8.35-8.34-21.87-8.34-30.22,0L83.81,385.970c-8.34,8.34-8.34,21.87,0,30.22,4.17,4.170,9.64,6.26,15.11,6.26s10.94-2.090,15.11-6.26L416.19,114.03c8.34-8.34,8.34-21.87,0-30.22Z"></path><path d="M96.51,197.23l100.72-100.72c8.34-8.34,8.34-21.87,0-30.22s-21.87-8.34-30.22,0l-100.72,100.72c-8.34,8.34-8.34,21.87,0,30.22,4.17,4.17,9.64,6.26,15.11,6.26s10.94-2.09,15.11-6.26Z"></path><path d="M433.71,302.77c-8.34-8.34-21.87-8.34-30.22,0l-100.72,100.72c-8.34,8.34-8.34,21.87,0,30.22,4.17,4.17,9.64,6.26,15.11,6.26s10.94-2.09,15.11-6.26l100.72-100.72c8.34-8.34,8.34-21.87,0-30.22Z"></path></svg></span><span style="position:absolute;inset:0;display:flex;opacity:{{ bgB.op }};transform:{{ bgB.tf }};transition:opacity .25s ease, transform .3s cubic-bezier(.2,.8,.2,1)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6 6 18"></path></svg></span></span></button>
         </sc-if>
       </div>
       <div onClick="{{ closeMenu }}" aria-hidden="true" style="position:absolute;top:0;left:0;right:0;height:{{ menuH }};z-index:60;background:rgba(0,0,0,0.35);transition:opacity 220ms ease;opacity:{{ menuBackdropOp }};pointer-events:{{ menuPE }}"></div>
-      <div role="menu" aria-label="{{ L.menu }}" style="position:absolute;top:0;left:0;right:0;height:{{ menuH }};z-index:61;background:var(--bg);padding:8px var(--m) calc(97px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;overflow:auto;box-shadow:0 20px 40px rgba(0,0,0,0.12);transition:transform 320ms cubic-bezier(.2,.8,.2,1), visibility 320ms;transform:{{ menuTransform }};visibility:{{ menuVis }}">
+      <div role="menu" aria-label="{{ L.menu }}" style="position:absolute;top:0;{{ menuBox }}height:{{ menuH }};z-index:61;background:var(--bg);padding:8px var(--m) calc(97px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;overflow:auto;box-shadow:0 20px 40px rgba(0,0,0,0.12);transition:transform 320ms cubic-bezier(.2,.8,.2,1), visibility 320ms;transform:{{ menuTransform }};visibility:{{ menuVis }}">
         <div dir="ltr" style="display:flex;justify-content:space-between;align-items:center;height:48px">
           <button onClick="{{ goHome }}" aria-label="MEDIKUP home" style="border:0;background:transparent;padding:0;cursor:pointer;display:flex"><img src="assets/medikup-logo-bold-light.svg" alt="" style="display:block;height:37px;width:auto"></button>
           <span aria-hidden="true" style="width:48px;height:48px"></span>
@@ -1144,7 +1144,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v050';
+const APP_VER = 'v051';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1881,7 +1881,7 @@ class Component extends DCLogic {
     const famI = Math.floor(Math.max(0, (s.now || this._t0) - this._t0) / FAM_MS); if (R.page === 'family' && R.id === 'rav-ta' && s.famTab === 'products' && !this._reduce) this._clk.add(FAM_MS);
     const famCards = RAV.map((v, i) => ({ name:this.tr(v.name), sku:L.sku + ' ' + v.sku, img:v.img, bs:(100 * AR[v.n].split('/')[1] / AR[v.n].split('/')[0]).toFixed(2) + '% auto', layers:v.gal.map((src, j) => ({ src, op:j === famI % v.gal.length ? 1 : 0 })), lw:(v.vis / VIS_MAX * 100 * (v.n === 2 ? .92 : 1)).toFixed(2) + '%', ar:AR[v.n], aria:this.tr(v.name) + ', ' + L.sku + ' ' + v.sku, bd:i === s.famIdx ? 'var(--ink)' : 'var(--line)', go:go({ page:'product', id:'rav-ta', v:v.sku }) }));
     const isMobile = true, isTouch = this.touch;
-    const mo = isTouch && !!s.menu;
+    const mo = (isTouch || pageFlag === 'industrial') && !!s.menu;
     return {
       ...this.editVals(R), appVer: APP_VER, showChrome: !s.site, L, dir: lang === 'he' ? 'rtl' : 'ltr', lang, frameStyle, canvasRef: this.canvasRef, importRef: this.importRef,
       canvasPad: s.site ? '0' : '0 24px', ovPos: s.site ? 'fixed' : 'absolute', ovH: s.site ? '100vh' : Math.round((window.innerHeight - 56) / zoom) + 'px', mainOv: s.site ? 'visible' : 'auto', mainH: s.site ? 'auto' : 'calc(100vh - 56px)',
@@ -1935,7 +1935,7 @@ class Component extends DCLogic {
           mopen, mrows:mopen ? '1fr' : '0fr', mrot:mopen ? 'rotate(180deg)' : 'none', mfg:mopen || cur ? 'var(--primary)' : m.r || hasSub ? 'var(--ink)' : 'var(--muted)', mclick:hasSub ? () => this.setState({ mNavOpen:mopen ? null : i }) : nav }; }),
       navItems: navItems.map((n, i) => ({ ...n, ...(k => ({ ic_home:k === 'home', ic_industrial:k === 'industrial', ic_medical:k === 'medical', ic_projects:k === 'projects', ic_demo:k === 'demo' }))(navDefs.filter(d => d.on || this.vis(d.f))[i].ic), menuBg: 'transparent', menuFg: n.cur ? 'var(--primary)' : 'var(--ink)' })), isMobile, notMobile: !isMobile, isTouch, titleTop: isTouch, titleSide: !isTouch, deskCta: !isTouch, menuOpen: mo, hamColor: 'var(--accent)', hdrBg: isMobile ? '#F6F8F9' : '#005377', hdrLogo: isMobile ? 'assets/medikup-logo-bold-light.svg' : 'assets/medikup-logo-header.svg?v=2', toggleMenu: () => this.setState({ menu:!s.menu }), closeMenu: () => this.setState({ menu:false }),
       bgA: { op:mo ? 0 : 1, tf:mo ? 'rotate(90deg) scale(.6)' : 'none' }, bgB: { op:mo ? 1 : 0, tf:mo ? 'none' : 'rotate(-90deg) scale(.6)' },
-      menuTransform: mo ? 'translateY(0)' : 'translateY(-105%)', menuVis: mo ? 'visible' : 'hidden', menuBackdropOp: mo ? 1 : 0, menuPE: mo ? 'auto' : 'none',
+      menuTransform: mo ? 'none' : (indMenu && !isTouch ? 'translateX(105%)' : 'translateY(-105%)'), menuBox: indMenu && !isTouch ? 'right:0;left:auto;width:440px;max-width:100vw;' : 'left:0;right:0;', showHam: isTouch || (indMenu && !isTouch), menuVis: mo ? 'visible' : 'hidden', menuBackdropOp: mo ? 1 : 0, menuPE: mo ? 'auto' : 'none',
       menuH: s.site ? '100vh' : Math.round((window.innerHeight - 56) / zoom) + 'px',
       barLang: this.seg([{ v:'en', label:'EN' }, { v:'he', label:'עב' }], lang, v => this.setState({ lang:v, unit:null })).map(o => ({ ...o, bg:o.on ? '#006197' : 'transparent', fg:o.on ? '#fff' : '#5B6770', sh:'none' })),
       barUnit: this.seg([{ v:'metric', label:'cm' }, { v:'imperial', label:'in' }], this.unit, v => this.setState({ unit:v })),
