@@ -638,7 +638,7 @@ button{cursor:pointer}
           </div>
         </div>
         <div data-ppanel="true" style="grid-column:1 / span 7;grid-row:1;display:flex;flex-direction:column;gap:18px;position:relative">
-          <h1 style="margin:0;font:var(--wh1) calc(var(--h1) * .78)/1.05 var(--font);letter-spacing:-.02em">{{ fr.title }}</h1>
+          <h1 style="margin:0;font:var(--wh1) calc(var(--h1) * .78)/1.05 var(--font);letter-spacing:-.02em">{{ fr.h1 }}</h1>
           <sc-if value="{{ fr.tSizes }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:18px;animation:famFade 360ms ease both">
             <p style="margin:0;font:400 var(--body)/1.55 var(--font)">{{ fam.sub }}</p>
             <div data-famsizes="1" role="radiogroup" aria-label="{{ fr.title }}" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px">
@@ -1382,7 +1382,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v165';
+const APP_VER = 'v166';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -2455,7 +2455,7 @@ class Component extends DCLogic {
             ...feats.filter(f => f.img).map(f => ({ src:f.img, alt:this.tr(f.title), bg:'var(--bg) center / contain no-repeat', op:featOn && feats[fi] === f ? 1 : 0 })),
             ...relGs.flatMap(g => g.items.map((q, i) => ({ src:q.img, alt:q.name, bg:'#FFFFFF center / contain no-repeat', op:relOn && relG === g && rh === i ? 1 : 0 })))];
           const cur = items[showIdx];
-          return { title:fam.name, tSizes:false, tProds:tk === 'sizes', tTable:tk === 'table', tFeats:tk === 'feats', tRel:!!relG, tProj:tk === 'proj', projs, layers, diag:false, anyDiag:!!dSrc, drawEl:dSrc ? drawBox(dSrc, (dd => ({ w:L.width + (dd.w ? ' ' + this.len(dd.w / 10).v : ''), h:L.height + (dd.h ? ' ' + this.len(dd.h / 10).v : ''), d:L.depth + (dd.d ? ' ' + this.len(dd.d / 10).v : '') }))(dimOf(items[showIdx])), s.dimHl, k => this.setState({ dimHl:k })) : null, sizes:[],
+          return { title:fam.name, tSizes:false, tProds:tk === 'sizes', tTable:tk === 'table', tFeats:tk === 'feats', h1:tk === 'feats' ? (lang === 'he' ? 'יתרונות ומאפיינים עיקריים' : 'Benefits and key features') : fam.name, tRel:!!relG, tProj:tk === 'proj', projs, layers, diag:false, anyDiag:!!dSrc, drawEl:dSrc ? drawBox(dSrc, (dd => ({ w:L.width + (dd.w ? ' ' + this.len(dd.w / 10).v : ''), h:L.height + (dd.h ? ' ' + this.len(dd.h / 10).v : ''), d:L.depth + (dd.d ? ' ' + this.len(dd.d / 10).v : '') }))(dimOf(items[showIdx])), s.dimHl, k => this.setState({ dimHl:k })) : null, sizes:[],
             cap:(he4 ? 'בתמונה: ' : 'Pictured: ') + (dSrc ? (he4 ? 'שרטוט מידות – ' : 'dimension drawing – ') + this.tr(cur.name) : relOn ? relG.items[rh].name : featOn ? this.tr(feats[fi].title) : cur ? this.tr(cur.name) : ''),
             prods:items.map((x, i) => ({ name:this.tr(x.name), img:onDark(cardGalOf(x)[0] || ''), fg:i === showIdx ? 'var(--accent)' : '#FFFFFF', go:go({ page:'product', id:x.id }), enter:enterI(i), leave:leaveI })),
             table:items.map((x, i) => { const dd = dimOf(x), hot = i === showIdx && (hovI != null || !!s.dimHl); return { name:this.tr(x.name), sku:'—', w:cmD(dd.w), h:cmD(dd.h), d:cmD(dd.d), rbg:hot ? 'var(--accent)' : 'transparent', fg:hot ? '#000000' : i === showIdx ? 'var(--accent)' : '#FFFFFF', cw:'inherit', ch:'inherit', cd:'inherit', go:go({ page:'product', id:x.id }), enter:enterI(i), leave:leaveI }; }),
@@ -2475,7 +2475,7 @@ class Component extends DCLogic {
         const relG = relGs.find(g => g.k === tk), rh = s.frRel, relOn = !!(relG && rh != null && relG.items[rh] && relG.items[rh].img), diagN = tk === 'table' ? RAV[showIdx].n : 0;
         const relLayers = relGs.flatMap(g => g.items.map((q, i) => ({ src:q.img, alt:q.name, bg:'#FFFFFF center / contain no-repeat', op:relOn && relG === g && rh === i ? 1 : 0 })));
         sizeLayers.forEach(l => { if (diagN || relOn) l.op = 0; });
-        return { title:fam.name, tSizes:tk === 'sizes', tTable:tk === 'table', tFeats:tk === 'feats', tRel:!!relG, tProj:tk === 'proj', projs, layers:[...sizeLayers, ...featLayers, ...relLayers],
+        return { title:fam.name, tSizes:tk === 'sizes', tTable:tk === 'table', tFeats:tk === 'feats', h1:tk === 'feats' ? (lang === 'he' ? 'יתרונות ומאפיינים עיקריים' : 'Benefits and key features') : fam.name, tRel:!!relG, tProj:tk === 'proj', projs, layers:[...sizeLayers, ...featLayers, ...relLayers],
           diag:!!diagN, anyDiag:!!diagN, photo:!diagN, drawEl:diagN ? (() => { const rv = RAV[showIdx], lab = k => L[{ w:'width', h:'height', d:'depth' }[k]] + ' ' + this.len(rv[k]).v; return drawBox('assets/draw/rav-' + diagN + '.svg', { w:lab('w'), h:lab('h'), d:lab('d') }, s.dimHl, k => this.setState({ dimHl:k })); })() : null,
           rel:relG ? relG.items.map((q, i) => ({ ...q, fg:rh === i ? 'var(--accent)' : '#FFFFFF', enter:() => { clearTimeout(this._frR); this.setState({ frRel:i }); }, leave:() => { clearTimeout(this._frR); this._frR = setTimeout(() => this.setState({ frRel:null }), 250); } })) : [],
           cap:(he3 ? 'בתמונה: ' : 'Pictured: ') + (diagN ? (he3 ? 'שרטוט מידות – ' : 'dimension drawing – ') + this.tr(RAV[showIdx].name) : relOn ? relG.items[rh].name : featOn ? this.tr(feats[fi].title) : this.tr(RAV[showIdx].name) + ' – ' + this.tr(GAL_CAP.empty)),
