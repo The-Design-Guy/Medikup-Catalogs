@@ -1347,7 +1347,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v119';
+const APP_VER = 'v120';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1494,23 +1494,25 @@ Object.keys(SYS_OPTS).forEach(k => { SYS_GAL[k] = SYS_OPTS[k].combos[0].gal; });
 const SYS_DRAW = { 'stand-4-180':c => 'stand4-' + c.sel.base, 'deluxe':c => c.sel.wings === '7' ? 'deluxe-7' : 'deluxe-' + c.sel.wings + '-' + (c.sel.front === 'doors' ? 'with' : 'without'), 'stand-1':c => 'stand1-' + c.sel.h + '-' + c.sel.base, 'wall-rail':c => 'wall-' + c.sel.w, 'partition-200':c => 'excl-part-' + c.sel.n };
 // Outer size from the HISTORGIC 3D model (bounding box incl. castors / handles, mm: w, d, h) + contents (sets per Rav-Ta size), cells, volume (L), max load (kg; nine = includes Tilt Bin 9, no limit) – product data 10.12.2026
 const SYS_SPEC = {
-  'stand-1:116-legs':[613, 329, 1290, [[1,2],[1,3],[1,4],[1,5],[1,6],[1,9]], 29, 57.9, 65.6, 1], 'stand-1:116-wheels':[653, 358, 1290, [[1,2],[1,3],[1,4],[1,5],[1,6],[1,9]], 29, 57.9, 65.6, 1],
-  'stand-1:180-legs':[613, 329, 1930, [[2,2],[1,3],[1,4],[2,5],[1,6],[1,9]], 36, 91.5, 95.6, 1], 'stand-1:200-wheels':[653, 358, 2130, [[2,2],[2,3],[1,4],[1,5],[2,6],[1,9]], 40, 101.2, 106, 1],
+  'stand-1:116-legs':[613, 329, 1260, [[1,2],[1,3],[1,4],[1,5],[1,6],[1,9]], 29, 57.9, 65.6, 1], 'stand-1:116-wheels':[653, 358, 1260, [[1,2],[1,3],[1,4],[1,5],[1,6],[1,9]], 29, 57.9, 65.6, 1],
+  'stand-1:180-legs':[613, 329, 1900, [[2,2],[1,3],[1,4],[2,5],[1,6],[1,9]], 36, 91.5, 95.6, 1], 'stand-1:200-wheels':[653, 358, 2100, [[2,2],[2,3],[1,4],[1,5],[2,6],[1,9]], 40, 101.2, 106, 1],
   'exclusive-cart':[807, 445, 1257, [[8,5],[8,6]], 88, 59.2, 123.2, 0],
-  'stand-4-180':[823, 823, 1962, [[36,4]], 144, 308.7, 547.2, 0],
+  'stand-4-180':[823, 823, 1900, [[36,4]], 144, 308.7, 547.2, 0],
   'partition-200:2':[1437, 454, 2015, [[20,4],[20,5]], 180, 275.2, 504, 0], 'partition-200:3':[2067, 562, 2015, [[30,4],[30,5]], 270, 412.8, 756, 0], 'partition-200:4':[2697, 662, 2015, [[40,4],[40,5]], 360, 550.4, 1008, 0],
   'deluxe:4-open':[1284, 641, 2204, [[6,4],[16,5],[14,6],[18,9]], 350, 181.6, 326.8, 1], 'deluxe:4-doors':[1284, 685, 2204, [[6,4],[16,5],[14,6],[18,9]], 350, 181.6, 326.8, 1], 'deluxe:7-open':[1914, 641, 2204, [[9,4],[29,5],[25,6],[33,9]], 628, 312.6, 561.8, 1],
   'deluxe:10-open':[2514, 641, 2204, [[12,4],[42,5],[36,6],[48,9]], 906, 443.6, 796.8, 1], 'deluxe:10-doors':[2514, 685, 2204, [[12,4],[42,5],[36,6],[48,9]], 906, 443.6, 796.8, 1],
+  'cart-120':[653, 499, 1200, [[4,3],[2,4],[2,5],[2,6],[2,9]], 60, 84.4, 121.2, 1],
+  'high-shutter':[670, 450, 1950, [[11,5]], 55, 57.0, 110, 0],
   'smart':[1355, 694, 2100, [[18,4],[20,5],[2,6]], 184, 262.5, 484.4, 0],
   'wall-rail:60':[601, 207, 604, [[1,4],[1,5],[1,6],[1,9]], 24, 16.9, 30.6, 1], 'wall-rail:120':[601, 238, 1204, [[1,3],[2,4],[1,5],[2,6],[2,9]], 46, 41.2, 66.2, 1], 'wall-rail:200':[606, 303, 2004, [[1,2],[2,3],[2,4],[2,5],[2,6],[2,9]], 56, 87.5, 111.2, 1]
 };
 const SYS_SPEC_KEY = { 'stand-1':c => c.sel.h + '-' + c.sel.base, 'deluxe':c => c.sel.wings + '-' + c.sel.front, 'partition-200':c => c.sel.n, 'wall-rail':c => c.sel.w };
 const specOf = r => r && { dims:{ w:r[0], d:r[1], h:r[2] }, info:{ cont:r[3], cells:r[4], vol:r[5], kg:r[6], nine:!!r[7] } };
 Object.keys(SYS_DRAW).forEach(k => SYS_OPTS[k].combos.forEach(c => { c.draw = 'assets/draw/sys/' + SYS_DRAW[k](c) + '.svg'; Object.assign(c, specOf(SYS_SPEC[SYS_SPEC_KEY[k] ? k + ':' + SYS_SPEC_KEY[k](c) : k]) || {}); }));
-const SYS_PDRAW = { 'smart':'assets/draw/sys/smart.svg', 'exclusive-cart':'assets/draw/sys/cart-excl.svg' };
+const SYS_PDRAW = { 'smart':'assets/draw/sys/smart.svg', 'exclusive-cart':'assets/draw/sys/cart-excl.svg', 'cart-120':'assets/draw/sys/cart2-116.svg' };
 const SYS_IMG = {}; Object.keys(SYS_GAL).forEach(k => { const g = SYS_GAL[k]; SYS_IMG[k] = g[1] || g[0]; });
 SYS.forEach(([id,en,he,rel]) => { PRODUCTS[id] = { opts:(SYS_OPTS[id] || {}).opts || null, combos:(SYS_OPTS[id] || {}).combos || null, img:SYS_IMG[id] || null, gallery:SYS_GAL[id] || null, features:SYS_FEAT[id] || [], dims:SYS_DIM[id] || null, color: id === 'smart' ? { en:'Blue', he:'כחול' } : { en:'Light grey', he:'אפור בהיר' }, id, fam:'rav-ta-systems', name:{ en, he }, pending:true, rel, basedOn: rel === 'derived' ? 'rav-ta' : null, projects: id === 'wall-rail-120' ? ['p1'] : [], draw:SYS_PDRAW[id] || null }; });
-['smart', 'exclusive-cart'].forEach(id => { const sp = specOf(SYS_SPEC[id]); PRODUCTS[id].dims = sp.dims; PRODUCTS[id].info = sp.info; });
+['smart', 'exclusive-cart', 'cart-120', 'high-shutter'].forEach(id => { const sp = specOf(SYS_SPEC[id]); PRODUCTS[id].dims = sp.dims; PRODUCTS[id].info = sp.info; });
 [['wall-rail-60','wall-rail',{ w:'60' }],['wall-rail-120','wall-rail',{ w:'120' }],['wall-rail-200','wall-rail',{ w:'200' }],['stand-low','stand-1',{ h:'116' }],['stand-high','stand-1',{ h:'180' }]].forEach(([o,n]) => { PRODUCTS[o] = { ...PRODUCTS[n], fam:null }; });
 // Picking bins: colour selector (blue / grey), each with empty / industrial / hi-tech photos (medical renders kept in assets/picking for the medical catalog)
 const PICK_CAP = {
@@ -1554,7 +1556,13 @@ PRODUCTS['bin-single'].dims = { w:318, d:478, h:101 };
 [['bin-cab', { 1:[406, 478, 1466, 12], 2:[768, 478, 1466, 24], 3:[1130, 478, 1466, 36] }], ['bin-cart', { 1:[422, 509, 850, 6], 2:[784, 509, 850, 12] }], ['bin-combo', { 2:[768, 478, 2254, 24], 3:[1130, 478, 2254, 36] }]].forEach(([id, t]) => PRODUCTS[id].combos.forEach(c => { const r = t[c.sel.cols]; if (r) { c.dims = { w:r[0], d:r[1], h:r[2] }; c.info = { bins:r[3] }; } }));
 ['bin-single', 'bin-cab', 'bin-cart', 'bin-combo'].forEach(id => { const r = PRODUCTS['rav-ta']; PRODUCTS[id].features = r.features; PRODUCTS[id].projects = r.projects || []; PRODUCTS[id].relRav = true; });
 const TRANS = new Set(["assets/bins/bin-plain.webp", "assets/bins/cab-1.webp", "assets/bins/cart-1.webp", "assets/bins/combo-2.webp", "assets/cabinet-front-5.webp", "assets/cart-2-wheels.webp", "assets/cart-exclusive.webp", "assets/deluxe/deluxe-4-open-empty.webp", "assets/lockers/locker-2-closed.webp", "assets/partition-200-x3.webp", "assets/picking/picking-1-blue-empty.webp", "assets/picking/picking-2-blue-empty.webp", "assets/picking/picking-3-blue-empty.webp", "assets/picking/picking-4-blue-empty.webp", "assets/shelving/shelf-120-200-single.webp", "assets/smart-4-empty.webp", "assets/stand-1-legs.webp", "assets/stand-4/stand4-wheels-black-empty.webp", "assets/wall-rail/wall-rail-60-empty.webp"]), onDark = src => TRANS.has(src) ? src.replace(/\.webp$/, '-t.webp') : src;
-PRODUCTS['shutter-4'] = { id:'shutter-4', fam:'shutter', name:{ en:'Shutter Cabinet, 4 Shelves', he:'ארון תריס 4 מדפים' }, pending:true, projects:[] };
+PRODUCTS['shutter-4'] = { id:'shutter-4', fam:'shutter', name:{ en:'Shutter Cabinet, 4 Shelves', he:'ארון תריס 4 מדפים' }, pending:true, projects:[], dims:{ w:900, d:450, h:1950 } };
+// Product data 10.12.2026: picking bins = catalogue outer size (mm: width = short side, depth = long side), inside size, volume, divider
+[[307, 504, 194, '415 × 271 × 190', 21.4, 1], [210, 350, 196, '265 × 172 × 191', 8.7, 1], [145, 238, 129, '195 × 127 × 127', 3.1, 0], [96, 170, 80, '134 × 80 × 77', 0.83, 0]].forEach(([w, d, h, inner, vol, div], i) => { const x = PRODUCTS['picking-' + (i + 1)]; x.dims = { w, d, h }; x.info = { inner, vol, div:!!div }; });
+// Medium-duty shelving: outer size from the 3D model per width / height / layout, shelves per bay
+const SHELF_CORNER = { 120:1990, 150:2290, 180:2590, 210:2890, 240:3190 }, SHELF_ROW2 = { 120:2650, 150:3250, 180:3850, 210:4450, 240:5050 };
+PRODUCTS['shelf-md'].combos.forEach(c => { const w = +c.sel.w, h = +c.sel.h * 10, one = w * 10 + 180; c.dims = { w:c.sel.c === 'row2' ? SHELF_ROW2[w] : one, d:c.sel.c === 'b2b' ? 1340 : c.sel.c === 'corner' ? SHELF_CORNER[w] : 640, h }; c.info = { shelves:c.sel.h === '250' ? 5 : 4 }; });
+PRODUCTS['locker'].combos.forEach(c => { c.dims = c.sel.d === '2' ? { w:309, d:457, h:1950 } : { w:900, d:457, h:1950 }; });
 const FAMILIES = [
   { id:'rav-ta', name:{ en:'Tilt Bins', he:'רב תא' }, sub:{ en:'Modular storage units with clear tilt-out bins, in six sizes, all 60 cm wide.', he:'פתרונות אחסון מודולריים לפריטים קטנים, רכיבים וחלקי חילוף. תאים שקופים, מגוון גדלים ואפשרויות התקנה המאפשרים לשמור על סביבת עבודה מסודרת ונגישה.' }, media:'TILT BINS FAMILY PHOTO' },
   { id:'rav-ta-systems', name:{ en:'Tilt Bin Cabinets & Stands', he:'ארונות ומעמדי רב תא' }, sub:{ en:'Systems listed in the product sheet. SKUs, dimensions and photos are still missing.', he:'מערכות מטבלת המוצרים. מק״טים, מידות ותמונות חסרים.' }, media:'CABINETS & STANDS PHOTO' },
@@ -2038,7 +2046,7 @@ class Component extends DCLogic {
       prod.share = () => this.setState({ shareOpen:true, shareCopy:'' });
       prod.shareLabel = L.sharePage;
       prod.hasSpecs = !!cur;
-      if (!cur && p.dims) { prod.hasSpecs = true; const dm = p.dims, rr = []; const row = (label, mm, ic) => { const f = this.len(mm / 10); return { label, value:f.v, alt:f.alt, ic }; };
+      if (!cur && (p.dims || (cmb && cmb.dims))) { prod.hasSpecs = true; const dm = { ...(p.dims || {}), ...((cmb && cmb.dims) || {}) }, rr = []; const row = (label, mm, ic) => { const f = this.len(mm / 10); return { label, value:f.v, alt:f.alt, ic }; };
         if (dm.w) rr.push(row(L.width, dm.w, 'assets/ic-width.svg')); if (dm.h) rr.push(row(L.height, dm.h, 'assets/ic-height.svg')); if (dm.d) rr.push(row(L.depth, dm.d, 'assets/ic-depth.svg'));
         prod.specGroups = [{ title:L.wholeUnit, sub:this.tr(p.name), icon:'', iw:'0px', ih:'0px', icS:'assets/ic-measurements.svg', rows:rr }]; }
       if (cur) {
@@ -2069,14 +2077,18 @@ class Component extends DCLogic {
       const dSrc = (cmb && cmb.draw) || p.draw;
       if (!cur && dSrc) { const dm = { ...(p.dims || {}), ...((cmb && cmb.dims) || {}) }; prod.drawDims = dm; prod.diagram = dSrc; prod.diagramAlt = (lang === 'he' ? 'שרטוט מידות של ' : 'Dimension drawing of ') + this.tr(p.name); prod.diagrams = [{ src:dSrc, alt:prod.diagramAlt }]; prod.hasSpecs = true;
         prod.specGroups = [{ title:L.wholeUnit, sub:this.tr(p.name), icon:'', iw:'0px', ih:'0px', icS:'assets/ic-measurements.svg', rows:[[L.width, 'assets/ic-width.svg', 'w'], [L.height, 'assets/ic-height.svg', 'h'], [L.depth, 'assets/ic-depth.svg', 'd']].map(([label, ic, k]) => { const f = dm[k] ? this.len(dm[k] / 10) : null; return { label, value:f ? f.v : '—', alt:f ? f.alt : '', ic, k }; }) }];
-        const inf = (cmb && cmb.info) || p.info, he7 = lang === 'he', imp = this.unit === 'imperial';
+}
+      const inf = !cur && prod.specGroups ? (cmb && cmb.info) || p.info : null, he7 = lang === 'he', imp = this.unit === 'imperial';
         if (inf) { const rr = [];
           if (inf.cont) rr.push({ label:he7 ? 'סטים לפי גודל' : 'Sets by size', value:inf.cont.map(([n, m]) => (he7 ? 'רב תא ' : 'Tilt Bin ') + m + ': ' + n).join(' · '), alt:'', ic:'' });
           if (inf.cells) rr.push({ label:he7 ? 'תאים' : 'Bins', value:String(inf.cells), alt:'', ic:'' });
           if (inf.bins) rr.push({ label:he7 ? 'ארגזים' : 'Bins', value:String(inf.bins), alt:'', ic:'' });
+          if (inf.inner) rr.push({ label:he7 ? 'מידות פנים (מ״מ)' : 'Inside (mm)', value:'\u2066' + inf.inner + '\u2069', alt:'', ic:'' });
+          if (inf.shelves) rr.push({ label:he7 ? 'מדפים לשדה' : 'Shelves per bay', value:String(inf.shelves), alt:'', ic:'' });
+          if (inf.div != null) rr.push({ label:he7 ? 'מחיצה' : 'Divider', value:inf.div ? (he7 ? 'כן' : 'Yes') : (he7 ? 'לא' : 'No'), alt:'', ic:'' });
           if (inf.vol) rr.push({ label:he7 ? 'נפח כולל' : 'Total volume', value:imp ? this.num(inf.vol / 3.78541, 1) + ' gal' : this.num(inf.vol) + (he7 ? ' ל׳' : ' L'), alt:imp ? this.num(inf.vol) + (he7 ? ' ל׳' : ' L') : '', ic:'assets/ic-capacity.svg' });
           if (inf.kg) { const f = this.load(inf.kg); rr.push({ label:he7 ? 'עומס מרבי כולל' : 'Total max. load', value:f.v + (inf.nine ? (he7 ? ' + רב תא 9 ללא הגבלה' : ' + Tilt Bin 9 unlimited') : ''), alt:f.alt, ic:'assets/ic-load.svg' }); }
-          prod.specGroups.push({ title:he7 ? 'תכולה' : 'Contents', sub:'', icon:'', iw:'0px', ih:'0px', icS:'', rows:rr }); } }
+          if (rr.length) prod.specGroups.push({ title:he7 ? (inf.cont || inf.cells || inf.bins ? 'תכולה' : 'נתונים נוספים') : (inf.cont || inf.cells || inf.bins ? 'Contents' : 'More data'), sub:'', icon:'', iw:'0px', ih:'0px', icS:'', rows:rr }); } 
       prod.projects = this.vis('projects') ? (p.projects || []).map(id => ({ title:'Sample project — Picking wall', go:go({ page:'project', id }) })) : [];
       prod.hasProjects = prod.projects.length > 0;
       const notes = [];
