@@ -761,7 +761,7 @@ button{cursor:pointer}
 
     <sc-if value="{{ pProduct }}" hint-placeholder-val="{{ false }}">
       <section data-screen-label="Product" style="max-width:var(--maxw);margin:0 auto;padding:24px var(--m) 0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--g);row-gap:32px">
-        <div data-pimg="{{ deskProd }}" data-imgout="{{ imgOut }}" data-wide="{{ prod.wideImg }}" style="--pImgH:{{ pImgH }};--optIn:{{ pOptIn }};grid-column:var(--spA);grid-row:var(--heroRow);position:relative;display:flex;flex-direction:column;gap:12px;min-width:0">
+        <div data-pimg="{{ deskProd }}" data-imgout="{{ imgOut }}" data-wide="{{ prod.wideImg }}" style="--pImgH:{{ pImgH }};--optIn:{{ pOptIn }};--optExt:{{ pOptExt }};grid-column:var(--spA);grid-row:var(--heroRow);position:relative;display:flex;flex-direction:column;gap:12px;min-width:0">
           <sc-if value="{{ pTabDiag }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:2% 3% 2% 1%;animation:famFade 360ms ease both">{{ pDrawEl }}</div></sc-if>
           
           <sc-if value="{{ pFeatOv }}" hint-placeholder-val="{{ false }}"><div data-featov="1" aria-hidden="true" style="position:absolute;top:0;z-index:3;aspect-ratio:1/1;border-radius:var(--r);overflow:hidden;pointer-events:none"><sc-for list="{{ pFeatLayers }}" as="fl" hint-placeholder-count="0"><div style="position:absolute;inset:0;background:{{ fl.bg }} url({{ fl.src }});opacity:{{ fl.op }};transition:opacity 1000ms ease"></div></sc-for></div></sc-if>
@@ -824,8 +824,8 @@ button{cursor:pointer}
                   <span style="grid-column:3 / span 2;font:600 15px var(--font);color:var(--ink);white-space:nowrap">{{ tt.tLabel }}</span>
                   <button role="switch" aria-checked="{{ tt.tOn }}" aria-label="{{ tt.tLabel }}" onClick="{{ tt.tGo }}" style="grid-column:5;justify-self:start;position:relative;width:42px;height:24px;border:0;border-radius:999px;background:{{ tt.tBg }};padding:0;cursor:pointer;transition:background 220ms ease"><span aria-hidden="true" style="position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25);transform:translateX({{ tt.tKnobX }});transition:transform 220ms cubic-bezier(.2,.8,.2,1)"></span></button>
                 </div></sc-for></div></sc-if>
-                <sc-if value="{{ og.notToggle }}" hint-placeholder-val="{{ true }}"><div role="radiogroup" aria-label="{{ og.label }}" style="display:flex;align-items:center;gap:6px 16px;width:calc(100% - var(--optIn) + var(--m) - 8px);align-self:flex-start;flex-wrap:wrap;margin-inline-start:var(--optIn)">
-                    <span style="flex:0 0 110px;width:110px;font:500 13px var(--font);color:var(--muted)">{{ og.label }}</span><div style="flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px">
+                <sc-if value="{{ og.notToggle }}" hint-placeholder-val="{{ true }}"><div role="radiogroup" aria-label="{{ og.label }}" style="display:flex;align-items:center;gap:6px 16px;width:calc(100% - var(--optIn) + var(--optExt));align-self:flex-start;flex-wrap:wrap;margin-inline-start:var(--optIn)">
+                    <span style="flex:0 0 110px;width:110px;align-self:flex-start;line-height:24px;padding-top:6px;font:500 13px var(--font);color:var(--muted)">{{ og.label }}</span><div style="flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px">
                     <sc-for list="{{ og.vals }}" as="ov" hint-placeholder-count="3">
                       <button role="radio" aria-checked="{{ ov.on }}" onClick="{{ ov.go }}" onMouseEnter="{{ ov.enter }}" onMouseLeave="{{ ov.leave }}" style="display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;padding:4px 0;font:600 13px var(--font);color:{{ ov.fg }};cursor:pointer;opacity:{{ ov.op }};transition:color 160ms" style-hover="color:var(--accent)"><span aria-hidden="true" style="position:relative;flex:0 0 18px;width:18px;height:18px;box-sizing:border-box;border-radius:50%;border:2px solid {{ ov.ring }};background:{{ ov.dot }};box-shadow:inset 0 0 0 3px #FFFFFF;transition:background 160ms, border-color 160ms"><sc-if value="{{ ov.call }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:-8px;pointer-events:none;opacity:0;animation:famFade 300ms ease 2s both"><span data-drwring="1" style="position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent)"></span></span></sc-if></span>{{ ov.label }}</button>
                     </sc-for></div>
@@ -1357,7 +1357,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v137';
+const APP_VER = 'v138';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -2333,7 +2333,7 @@ class Component extends DCLogic {
       pDrw: prod && prod.drw ? prod.drw : null, pDrwZoom: !!(prod && prod.drw && prod.drw.zoom), pDrwHot: !!(prod && prod.drw && !prod.drw.zoom) && !(s.pTab === 'specs' && prod.hasSpecs),
       shareAnchored: !!(s.shareOpen && s.shareRect && dev.cols === 12 && R.page === 'product'),
       deskProd: dev.cols === 12, notDeskProd: dev.cols !== 12, imgOut: !!s.imgOut,
-      ...(() => { if (R.page !== 'product' || dev.cols !== 12 || !prod) return { pOptsUnder:[], pOptIn:'0px', pColor:null, pOptPrev:'', pImgH:'auto', pCapText:prod ? prod.capText : '', pTabH1:'', pTabSub:true, pTabsOn:false, pTabAbout:true, pTabOther:false, pt:{}, pTabs:[], pTabRel:[], pTabDiag:false, pTabPhoto:true, pTabDiagSrc:'', pTabLabel:'' };
+      ...(() => { if (R.page !== 'product' || dev.cols !== 12 || !prod) return { pOptsUnder:[], pOptIn:'0px', pOptExt:'0px', pColor:null, pOptPrev:'', pImgH:'auto', pCapText:prod ? prod.capText : '', pTabH1:'', pTabSub:true, pTabsOn:false, pTabAbout:true, pTabOther:false, pt:{}, pTabs:[], pTabRel:[], pTabDiag:false, pTabPhoto:true, pTabDiagSrc:'', pTabLabel:'' };
         const he_ = lang === 'he', defs = [{ k:'about', label:he_ ? 'על המוצר' : 'About' }];
         if (prod.hasSpecs && (prod.specGroups || []).length) defs.push({ k:'specs', label:L.specs });
         if ((prod.table || []).length > 1) defs.push({ k:'sizes', label:L.allSizes });
@@ -2356,9 +2356,9 @@ class Component extends DCLogic {
         const underG = optsAll.filter(o => o.isToggle || o.k !== 'color').map(o => o.isToggle ? o : { ...o, vals:o.vals.map(v => mkV(o, v)) });
         // options start 2 columns in from the image edge; groups with many values start 1 column or at the edge so each row fits on one line
         const vw = typeof window !== 'undefined' ? window.innerWidth : 1440, colW = (vw - 2 * dev.m - 11 * dev.g) / 12, rowW = o => (o.vals || []).reduce((t, v) => t + String(v.label || '').length * 9.5 + 40, 0) + Math.max(0, (o.vals || []).length - 1) * 16;
-        const needW = Math.max(0, ...underG.filter(o => !o.isToggle).map(rowW)), optShift = [2, 1, 0].find(k => 5 * colW + 4 * dev.g - k * (colW + dev.g) - 126 + dev.m - 8 >= needW) ?? 0;
+        const needW = Math.max(0, ...underG.filter(o => !o.isToggle).map(rowW)), optExt = Math.round(vw > 1500 ? colW + dev.g : dev.m - 8), optShift = [2, 1, 0].find(k => 5 * colW + 4 * dev.g - k * (colW + dev.g) - 126 + optExt >= needW) ?? 0;
         const nTog = underG.reduce((n, o) => n + (o.isToggle ? (o.tlist || []).length : (o.vals || []).length > 4 ? 2 : 1), 0);
-        return { pOptsUnder:underG, pOptIn:'calc(' + optShift * 20 + '% + var(--g) * ' + (optShift * .2).toFixed(1) + ')', pColor:colorG ? { label:colorG.label, vals:colorG.vals.map(v => mkV(colorG, v)) } : null, pOptPrev:optPrev || '', pImgH:nTog ? `calc(100dvh - 200px - ${nTog * 40 + 28}px)` : 'calc(100dvh - 200px)', pCapText:capTxt, pTabH1:rel ? cur.label : prod.title, pTabSub:!rel, pTabsOn:defs.length > 1, pTabAbout:ck === 'about', pTabOther:ck !== 'about', pTabLabel:cur.label,
+        return { pOptsUnder:underG, pOptIn:'calc(' + optShift * 20 + '% + var(--g) * ' + (optShift * .2).toFixed(1) + ')', pOptExt:optExt + 'px', pColor:colorG ? { label:colorG.label, vals:colorG.vals.map(v => mkV(colorG, v)) } : null, pOptPrev:optPrev || '', pImgH:nTog ? `calc(100dvh - 200px - ${nTog * 40 + 28}px)` : 'calc(100dvh - 200px)', pCapText:capTxt, pTabH1:rel ? cur.label : prod.title, pTabSub:!rel, pTabsOn:defs.length > 1, pTabAbout:ck === 'about', pTabOther:ck !== 'about', pTabLabel:cur.label,
           pt:{ specs:ck === 'specs', sizes:ck === 'sizes', feats:ck === 'feats', rel, proj:ck === 'proj', conf:ck === 'conf', close:ck === 'close', acc:ck === 'acc' },
           pConfs:ck === 'conf' ? (() => { const curSel = JSON.stringify((this.comboOf(PRODUCTS[R.id]) || {}).sel); return prod.confs.map(q => { const on = JSON.stringify(q.c.sel) === curSel, f = mm => mm ? this.fmt(mm / 10) : '—'; return { name:q.name, w:f(q.d.w), h:f(q.d.h), d:f(q.d.d), fg:on ? 'var(--accent)' : '#FFFFFF', fw:on ? 700 : 500, go:() => { const p0 = PRODUCTS[R.id]; Object.keys(q.c.sel).forEach(k => {}); this.setState({ osel:{ id:p0.id, sel:q.c.sel } }); this.go({ page:'product', id:p0.id, v:p0.opts.map(o => q.c.sel[o.k]).join('-') }); } }; }); })() : [],
           pPhText:ck === 'close' ? (he_ ? 'הגדלות ותקריבים של המוצר יתווספו בהמשך.' : 'Product close-ups will be added later.') : (he_ ? 'אביזרים תואמים יתווספו בהמשך.' : 'Compatible accessories will be added later.'),
