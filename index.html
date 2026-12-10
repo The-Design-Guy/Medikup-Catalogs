@@ -92,6 +92,7 @@ button{cursor:pointer}
 [data-ppanel="true"] div[role="radiogroup"] > button:nth-of-type(n+4){margin-top:-20px}
 [data-ppanel="true"] div[role="radiogroup"] > button:nth-of-type(n+4) > span:last-child{margin-top:-10px}
 [data-ppanel="true"] button[role="radio"] > span:first-child > span{width:80%!important;height:100%!important;aspect-ratio:auto!important}
+[data-ppanel="true"] [data-famsizes] button[role="radio"] > span:first-child > span{transform:scale(1.5);transform-origin:50% 100%}
 [data-ppanel="true"] button[role="radio"][aria-checked="true"] span{color:var(--accent)!important}
 [data-ppanel="true"] button[role="radio"] span{color:#FFFFFF!important;transition:color 200ms ease}
 [data-ppanel="true"] button[role="radio"]:hover span{color:var(--accent)!important}
@@ -633,7 +634,7 @@ button{cursor:pointer}
           <h1 style="margin:0;font:var(--wh1) calc(var(--h1) * .78)/1.05 var(--font);letter-spacing:-.02em">{{ fr.title }}</h1>
           <sc-if value="{{ fr.tSizes }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:18px;animation:famFade 360ms ease both">
             <p style="margin:0;font:400 var(--body)/1.55 var(--font)">{{ fam.sub }}</p>
-            <div role="radiogroup" aria-label="{{ fr.title }}" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px">
+            <div data-famsizes="1" role="radiogroup" aria-label="{{ fr.title }}" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px">
               <sc-for list="{{ fr.sizes }}" as="z" hint-placeholder-count="6"><button role="radio" aria-checked="{{ z.on }}" onClick="{{ z.go }}" onMouseEnter="{{ z.enter }}" onMouseLeave="{{ z.leave }}" style="display:flex;flex-direction:column;align-items:center;cursor:pointer"><span style="width:100%;display:flex;align-items:flex-end;justify-content:center"><span style="display:block;background:center bottom / contain no-repeat url({{ z.img }})"></span></span><span style="font:600 13px var(--font)">{{ z.name }}</span></button></sc-for>
             </div>
           </div></sc-if>
@@ -1376,7 +1377,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v151';
+const APP_VER = 'v152';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
