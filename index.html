@@ -1317,7 +1317,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v093';
+const APP_VER = 'v094';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1951,7 +1951,7 @@ class Component extends DCLogic {
       else prod.slides = (prod.slides || []).map(sl => ({ ...sl, layers:[{ src:sl.src, op:1, fd:700 }] }));
       prod.cap = gsl.overridden ? '' : cur && cur.galKeys ? this.tr(cur.name) + ' – ' + (useBar ? (lang === 'he' ? 'עם מוט אבטחה' : 'with security bar') + (gi > 0 ? ', ' : '') : '') + (useBar && gi === 0 ? '' : this.tr(GAL_CAP[cur.galKeys[gi]])) : p.galKeys && p.galKeys[gi] ? this.tr(p.name) + ' – ' + this.tr(p.galCap[p.galKeys[gi]]) : ''; prod.hasCap = !!prod.cap;
       prod.hasCap = !!prod.cap; prod.capPanel = prod.hasCap && dev.cols === 12; prod.capBelow = prod.hasCap && dev.cols !== 12; prod.capText = (lang === 'he' ? 'בתמונה: ' : 'Pictured: ') + (prod.cap || '');
-      { const hot = cmb && cmb.hot && pgal && pgal.length > 1 && dev.cols === 12 && !gsl.overridden; const op = hot && s.drw === gid; const zm = cmb.zm || [1.6, cmb.hot[0] + 17, cmb.hot[1] - 3], Z = zm[0], cx = zm[1] / 100, cy = zm[2] / 100, cl = v => Math.max(0, Math.min(100, v)); prod.drw = hot ? { x:cmb.hot[0] + '%', y:cmb.hot[1] + '%', open:pgal[1].replace('-open.webp', '-open-t.webp'), op:op ? 1 : 0, zoom:op, iw:Z * 100 + '%', ix:'calc(50% - ' + (cx * Z * 100).toFixed(1) + '%)', iy:'-' + (cy * 100).toFixed(1) + '%', bs:Z * 100 + '% auto', bp:cl((cx * Z - .5) / (Z - 1) * 100) + '% ' + cl((cy * 1.25 * Z - .3125) / (1.25 * Z - .625) * 100) + '%', title:lang === 'he' ? 'מגירה פתוחה – מבט מקרוב' : 'Open drawer – close-up', label:lang === 'he' ? (op ? 'סגור' : 'הצג מגירה פתוחה') : (op ? 'Close' : 'Show open drawer'), go:() => this.setState({ drw:this.state.drw === gid ? null : gid }), dot:op ? 'var(--ink)' : 'var(--accent)' } : null; if (hot) { galMode = false; } }
+      { const hot = cmb && cmb.hot && pgal && pgal.length > 1 && dev.cols === 12 && !gsl.overridden; const op = hot && s.drw === gid; const zm = cmb.zm || [1.6, cmb.hot[0] + 17, cmb.hot[1] - 3], Z = zm[0] * .8, cx = zm[1] / 100, cy = zm[2] / 100, cl = v => Math.max(0, Math.min(100, v)); prod.drw = hot ? { x:cmb.hot[0] + '%', y:cmb.hot[1] + '%', open:pgal[1].replace('-open.webp', '-open-t.webp'), op:op ? 1 : 0, zoom:op, iw:Z * 100 + '%', ix:'calc(50% - ' + (cx * Z * 100).toFixed(1) + '%)', iy:'-' + (cy * 100).toFixed(1) + '%', bs:Z * 100 + '% auto', bp:cl((cx * Z - .5) / (Z - 1) * 100) + '% ' + cl((cy * 1.25 * Z - .3125) / (1.25 * Z - .625) * 100) + '%', title:lang === 'he' ? 'מגירה פתוחה – מבט מקרוב' : 'Open drawer – close-up', label:lang === 'he' ? (op ? 'סגור' : 'הצג מגירה פתוחה') : (op ? 'Close' : 'Show open drawer'), go:() => this.setState({ drw:this.state.drw === gid ? null : gid }), dot:op ? 'var(--ink)' : 'var(--accent)' } : null; if (hot) { galMode = false; } }
       prod.galMode = galMode; prod.gi = gi; prod.gid = gid; prod.galN = galMode ? pgal.length : 0; prod.singleNav = galMode && !(cur && cur.gal);
       this._pc = fadeMode ? { mode:'fade', gid, n:1, idx:0 } : cur && cur.gal && pgal ? { mode:'gal', gid, n:pgal.length, idx:gi } : { mode:'var', gid, n:vs.length, idx:Math.max(0, vs.indexOf(cur)) };
       prod.hasPhoto = !!cur; prod.noPhoto = !cur && !pgal && !p.img; prod.singleAr = vs.length ? '5/4' : '4/5';
