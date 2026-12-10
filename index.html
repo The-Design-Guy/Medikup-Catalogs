@@ -45,7 +45,7 @@ button{cursor:pointer}
 @keyframes tapHand{0%,100%{transform:none}40%{transform:scale(.86)}55%{transform:none}}
 @keyframes tapRip{0%,38%{opacity:0;transform:scale(.3)}42%{opacity:.95}100%{opacity:0;transform:scale(1.5)}}
 [data-drw]:hover [data-target]{animation-duration:.9s}
-[data-plus]{position:relative;display:block;width:34px;height:34px;background:center / contain no-repeat url(assets/icon-plus.svg?v=2);filter:drop-shadow(0 1px 3px rgba(0,0,0,.45));transition:transform 200ms}
+[data-plus]{position:relative;display:block;width:34px;height:34px;background:center / contain no-repeat url(assets/icon-plus.svg?v=3);filter:drop-shadow(0 1px 3px rgba(0,0,0,.45));transition:transform 200ms}
 [data-plus]::before,[data-plus]::after{content:'';position:absolute;inset:1px;border:2px solid var(--accent);border-radius:50%;opacity:0;animation:xPulse 1.6s ease-in infinite;pointer-events:none}
 [data-plus]::after{animation-delay:.8s}
 @keyframes plusP{50%{transform:scale(1.12)}}
@@ -1358,7 +1358,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v134';
+const APP_VER = 'v135';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
