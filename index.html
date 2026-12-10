@@ -750,7 +750,8 @@ button{cursor:pointer}
     <sc-if value="{{ pProduct }}" hint-placeholder-val="{{ false }}">
       <section data-screen-label="Product" style="max-width:var(--maxw);margin:0 auto;padding:24px var(--m) 0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--g);row-gap:32px">
         <div data-pimg="{{ deskProd }}" data-wide="{{ prod.wideImg }}" style="--pImgH:{{ pImgH }};--optIn:0px;grid-column:var(--spA);grid-row:var(--heroRow);position:relative;display:flex;flex-direction:column;gap:12px;min-width:0">
-          <sc-if value="{{ pTabDiag }}" hint-placeholder-val="{{ false }}"><div style="padding:8% 10%;animation:famFade 360ms ease both"><div dir="ltr" style="position:relative;aspect-ratio:418/380;width:100%"><div role="img" aria-label="{{ prod.title }}" style="position:absolute;left:2.392%;top:0;width:95.268%;height:92.632%;background:center / contain no-repeat url({{ pTabDiagSrc }})"></div>{{ pDimSvg }}</div></div></sc-if>
+          <sc-if value="{{ pTabDiagPlain }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="{{ prod.diagramAlt }}" style="position:absolute;inset:4% 6%;background:center / contain no-repeat url({{ pTabDiagSrc }});animation:famFade 360ms ease both"></div></sc-if>
+          <sc-if value="{{ pTabDiagRav }}" hint-placeholder-val="{{ false }}"><div style="padding:8% 10%;animation:famFade 360ms ease both"><div dir="ltr" style="position:relative;aspect-ratio:418/380;width:100%"><div role="img" aria-label="{{ prod.title }}" style="position:absolute;left:2.392%;top:0;width:95.268%;height:92.632%;background:center / contain no-repeat url({{ pTabDiagSrc }})"></div>{{ pDimSvg }}</div></div></sc-if>
           <sc-if value="{{ pFeatOv }}" hint-placeholder-val="{{ false }}"><div data-featov="1" aria-hidden="true" style="position:absolute;top:0;z-index:3;aspect-ratio:1/1;border-radius:var(--r);overflow:hidden;pointer-events:none"><sc-for list="{{ pFeatLayers }}" as="fl" hint-placeholder-count="0"><div style="position:absolute;inset:0;background:{{ fl.bg }} url({{ fl.src }});opacity:{{ fl.op }};transition:opacity 1000ms ease"></div></sc-for></div></sc-if>
           <sc-if value="{{ pDrw }}" hint-placeholder-val="{{ false }}"><div data-featov="1" style="position:absolute;top:0;z-index:3;display:flex;align-items:center;justify-content:center;pointer-events:none"><div style="position:relative;height:100%;max-width:100%;aspect-ratio:1120/1400">
             <sc-if value="{{ pDrwHot }}" hint-placeholder-val="{{ true }}"><button data-drw="1" onClick="{{ pDrw.go }}" aria-label="{{ pDrw.label }}" title="{{ pDrw.label }}" style="animation:famFade 400ms ease {{ pDrw.d1 }} both;position:absolute;left:{{ pDrw.x }};top:{{ pDrw.y }};width:44px;height:44px;margin:-22px 0 0 -22px;border:0;border-radius:50%;background:transparent;padding:0;cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center"><sc-if value="{{ pDrw.first }}" hint-placeholder-val="{{ true }}"><span data-target="1"></span></sc-if><sc-if value="{{ pDrw.again }}" hint-placeholder-val="{{ false }}"><span data-plus="1"></span></sc-if></button></sc-if>
@@ -1338,7 +1339,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v106';
+const APP_VER = 'v108';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1504,11 +1505,12 @@ PRODUCTS['bin-single'] = { id:'bin-single', fam:'sima-bins', name:{ en:'Compartm
     { k:'lbl', label:{ en:'Label', he:'תווית' }, vals:[['0', 'No label', 'ללא תווית'], ['blank', 'Blank label', 'תווית ריקה'], ['code', 'Barcode label', 'תווית ברקוד'], ['txt', 'Contents label', 'תווית תכולה']].map(([v, en, he]) => ({ v, label:{ en, he } })) }],
   combos:[[{ color:'blue', div:'0', lbl:'0' }, 'plain'], [{ color:'grey', div:'0', lbl:'0' }, 'grey'], [{ color:'blue', div:'long', lbl:'0' }, 'div-long'], [{ color:'blue', div:'1', lbl:'0' }, 'div-1'], [{ color:'blue', div:'2', lbl:'0' }, 'div-2'], [{ color:'blue', div:'3', lbl:'0' }, 'div-3'], [{ color:'blue', div:'0', lbl:'blank' }, 'label'], [{ color:'blue', div:'0', lbl:'code' }, 'barcode'], [{ color:'blue', div:'0', lbl:'txt' }, 'contents']].map(([sel, f]) => ({ sel, gal:['assets/bins/bin-' + f + '.webp'] })) };
 PRODUCTS['bin-cab'] = { id:'bin-cab', fam:'sima-bins', name:{ en:'Compartment Bin Cabinet', he:'ארון ארגזי תאים' }, pending:true, projects:[], features:[], img:'assets/bins/cab-2.webp',
-  opts:[{ ...BINC, vals:[1, 2, 3].map(BCOL) }], combos:[1, 2, 3].map(n => ({ sel:{ cols:String(n) }, gal:['assets/bins/cab-' + n + '.webp', 'assets/bins/cab-' + n + '-open.webp'], div:{ img:'assets/bins/cab-' + n + '-div-t.webp', ...[{ zm:[2.25, 62, 60], t:[62, 58.5] }, { zm:[2.37, 72, 63.3], t:[69.4, 61.1] }, { zm:[2.74, 78, 57.3], t:[75.8, 57.2] }][n - 1] }, hot:[[52, 62], [63, 60], [69, 57]][n - 1], zm:[[2.25, 62, 60], [2.43, 72.5, 62], [2.8, 80, 58.5]][n - 1] })) };
+  opts:[{ ...BINC, vals:[1, 2, 3].map(BCOL) }], combos:[1, 2, 3].map(n => ({ sel:{ cols:String(n) }, gal:['assets/bins/cab-' + n + '.webp', 'assets/bins/cab-' + n + '-open.webp'], div:{ img:'assets/bins/cab-' + n + '-div-t.webp', ...[{ zm:[2.25, 62, 60], t:[62, 58.5] }, { zm:[2.37, 72, 63.3], t:[69.4, 61.1] }, { zm:[2.74, 78, 57.3], t:[75.8, 57.2] }][n - 1] }, draw:n === 1 ? 'assets/bins/draw-cab-1.svg' : null, hot:[[52, 62], [63, 60], [69, 57]][n - 1], zm:[[2.25, 62, 60], [2.43, 72.5, 62], [2.8, 80, 58.5]][n - 1] })) };
 PRODUCTS['bin-cart'] = { id:'bin-cart', fam:'sima-bins', name:{ en:'Compartment Bin Cart', he:'עגלת ארגזי תאים' }, pending:true, projects:[], features:[], img:'assets/bins/cart-2.webp',
   opts:[{ ...BINC, vals:[1, 2].map(BCOL) }], combos:[1, 2].map(n => ({ sel:{ cols:String(n) }, gal:['assets/bins/cart-' + n + '.webp', 'assets/bins/cart-' + n + '-open.webp'], hot:[[50, 52], [62, 50]][n - 1], zm:[[1.6, 67, 49], [2.15, 75, 48.5]][n - 1] })) };
 PRODUCTS['bin-combo'] = { id:'bin-combo', fam:'sima-bins', name:{ en:'Bin Cabinet with Shelves', he:'ארון משולב ארגזי תאים ומדפים' }, pending:true, projects:[], features:[], img:'assets/bins/combo-3.webp',
   opts:[{ ...BINC, vals:[2, 3].map(BCOL) }], combos:[2, 3].map(n => ({ sel:{ cols:String(n) }, gal:['assets/bins/combo-' + n + '.webp'] })) };
+['bin-single', 'bin-cab', 'bin-cart', 'bin-combo'].forEach(id => { const r = PRODUCTS['rav-ta']; PRODUCTS[id].features = r.features; PRODUCTS[id].projects = r.projects || []; PRODUCTS[id].relRav = true; });
 PRODUCTS['shutter-4'] = { id:'shutter-4', fam:'shutter', name:{ en:'Shutter Cabinet, 4 Shelves', he:'ארון תריס 4 מדפים' }, pending:true, projects:[] };
 const FAMILIES = [
   { id:'rav-ta', name:{ en:'Tilt Bins', he:'רב תא' }, sub:{ en:'Modular storage units with clear tilt-out bins, in six sizes, all 60 cm wide.', he:'פתרונות אחסון מודולריים לפריטים קטנים, רכיבים וחלקי חילוף. תאים שקופים, מגוון גדלים ואפשרויות התקנה המאפשרים לשמור על סביבת עבודה מסודרת ונגישה.' }, media:'TILT BINS FAMILY PHOTO' },
@@ -2010,7 +2012,7 @@ class Component extends DCLogic {
       prod.hasFiles = prod.files.length > 0;
       prod.hasBasedOn = !!p.basedOn;
       if (p.basedOn) prod.basedOn = { name:this.tr(PRODUCTS[p.basedOn].name), go:go({ page:'product', id:p.basedOn }) };
-      if (p.id === 'rav-ta') {
+      if (p.id === 'rav-ta' || p.relRav) {
         const relCard = (x, rel) => { const sl = this.slot('product-card:' + x.id, 'card', cardGalOf(x), 'כרטיס: ' + this.tr(x.name)); return { sl, layers:sl.layers, name:this.tr(x.name), rel, hasRel:!!rel, img:sl.imgs[0] || '', hasImg:sl.has, noImg:sl.none, go:go({ page:'product', id:x.id }) }; };
         const sys = Object.values(PRODUCTS).filter(x => x.fam === 'rav-ta-systems');
         prod.relGroups = [
@@ -2018,6 +2020,8 @@ class Component extends DCLogic {
           { title:L.builtOn, note:L.relNote, items:sys.filter(x => x.rel === 'derived').map(x => relCard(x, lang === 'he' ? 'מבוסס רב תא' : 'Built on Tilt Bins')) }
         ];
       }
+      if (!cur && cmb && cmb.draw) { prod.diagram = cmb.draw; prod.diagramAlt = (lang === 'he' ? 'שרטוט מידות של ' : 'Dimension drawing of ') + this.tr(p.name); prod.diagrams = [{ src:cmb.draw, alt:prod.diagramAlt }]; prod.hasSpecs = true;
+        prod.specGroups = [{ title:L.wholeUnit, sub:this.tr(p.name), icon:'', iw:'0px', ih:'0px', icS:'assets/ic-measurements.svg', rows:[[L.width, 'assets/ic-width.svg'], [L.height, 'assets/ic-height.svg'], [L.depth, 'assets/ic-depth.svg']].map(([label, ic]) => ({ label, value:'—', alt:'', ic })) }]; }
       prod.projects = this.vis('projects') ? (p.projects || []).map(id => ({ title:'Sample project — Picking wall', go:go({ page:'project', id }) })) : [];
       prod.hasProjects = prod.projects.length > 0;
       const notes = [];
@@ -2141,7 +2145,7 @@ class Component extends DCLogic {
       // site
       goHome: go({ page:'home' }), goIndustrial: go({ page:'industrial' }), goProject: go({ page:'project', id:'p1' }), goRavProduct: go({ page:'product', id:'rav-ta', v:'2040' }),
       backdropBg: indMenu && !isTouch ? 'rgba(0,0,0,0.55)' : 'rgba(0,0,0,0.35)', drawerLogo: indMenu && !isTouch ? 'assets/medikup-logo-on-dark.svg?v=2' : 'assets/medikup-logo-bold-light.svg',
-      pDrw: prod && prod.drw ? prod.drw : null, pDrwZoom: !!(prod && prod.drw && prod.drw.zoom), pDrwHot: !!(prod && prod.drw && !prod.drw.zoom),
+      pDrw: prod && prod.drw ? prod.drw : null, pDrwZoom: !!(prod && prod.drw && prod.drw.zoom), pDrwHot: !!(prod && prod.drw && !prod.drw.zoom) && !(s.pTab === 'specs' && prod.hasSpecs),
       shareAnchored: !!(s.shareOpen && s.shareRect && dev.cols === 12 && R.page === 'product'),
       deskProd: dev.cols === 12, notDeskProd: dev.cols !== 12,
       ...(() => { if (R.page !== 'product' || dev.cols !== 12 || !prod) return { pOptsUnder:[], pColor:null, pOptPrev:'', pImgH:'auto', pCapText:prod ? prod.capText : '', pTabH1:'', pTabSub:true, pTabsOn:false, pTabAbout:true, pTabOther:false, pt:{}, pTabs:[], pTabRel:[], pTabDiag:false, pTabPhoto:true, pTabDiagSrc:'', pTabLabel:'' };
@@ -2166,7 +2170,7 @@ class Component extends DCLogic {
         return { pOptsUnder:underG, pColor:colorG ? { label:colorG.label, vals:colorG.vals.map(v => mkV(colorG, v)) } : null, pOptPrev:optPrev || '', pImgH:nTog ? `calc(100dvh - 200px - ${nTog * 40 + 28}px)` : 'calc(100dvh - 200px)', pCapText:capTxt, pTabH1:rel ? cur.label : prod.title, pTabSub:!rel, pTabsOn:defs.length > 1, pTabAbout:ck === 'about', pTabOther:ck !== 'about', pTabLabel:cur.label,
           pt:{ specs:ck === 'specs', sizes:ck === 'sizes', feats:ck === 'feats', rel, proj:ck === 'proj' },
           pTabRel:rel ? (cur.rel.items || []).map((q, i) => ({ name:q.name, go:q.go, img:(q.layers && q.layers[0] && q.layers[0].src) || '', fg:s.relHov === i ? 'var(--accent)' : '#FFFFFF', enter:() => { clearTimeout(this._rhT); this.setState({ relHov:i }); }, leave:() => { clearTimeout(this._rhT); this._rhT = setTimeout(() => this.setState({ relHov:null }), 250); } })) : [],
-          pTabDiag:showDiag, pTabPhoto:!showDiag, pTabDiagSrc:diagSrc, pOptsShow:!!prod.optsUnder && !showDiag, pOptsOp:showFeat || relOn ? 0 : 1, pOptsPe:showFeat || relOn ? 'none' : 'auto', pFeatOv:(ck === 'feats' && feats.some(f => f.img)) || rel || !!optPrevAny, pFeatLayers:optPrevAny ? optPrevAll.map(src => ({ src, bg:'var(--surface) center / contain no-repeat', op:src === (s.optHov ? optPrevNow : '') ? 1 : 0 })) : rel ? relImgs.map((src, i) => ({ src, bg:'#FFFFFF center / contain no-repeat', op:relOn && s.relHov === i ? 1 : 0 })) : feats.filter(f => f.img).map(f => ({ src:f.img, bg:'var(--surface) center / cover no-repeat', op:showFeat && fh === f ? 1 : 0 })),
+          pTabDiag:showDiag, pTabDiagRav:showDiag && !!prod.hasSku, pTabDiagPlain:showDiag && !prod.hasSku, pTabPhoto:!showDiag, pTabDiagSrc:diagSrc, pOptsShow:!!prod.optsUnder && !showDiag, pOptsOp:showFeat || relOn ? 0 : 1, pOptsPe:showFeat || relOn ? 'none' : 'auto', pFeatOv:(ck === 'feats' && feats.some(f => f.img)) || rel || !!optPrevAny, pFeatLayers:optPrevAny ? optPrevAll.map(src => ({ src, bg:'var(--surface) center / contain no-repeat', op:src === (s.optHov ? optPrevNow : '') ? 1 : 0 })) : rel ? relImgs.map((src, i) => ({ src, bg:'#FFFFFF center / contain no-repeat', op:relOn && s.relHov === i ? 1 : 0 })) : feats.filter(f => f.img).map(f => ({ src:f.img, bg:'var(--surface) center / cover no-repeat', op:showFeat && fh === f ? 1 : 0 })),
           pDimSvg:showDiag && hovN ? dimSvg(hovN, L, s.dimHl, setHl) : null,
           pTable:(prod.table || []).map(r => { const rowOn = ck === 'sizes' && s.szHov === r.n, hl = rowOn ? s.dimHl : null, c = k => hl === k ? 'var(--accent)' : 'inherit', b = k => hl === k ? '0 0 .7px currentColor, 0 0 .7px currentColor' : 'none';
             return { ...r, fg:rowOn || r.fw === 600 ? 'var(--accent)' : '#FFFFFF', enter:() => this.setState({ szHov:r.n }), leave:() => this.setState({ szHov:null, dimHl:null }), ew:() => this.setState({ szHov:r.n, dimHl:'w' }), eh:() => this.setState({ szHov:r.n, dimHl:'h' }), ed:() => this.setState({ szHov:r.n, dimHl:'d' }), ex:() => this.setState({ dimHl:null }), cw:c('w'), ch:c('h'), cd:c('d'), bw:b('w'), bh:b('h'), bd:b('d') }; }),
