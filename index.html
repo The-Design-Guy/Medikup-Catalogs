@@ -1380,7 +1380,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v154';
+const APP_VER = 'v155';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1818,7 +1818,8 @@ class Component extends DCLogic {
   routeHash(r) { r = r || this.state.route; return '/' + [r.page === 'home' ? '' : r.page, r.id, r.v].filter(Boolean).join('/'); }
   componentDidMount() {
     this._onKey = e => { if (e.key === 'Escape') { const sp = this.state.spot; this.setState({ pop: null, menu: false, quote: null, importOpen: false, shareOpen: false, lb: null }); if (sp) { clearTimeout(this._spT); this.setState({ spotOut:true }); this._spT = setTimeout(() => this.setState({ spot:null, spotOut:false }), 270); setTimeout(() => { const b = document.querySelector('[data-spot="' + sp.i + '"]'); if (b) b.focus(); }, 340); } } };
-    this._onRes = () => this.forceUpdate();
+    this._onRes = () => { this.forceUpdate(); this._footFix(); };
+    setTimeout(() => this._footFix(), 300); try { this._ffRO = new ResizeObserver(() => this._footFix()); this._ffRO.observe(document.body); } catch (e) {}
     this._reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     // one clock for every auto-rotating image slot; re-renders only when some slot's index changes
     this._clkT = setInterval(() => {
@@ -1855,7 +1856,13 @@ class Component extends DCLogic {
     top(); requestAnimationFrame(top);
     if (route.page === 'product') setTimeout(() => this.pScrollTo(true), 60);
   }
-  componentDidUpdate() { const b = this.state.route || {}; const key = b.page === 'product' ? b.id + '|' + (this._pc ? this._pc.gid + '|' + this._pc.idx : '') : ''; const prev = this._pKey; this._pKey = key; if (!prev || !key || prev === key || prev.split('|')[0] !== b.id) return; if (this._pSwipe) this._pSwipe = false; else this.pScrollTo(true); }
+  _footFix() { cancelAnimationFrame(this._ffR); this._ffR = requestAnimationFrame(() => {
+    const fr = document.querySelector('[data-screen-label="Site preview"]'), f = fr && fr.querySelector(':scope > footer, :scope > * > footer'); if (!f) return;
+    const cs = getComputedStyle(fr), on = !!this.state.site && cs.getPropertyValue('--cols').trim() === '12';
+    const z = parseFloat(cs.zoom) || 1, cur = parseFloat(f.style.marginTop) || 0, nat = f.offsetTop - cur;
+    const want = on ? Math.max(0, Math.ceil(window.innerHeight / z - nat)) : 0;
+    if (Math.abs(want - cur) > 1) f.style.marginTop = want + 'px'; }); }
+  componentDidUpdate() { this._footFix(); const b = this.state.route || {}; const key = b.page === 'product' ? b.id + '|' + (this._pc ? this._pc.gid + '|' + this._pc.idx : '') : ''; const prev = this._pKey; this._pKey = key; if (!prev || !key || prev === key || prev.split('|')[0] !== b.id) return; if (this._pSwipe) this._pSwipe = false; else this.pScrollTo(true); }
   get cfg() { return this.state.site ? this.state.published : this.state.draft; }
   get viewAs() { return this.state.site ? 'public' : this.state.viewAs; }
   comboOf(p) { const s = this.state, r = s.route || {}; const fromUrl = r.id === p.id && r.v ? Object.fromEntries(p.opts.map((o, i) => [o.k, r.v.split('-')[i]])) : null; const sel = fromUrl || (s.osel && s.osel.id === p.id ? s.osel.sel : null); return (sel && p.combos.find(c => Object.keys(c.sel).every(k => c.sel[k] === sel[k]))) || p.combos[0]; }
