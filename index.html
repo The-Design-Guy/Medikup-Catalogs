@@ -92,6 +92,7 @@ button{cursor:pointer}
 [data-ppanel="true"] div[role="radiogroup"] > button:nth-of-type(n+4){margin-top:-20px}
 [data-ppanel="true"] div[role="radiogroup"] > button:nth-of-type(n+4) > span:last-child{margin-top:-10px}
 [data-ppanel="true"] button[role="radio"] > span:first-child > span{width:80%!important;height:100%!important;aspect-ratio:auto!important}
+[data-ppanel="true"] div[data-famsizes][role="radiogroup"]{transform:translateY(60px)}
 [data-ppanel="true"] div[data-famsizes] > button:nth-of-type(n+4){margin-top:40px!important}
 [data-ppanel="true"] [data-famsizes] button[role="radio"] > span:last-child{transform:translateY(-16px)}
 [data-ppanel="true"] [data-famsizes] button[role="radio"] > span:first-child > span{transform:scale(1.5);transform-origin:50% 100%}
@@ -1379,7 +1380,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v153';
+const APP_VER = 'v154';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
