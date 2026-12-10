@@ -32,6 +32,7 @@ button{cursor:pointer}
 @keyframes drwPulse{0%{transform:scale(1.9);opacity:0}35%{opacity:.9}100%{transform:scale(.55);opacity:0}}
 [data-drwring]{animation:drwPulse 1.6s ease-in infinite}
 @keyframes drwClip{from{clip-path:inset(0 0 0 0 round var(--r))}to{clip-path:inset(0 0 calc(100% - (100dvh - 200px) / 2) 0 round var(--r))}}
+[data-ppanel][data-drwopen="true"]{background:transparent!important;overflow:hidden!important}
 [data-drwbg]{animation:drwClip 650ms cubic-bezier(.4,0,.2,1) both;will-change:clip-path}
 @keyframes drwIn{from{opacity:0}}
 [data-drwbox]{animation:drwIn 400ms ease 550ms both}
@@ -823,9 +824,9 @@ button{cursor:pointer}
             </sc-for>
           </div>
         </sc-if>
-        <div data-ppanel="{{ deskProd }}" data-shhide="{{ shareAnchored }}" style="grid-column:var(--spB);grid-row:var(--heroRow);display:flex;flex-direction:column;gap:20px;margin-top:var(--descLift);position:relative">
-          <sc-if value="{{ pDrwZoom }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:-6px;padding:6px;z-index:5;background:var(--bg);display:flex;flex-direction:column;gap:22px">
-            <div data-drwbg="1" aria-hidden="true" style="position:absolute;inset:6px;background:var(--ink);border-radius:var(--r)"></div>
+        <div data-ppanel="{{ deskProd }}" data-drwopen="{{ pDrwZoom }}" data-shhide="{{ shareAnchored }}" style="grid-column:var(--spB);grid-row:var(--heroRow);display:flex;flex-direction:column;gap:20px;margin-top:var(--descLift);position:relative">
+          <sc-if value="{{ pDrwZoom }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;z-index:5;background:var(--bg);display:flex;flex-direction:column;gap:22px">
+            <div data-drwbg="1" aria-hidden="true" style="position:absolute;inset:0;background:var(--ink);border-radius:var(--r)"></div>
             <div data-drwbox="1" style="position:relative;flex:none;height:calc((100dvh - 200px) / 2);background:var(--ink);border-radius:var(--r);overflow:hidden">
               <div role="img" aria-label="{{ pDrw.title }}" style="position:absolute;left:{{ pDrw.ix }};top:50%;width:{{ pDrw.iw }};aspect-ratio:1120/1400;transform:translateY({{ pDrw.iy }});background:center / contain no-repeat url({{ pDrw.open }});opacity:{{ pDrw.opA }};transition:opacity 450ms ease;animation:drwZoom 900ms cubic-bezier(.2,.7,.2,1) both"></div>
               <sc-if value="{{ pDrw.div }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="{{ pDrw.divText }}" style="position:absolute;left:{{ pDrw.div.ix }};top:50%;width:{{ pDrw.div.iw }};aspect-ratio:1120/1400;transform:translateY({{ pDrw.div.iy }});background:center / contain no-repeat url({{ pDrw.div.img }});opacity:{{ pDrw.opB }};transition:opacity 650ms ease {{ pDrw.dl }};pointer-events:none"></div>
@@ -1333,7 +1334,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v097';
+const APP_VER = 'v098';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
