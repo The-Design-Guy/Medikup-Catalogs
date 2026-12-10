@@ -1347,7 +1347,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v114';
+const APP_VER = 'v115';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1969,7 +1969,9 @@ class Component extends DCLogic {
       if (!cmb && cur && cur.galBar) { const barGo = on => () => { const nr = { ...this.state.route, v:cur.sku + (on ? '-bar' : '') }; const ci = this._eCtx && this._eCtx.gid === gid ? this._eCtx.gi : 0; this.setState({ route:nr, gal:{ id:p.id + '|' + cur.sku + (on ? '|bar' : ''), i:ci } }); try { history.replaceState(null, '', '#' + (this.state.site ? 'site' : '') + this.routeHash(nr)); } catch (e) {} }; const sg = this.state.gal, curGi = sg && sg.id === gid ? sg.i : 0, viewKey = useBar ? 'bar' : ['empty', 'industrial', 'hitech'][curGi] || 'empty';
         const viewGo = (bar, i) => () => { const nr = { ...this.state.route, v:cur.sku + (bar ? '-bar' : '') }; this.setState({ route:nr, gal:{ id:p.id + '|' + cur.sku + (bar ? '|bar' : ''), i } }); try { history.replaceState(null, '', '#' + (this.state.site ? 'site' : '') + this.routeHash(nr)); } catch (e) {} };
         const tlist = [['empty', 'סט ריק', 'Empty set', false, 0], ['bar', 'סט עם מוט אבטחה', 'Set with security bar', true, 0], ['industrial', 'המראה התעשייתי', 'Industrial look', false, 1], ['hitech', 'המראה של ההייטק', 'Hi-tech look', false, 2]].map(([k, he, en, bar, i]) => { const on = k === viewKey; return { tLabel:lang === 'he' ? he : en, tOn:on, tGo:on ? viewGo(false, 0) : viewGo(bar, i), tKnobX:on ? (lang === 'he' ? '-18px' : '18px') : '0px', tBg:on ? 'var(--accent)' : '#C9D0D5' }; });
-        prod.opts = [{ isToggle:true, tlist, label:lang === 'he' ? 'מוט אבטחה' : 'Security bar', vals:[[false, lang === 'he' ? 'ללא' : 'Without'], [true, lang === 'he' ? 'עם מוט אבטחה' : 'With bar']].map(([on, label]) => { const sel = on === useBar; return { label, on:sel, bg:sel ? 'var(--primary)' : 'var(--bg)', fg:sel ? '#fff' : 'var(--ink)', bd:sel ? 'var(--primary)' : 'var(--line)', bs:'solid', go:barGo(on) }; }) }]; }
+        const rv = (v, label, on, go) => ({ v, label, on, ok:true, prev:'', go });
+        prod.opts = [{ k:'look', label:lang === 'he' ? 'סט רב תא ' + cur.n : 'Tilt Bin ' + cur.n + ' set', vals:[['empty', 'ריק', 'Empty', 0], ['industrial', 'תעשייתי', 'Industrial', 1], ['hitech', 'הייטקי', 'Hi-tech', 2]].map(([k, he, en, i]) => rv(k, lang === 'he' ? he : en, viewKey === k || (k === 'empty' && viewKey === 'bar'), viewGo(false, i))) },
+          { k:'bar', label:'', vals:[[false, 'סט בלי מוט אבטחה', 'Set without security bar'], [true, 'סט עם מוט אבטחה', 'Set with security bar']].map(([b, he, en]) => rv(String(b), lang === 'he' ? he : en, b === useBar, viewGo(b, 0))) }]; }
       prod.opts = prod.opts.map(o => ({ ...o, notToggle:!o.isToggle })); prod.hasOpts = prod.opts.length > 0; prod.optsUnder = prod.hasOpts && dev.cols === 12; prod.wideImg = p.id === 'rav-ta'; prod.optsSide = prod.hasOpts && dev.cols !== 12;
       const gsl = this.slot('gallery:' + gid, 'gallery', pgal || (p.img ? [p.img] : []), 'גלריה: ' + (cur ? this.tr(cur.name) : this.tr(p.name)) + (cmb ? ' (' + Object.values(cmb.sel).join(' · ') + ')' : ''));
       if (gsl.overridden) pgal = gsl.imgs.length ? gsl.imgs : null;
