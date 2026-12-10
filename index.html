@@ -1382,7 +1382,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v162';
+const APP_VER = 'v163';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -2400,7 +2400,7 @@ class Component extends DCLogic {
         const vw = typeof window !== 'undefined' ? window.innerWidth : 1440, colW = (vw - 2 * dev.m - 11 * dev.g) / 12, rowW = o => (o.vals || []).reduce((t, v) => t + String(v.label || '').length * 9.5 + 40, 0) + Math.max(0, (o.vals || []).length - 1) * 16;
         const needW = Math.max(0, ...underG.filter(o => !o.isToggle).map(rowW)), optExt = Math.round(vw > 1500 ? colW + dev.g : dev.m - 8), optShift = [2, 1, 0].find(k => 5 * colW + 4 * dev.g - k * (colW + dev.g) - 126 + optExt >= needW) ?? 0;
         const nTog = underG.reduce((n, o) => n + (o.isToggle ? (o.tlist || []).length : (o.vals || []).length > 4 ? 2 : 1), 0);
-        return { pOptsUnder:underG, pOptIn:'calc(' + optShift * 20 + '% + var(--g) * ' + (optShift * .2).toFixed(1) + ')', pOptExt:optExt + 'px', pColor:colorG ? { label:colorG.label, vals:colorG.vals.map(v => mkV(colorG, v)) } : null, pOptPrev:optPrev || '', pImgH:nTog ? `calc(100dvh - 200px - ${nTog * 40 + 28}px)` : 'calc(100dvh - 200px)', pCapText:capTxt, pTabH1:rel ? cur.label : prod.title, pTabSub:!rel, pTabsOn:defs.length > 1, pTabAbout:ck === 'about', pTabOther:ck !== 'about', pTabLabel:cur.label,
+        return { pOptsUnder:underG, pOptIn:'calc(' + optShift * 20 + '% + var(--g) * ' + (optShift * .2).toFixed(1) + ')', pOptExt:optExt + 'px', pColor:colorG ? { label:colorG.label, vals:colorG.vals.map(v => mkV(colorG, v)) } : null, pOptPrev:optPrev || '', pImgH:nTog ? `calc(100dvh - 200px - ${nTog * 40 + 28}px)` : 'calc(100dvh - 200px)', pCapText:capTxt, pTabH1:rel ? cur.label : prod.title, pTabSub:!rel, pTabsOn:defs.length > 1, pTabAbout:ck === 'about', pTabOther:ck !== 'about', pTabLabel:cur.k === 'feats' ? (lang === 'he' ? 'יתרונות ומאפיינים עיקריים' : 'Benefits and key features') : cur.label,
           pt:{ specs:ck === 'specs', sizes:ck === 'sizes', feats:ck === 'feats', rel, proj:ck === 'proj', conf:ck === 'conf', close:ck === 'close', acc:ck === 'acc' },
           pConfs:ck === 'conf' ? (() => { const curSel = JSON.stringify((this.comboOf(PRODUCTS[R.id]) || {}).sel); return prod.confs.map(q => { const on = JSON.stringify(q.c.sel) === curSel, f = mm => mm ? this.fmt(mm / 10) : '—'; return { name:q.name, w:f(q.d.w), h:f(q.d.h), d:f(q.d.d), fg:on ? 'var(--accent)' : '#FFFFFF', fw:on ? 700 : 500, go:() => { const p0 = PRODUCTS[R.id]; Object.keys(q.c.sel).forEach(k => {}); this.setState({ osel:{ id:p0.id, sel:q.c.sel } }); this.go({ page:'product', id:p0.id, v:p0.opts.map(o => q.c.sel[o.k]).join('-') }); } }; }); })() : [],
           pPhText:ck === 'close' ? (he_ ? 'הגדלות ותקריבים של המוצר יתווספו בהמשך.' : 'Product close-ups will be added later.') : (he_ ? 'אביזרים תואמים יתווספו בהמשך.' : 'Compatible accessories will be added later.'),
