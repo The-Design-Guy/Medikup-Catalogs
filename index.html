@@ -31,7 +31,9 @@ button{cursor:pointer}
 [data-pimg="true"] [data-chev]{display:none!important}
 @keyframes drwPulse{0%{transform:scale(1.9);opacity:0}35%{opacity:.9}100%{transform:scale(.55);opacity:0}}
 [data-drwring]{animation:drwPulse 1.6s ease-in infinite}
-@keyframes drwZoom{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+[data-ppanel="true"]{transition:height 600ms ease}
+[data-ppanel="true"][data-drwopen="true"]{height:calc((100vh - 200px) / 2)!important;height:calc((100dvh - 200px) / 2)!important;overflow:hidden!important}
+@keyframes drwZoom{from{opacity:0;scale:.9}to{opacity:1;scale:1}}
 [data-drw]:hover [data-drwring]{animation-duration:.9s}
 [data-pimg="true"] [data-sbox]{background:transparent!important}
 [data-pimg="true"] div[style*="url("]:not([style*="cover"]){background-color:var(--bg)!important}
@@ -811,10 +813,10 @@ button{cursor:pointer}
             </sc-for>
           </div>
         </sc-if>
-        <div data-ppanel="{{ deskProd }}" data-shhide="{{ shareAnchored }}" style="grid-column:var(--spB);grid-row:var(--heroRow);display:flex;flex-direction:column;gap:20px;margin-top:var(--descLift);position:relative">
-          <sc-if value="{{ pDrwZoom }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;z-index:5;background:var(--ink);border-radius:var(--r);padding:36px 36px 40px;display:flex;flex-direction:column;gap:20px;animation:famFade 500ms ease both">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:16px"><span style="font:600 20px var(--font);color:var(--accent)">{{ pDrw.title }}</span><button onClick="{{ pDrw.go }}" aria-label="{{ pDrw.label }}" style="width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 200ms" style-hover="background:rgba(255,255,255,.2)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-            <div role="img" aria-label="{{ pDrw.title }}" style="flex:1;min-height:0;margin:auto -36px -40px -36px;max-height:75%;width:calc(100% + 72px);border-radius:0 0 var(--r) var(--r);background:transparent url({{ pDrw.open }}) no-repeat;background-size:{{ pDrw.bs }};background-position:{{ pDrw.bp }};animation:drwZoom 900ms cubic-bezier(.2,.7,.2,1) both"></div>
+        <div data-ppanel="{{ deskProd }}" data-drwopen="{{ pDrwZoom }}" data-shhide="{{ shareAnchored }}" style="grid-column:var(--spB);grid-row:var(--heroRow);display:flex;flex-direction:column;gap:20px;margin-top:var(--descLift);position:relative">
+          <sc-if value="{{ pDrwZoom }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;z-index:5;background:var(--ink);border-radius:var(--r);overflow:hidden;animation:famFade 500ms ease both">
+            <div role="img" aria-label="{{ pDrw.title }}" style="position:absolute;left:{{ pDrw.ix }};top:50%;width:{{ pDrw.iw }};aspect-ratio:1120/1400;transform:translateY({{ pDrw.iy }});background:center / contain no-repeat url({{ pDrw.open }});animation:drwZoom 900ms cubic-bezier(.2,.7,.2,1) both"></div>
+            <div style="position:absolute;top:24px;inset-inline:28px;display:flex;align-items:center;justify-content:space-between;gap:16px"><span style="font:600 20px var(--font);color:var(--accent)">{{ pDrw.title }}</span><button onClick="{{ pDrw.go }}" aria-label="{{ pDrw.label }}" style="width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 200ms" style-hover="background:rgba(255,255,255,.24)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
           </div></sc-if>
           <sc-if value="{{ pTabAbout }}" hint-placeholder-val="{{ true }}">
           <div style="display:flex;flex-direction:column;gap:10px">
@@ -1315,7 +1317,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v091';
+const APP_VER = 'v093';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1481,9 +1483,9 @@ PRODUCTS['bin-single'] = { id:'bin-single', fam:'sima-bins', name:{ en:'Compartm
     { k:'lbl', label:{ en:'Label', he:'תווית' }, vals:[['0', 'No label', 'ללא תווית'], ['blank', 'Blank label', 'תווית ריקה'], ['code', 'Barcode label', 'תווית ברקוד'], ['txt', 'Contents label', 'תווית תכולה']].map(([v, en, he]) => ({ v, label:{ en, he } })) }],
   combos:[[{ color:'blue', div:'0', lbl:'0' }, 'plain'], [{ color:'grey', div:'0', lbl:'0' }, 'grey'], [{ color:'blue', div:'long', lbl:'0' }, 'div-long'], [{ color:'blue', div:'1', lbl:'0' }, 'div-1'], [{ color:'blue', div:'2', lbl:'0' }, 'div-2'], [{ color:'blue', div:'3', lbl:'0' }, 'div-3'], [{ color:'blue', div:'0', lbl:'blank' }, 'label'], [{ color:'blue', div:'0', lbl:'code' }, 'barcode'], [{ color:'blue', div:'0', lbl:'txt' }, 'contents']].map(([sel, f]) => ({ sel, gal:['assets/bins/bin-' + f + '.webp'] })) };
 PRODUCTS['bin-cab'] = { id:'bin-cab', fam:'sima-bins', name:{ en:'Compartment Bin Cabinet', he:'ארון ארגזי תאים' }, pending:true, projects:[], features:[], img:'assets/bins/cab-2.webp',
-  opts:[{ ...BINC, vals:[1, 2, 3].map(BCOL) }], combos:[1, 2, 3].map(n => ({ sel:{ cols:String(n) }, gal:['assets/bins/cab-' + n + '.webp', 'assets/bins/cab-' + n + '-open.webp'], hot:[[52, 62], [63, 60], [69, 57]][n - 1] })) };
+  opts:[{ ...BINC, vals:[1, 2, 3].map(BCOL) }], combos:[1, 2, 3].map(n => ({ sel:{ cols:String(n) }, gal:['assets/bins/cab-' + n + '.webp', 'assets/bins/cab-' + n + '-open.webp'], hot:[[52, 62], [63, 60], [69, 57]][n - 1], zm:[[2.25, 62, 60], [2.43, 72.5, 62], [2.8, 80, 58.5]][n - 1] })) };
 PRODUCTS['bin-cart'] = { id:'bin-cart', fam:'sima-bins', name:{ en:'Compartment Bin Cart', he:'עגלת ארגזי תאים' }, pending:true, projects:[], features:[], img:'assets/bins/cart-2.webp',
-  opts:[{ ...BINC, vals:[1, 2].map(BCOL) }], combos:[1, 2].map(n => ({ sel:{ cols:String(n) }, gal:['assets/bins/cart-' + n + '.webp', 'assets/bins/cart-' + n + '-open.webp'], hot:[[50, 52], [62, 50]][n - 1] })) };
+  opts:[{ ...BINC, vals:[1, 2].map(BCOL) }], combos:[1, 2].map(n => ({ sel:{ cols:String(n) }, gal:['assets/bins/cart-' + n + '.webp', 'assets/bins/cart-' + n + '-open.webp'], hot:[[50, 52], [62, 50]][n - 1], zm:[[1.6, 67, 49], [2.15, 75, 48.5]][n - 1] })) };
 PRODUCTS['bin-combo'] = { id:'bin-combo', fam:'sima-bins', name:{ en:'Bin Cabinet with Shelves', he:'ארון משולב ארגזי תאים ומדפים' }, pending:true, projects:[], features:[], img:'assets/bins/combo-3.webp',
   opts:[{ ...BINC, vals:[2, 3].map(BCOL) }], combos:[2, 3].map(n => ({ sel:{ cols:String(n) }, gal:['assets/bins/combo-' + n + '.webp'] })) };
 PRODUCTS['shutter-4'] = { id:'shutter-4', fam:'shutter', name:{ en:'Shutter Cabinet, 4 Shelves', he:'ארון תריס 4 מדפים' }, pending:true, projects:[] };
@@ -1949,7 +1951,7 @@ class Component extends DCLogic {
       else prod.slides = (prod.slides || []).map(sl => ({ ...sl, layers:[{ src:sl.src, op:1, fd:700 }] }));
       prod.cap = gsl.overridden ? '' : cur && cur.galKeys ? this.tr(cur.name) + ' – ' + (useBar ? (lang === 'he' ? 'עם מוט אבטחה' : 'with security bar') + (gi > 0 ? ', ' : '') : '') + (useBar && gi === 0 ? '' : this.tr(GAL_CAP[cur.galKeys[gi]])) : p.galKeys && p.galKeys[gi] ? this.tr(p.name) + ' – ' + this.tr(p.galCap[p.galKeys[gi]]) : ''; prod.hasCap = !!prod.cap;
       prod.hasCap = !!prod.cap; prod.capPanel = prod.hasCap && dev.cols === 12; prod.capBelow = prod.hasCap && dev.cols !== 12; prod.capText = (lang === 'he' ? 'בתמונה: ' : 'Pictured: ') + (prod.cap || '');
-      { const hot = cmb && cmb.hot && pgal && pgal.length > 1 && dev.cols === 12 && !gsl.overridden; const op = hot && s.drw === gid; const Z = 2, cx = Math.min(.95, (cmb.hot[0] + 27) / 100), cy = (cmb.hot[1] + 2) / 100, cl = v => Math.max(0, Math.min(100, v)); prod.drw = hot ? { x:cmb.hot[0] + '%', y:cmb.hot[1] + '%', open:pgal[1].replace('-open.webp', '-open-t.webp'), op:op ? 1 : 0, zoom:op, bs:Z * 100 + '% auto', bp:cl((cx * Z - .5) / (Z - 1) * 100) + '% ' + cl((cy * 1.25 * Z - .3125) / (1.25 * Z - .625) * 100) + '%', title:lang === 'he' ? 'מגירה פתוחה – מבט מקרוב' : 'Open drawer – close-up', label:lang === 'he' ? (op ? 'סגור' : 'הצג מגירה פתוחה') : (op ? 'Close' : 'Show open drawer'), go:() => this.setState({ drw:this.state.drw === gid ? null : gid }), dot:op ? 'var(--ink)' : 'var(--accent)' } : null; if (hot) { galMode = false; } }
+      { const hot = cmb && cmb.hot && pgal && pgal.length > 1 && dev.cols === 12 && !gsl.overridden; const op = hot && s.drw === gid; const zm = cmb.zm || [1.6, cmb.hot[0] + 17, cmb.hot[1] - 3], Z = zm[0], cx = zm[1] / 100, cy = zm[2] / 100, cl = v => Math.max(0, Math.min(100, v)); prod.drw = hot ? { x:cmb.hot[0] + '%', y:cmb.hot[1] + '%', open:pgal[1].replace('-open.webp', '-open-t.webp'), op:op ? 1 : 0, zoom:op, iw:Z * 100 + '%', ix:'calc(50% - ' + (cx * Z * 100).toFixed(1) + '%)', iy:'-' + (cy * 100).toFixed(1) + '%', bs:Z * 100 + '% auto', bp:cl((cx * Z - .5) / (Z - 1) * 100) + '% ' + cl((cy * 1.25 * Z - .3125) / (1.25 * Z - .625) * 100) + '%', title:lang === 'he' ? 'מגירה פתוחה – מבט מקרוב' : 'Open drawer – close-up', label:lang === 'he' ? (op ? 'סגור' : 'הצג מגירה פתוחה') : (op ? 'Close' : 'Show open drawer'), go:() => this.setState({ drw:this.state.drw === gid ? null : gid }), dot:op ? 'var(--ink)' : 'var(--accent)' } : null; if (hot) { galMode = false; } }
       prod.galMode = galMode; prod.gi = gi; prod.gid = gid; prod.galN = galMode ? pgal.length : 0; prod.singleNav = galMode && !(cur && cur.gal);
       this._pc = fadeMode ? { mode:'fade', gid, n:1, idx:0 } : cur && cur.gal && pgal ? { mode:'gal', gid, n:pgal.length, idx:gi } : { mode:'var', gid, n:vs.length, idx:Math.max(0, vs.indexOf(cur)) };
       prod.hasPhoto = !!cur; prod.noPhoto = !cur && !pgal && !p.img; prod.singleAr = vs.length ? '5/4' : '4/5';
