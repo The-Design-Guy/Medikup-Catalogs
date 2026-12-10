@@ -1356,7 +1356,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v131';
+const APP_VER = 'v132';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1417,8 +1417,8 @@ function drawBox(src, labels, hl, setHl) {
   const h = React.createElement, ar = m.vb[0] / m.vb[1], kids = [], cb = m.cb || [0, 0, 1, 1], z = Math.min(2.6, 1 / Math.max(cb[2] - cb[0], cb[3] - cb[1])), cx = (cb[0] + cb[2]) / 2, cy = (cb[1] + cb[3]) / 2;
   const lines = Object.entries(m.lines).flatMap(([k, ls]) => ls.map((l, i) => h('line', { key:k + i, x1:l[0], y1:l[1], x2:l[2], y2:l[3], vectorEffect:'non-scaling-stroke', style:{ stroke:hl === k ? 'var(--accent)' : '#333', strokeWidth:1.2, transition:'stroke 160ms' } })));
   const hits = setHl ? Object.entries(m.lines).map(([k, ls]) => h('line', { key:'hit' + k, x1:ls[0][0], y1:ls[0][1], x2:ls[0][2], y2:ls[0][3], stroke:'transparent', strokeWidth:24, style:{ cursor:'pointer', pointerEvents:'stroke' }, onMouseEnter:() => setHl(k), onMouseLeave:() => setHl(null) })) : [];
-  kids.push(h('svg', { key:'svg', viewBox:'0 0 ' + m.vb[0] + ' ' + m.vb[1], 'aria-hidden':true, style:{ position:'absolute', inset:0, width:'100%', height:'100%', overflow:'visible', pointerEvents:'none' } }, lines.concat(hits)));
-  Object.entries(m.tx).forEach(([k, t]) => kids.push(h('span', { key:'t' + k, onMouseEnter:setHl ? () => setHl(k) : undefined, onMouseLeave:setHl ? () => setHl(null) : undefined, style:{ position:'absolute', left:t[0] + '%', top:t[1] + '%', transform:'translate(-50%,-62%) rotate(' + t[2] + 'deg)', whiteSpace:'nowrap', direction:'rtl', font:'600 14px var(--font)', color:hl === k ? 'var(--accent)' : '#3A4046', background:'var(--bg)', padding:'0 4px', cursor:setHl ? 'pointer' : 'default', transition:'color 160ms' } }, labels[k] || '')));
+  kids.push(h('svg', { key:'svg', viewBox:'0 0 ' + m.vb[0] + ' ' + m.vb[1], 'aria-hidden':true, style:{ position:'absolute', inset:0, width:'100%', height:'100%', overflow:'visible', pointerEvents:'none', zIndex:2 } }, lines.concat(hits)));
+  Object.entries(m.tx).forEach(([k, t]) => kids.push(h('span', { key:'t' + k, onMouseEnter:setHl ? () => setHl(k) : undefined, onMouseLeave:setHl ? () => setHl(null) : undefined, style:{ position:'absolute', left:t[0] + '%', top:t[1] + '%', transform:'translate(-50%,-62%) rotate(' + t[2] + 'deg)', whiteSpace:'nowrap', direction:'rtl', zIndex:1, font:'600 14px var(--font)', color:hl === k ? 'var(--accent)' : '#3A4046', background:'var(--bg)', padding:'0 4px', cursor:setHl ? 'pointer' : 'default', transition:'color 160ms' } }, labels[k] || '')));
   return h('div', { style:{ position:'absolute', inset:0, containerType:'size', display:'flex', alignItems:'center', justifyContent:'center' } },
     h('div', { role:'img', 'aria-label':Object.values(labels).join(' · '), style:{ position:'relative', flex:'none', width:'min(' + (100 * z).toFixed(1) + 'cqw, ' + (100 * ar * z).toFixed(2) + 'cqh)', height:'min(' + (100 * z).toFixed(1) + 'cqh, ' + (100 * z / ar).toFixed(2) + 'cqw)', transform:'translate(' + (-(cx - .5) * 100).toFixed(2) + '%, ' + (-(cy - .5) * 100).toFixed(2) + '%)', background:'center / contain no-repeat url(' + src + ')' } }, kids));
 }
