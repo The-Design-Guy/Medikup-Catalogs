@@ -1357,7 +1357,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v141';
+const APP_VER = 'v142';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1558,9 +1558,9 @@ PRODUCTS['locker'] = { id:'locker', fam:'locker', name:{ en:'Steel Locker', he:'
 const BCOL = n => ({ v:String(n), label:{ en:n + (n > 1 ? ' columns' : ' column'), he:n > 1 ? n + ' טורים' : 'טור 1' } }), BINC = { k:'cols', label:{ en:'Columns', he:'טורים' } };
 PRODUCTS['bin-single'] = { id:'bin-single', fam:'sima-bins', name:{ en:'Compartment Bin', he:'ארגז תאים' }, pending:true, projects:[], features:[], img:'assets/bins/bin-plain.webp',
   opts:[{ k:'color', label:{ en:'Colour', he:'צבע' }, vals:[{ v:'blue', label:{ en:'Blue', he:'כחול' } }, { v:'grey', label:{ en:'Grey', he:'אפור' } }] },
-    { k:'div', label:{ en:'Dividers', he:'מחיצות' }, vals:[['0', 'No dividers', 'ללא מחיצות'], ['long', '1 lengthwise divider', 'מחיצה אחת לאורך'], ['1', '1 crosswise divider', 'מחיצה אחת לרוחב'], ['lw', '1 lengthwise + 1 crosswise divider', 'מחיצת אורך ומחיצת רוחב'], ['2', '2 crosswise dividers', '2 מחיצות לרוחב'], ['3', '3 crosswise dividers', '3 מחיצות לרוחב']].map(([v, en, he]) => ({ v, label:{ en, he } })) },
+    { k:'div', label:{ en:'Dividers', he:'מחיצות' }, vals:[['0', 'No dividers', 'ללא מחיצות'], ['long', '1 lengthwise divider', 'מחיצה אחת לאורך'], ['1', '1 crosswise divider', 'מחיצה אחת לרוחב'], ['2', '2 crosswise dividers', '2 מחיצות לרוחב'], ['3', '3 crosswise dividers', '3 מחיצות לרוחב']].map(([v, en, he]) => ({ v, label:{ en, he } })) },
     { k:'lbl', label:{ en:'Label', he:'תווית' }, vals:[['0', 'No label', 'ללא תווית'], ['blank', 'Blank label', 'תווית ריקה'], ['code', 'Barcode label', 'תווית ברקוד'], ['txt', 'Contents label', 'תווית תכולה']].map(([v, en, he]) => ({ v, label:{ en, he } })) }],
-  combos:[[{ color:'blue', div:'0', lbl:'0' }, 'plain'], [{ color:'grey', div:'0', lbl:'0' }, 'grey'], [{ color:'blue', div:'long', lbl:'0' }, 'div-long'], [{ color:'blue', div:'1', lbl:'0' }, 'div-1'], [{ color:'blue', div:'2', lbl:'0' }, 'div-2'], [{ color:'blue', div:'3', lbl:'0' }, 'div-3'], [{ color:'blue', div:'0', lbl:'blank' }, 'label'], [{ color:'blue', div:'0', lbl:'code' }, 'barcode'], [{ color:'blue', div:'0', lbl:'txt' }, 'contents']].map(([sel, f]) => ({ sel, gal:['assets/bins/bin-' + f + '.webp'], draw:'assets/bins/draw-bin.svg' })).concat([{ sel:{ color:'blue', div:'lw', lbl:'0' }, gal:[], draw:'assets/bins/draw-bin.svg' }]) };
+  combos:[[{ color:'blue', div:'0', lbl:'0' }, 'plain'], [{ color:'grey', div:'0', lbl:'0' }, 'grey'], [{ color:'blue', div:'long', lbl:'0' }, 'div-long'], [{ color:'blue', div:'1', lbl:'0' }, 'div-1'], [{ color:'blue', div:'2', lbl:'0' }, 'div-2'], [{ color:'blue', div:'3', lbl:'0' }, 'div-3'], [{ color:'blue', div:'0', lbl:'blank' }, 'label'], [{ color:'blue', div:'0', lbl:'code' }, 'barcode'], [{ color:'blue', div:'0', lbl:'txt' }, 'contents']].map(([sel, f]) => ({ sel, gal:['assets/bins/bin-' + f + '.webp'], draw:'assets/bins/draw-bin.svg' })) };
 PRODUCTS['bin-cab'] = { id:'bin-cab', fam:'sima-bins', name:{ en:'Compartment Bin Cabinet', he:'ארון ארגזי תאים' }, pending:true, projects:[], features:[], img:'assets/bins/cab-2.webp',
   opts:[{ ...BINC, vals:[1, 2, 3].map(BCOL) }], combos:[1, 2, 3].map(n => ({ sel:{ cols:String(n) }, gal:['assets/bins/cab-' + n + '.webp', 'assets/bins/cab-' + n + '-open.webp'], div:{ img:'assets/bins/cab-' + n + '-div-t.webp', ...[{ zm:[2.25, 62, 60], t:[62, 58.5] }, { zm:[2.37, 72, 63.3], t:[69.4, 61.1] }, { zm:[2.74, 78, 57.3], t:[75.8, 57.2] }][n - 1] }, draw:'assets/bins/draw-cab-' + n + '.svg', hot:[[60, 66], [71, 62], [81, 59]][n - 1], zm:[[2.25, 62, 60], [2.43, 72.5, 62], [2.8, 80, 58.5]][n - 1] })) };
 PRODUCTS['bin-cart'] = { id:'bin-cart', fam:'sima-bins', name:{ en:'Compartment Bin Cart', he:'עגלת ארגזי תאים' }, pending:true, projects:[], features:[], img:'assets/bins/cart-2.webp',
