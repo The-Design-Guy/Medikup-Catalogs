@@ -30,6 +30,7 @@ button{cursor:pointer}
 [data-featov]{inset-inline-start:56px;inset-inline-end:-56px}
 [data-pimg="true"] [data-chev]{display:none!important}
 @keyframes drwPulse{0%{transform:scale(1.9);opacity:0}35%{opacity:.9}100%{transform:scale(.55);opacity:0}}
+[data-units-strip] > *{pointer-events:auto}
 [data-drwring]{animation:drwPulse 1.6s ease-in infinite}
 @keyframes xPulse{0%{transform:scale(2.2);opacity:0}30%{opacity:1}85%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
 [data-xring]{animation:xPulse 1.3s ease-in infinite}
@@ -487,7 +488,7 @@ button{cursor:pointer}
     </header>
     </sc-if>
     <sc-if value="{{ indDesk }}" hint-placeholder-val="{{ false }}">
-        <div dir="ltr" style="position:relative;height:0;z-index:5"><div style="max-width:var(--hdrMax);margin:0 auto;padding:24px var(--hdrPad) 0;display:flex;align-items:center;gap:12px">
+        <div dir="ltr" style="position:relative;height:0;z-index:5"><div data-units-strip="1" style="max-width:var(--hdrMax);margin:0 auto;padding:24px var(--hdrPad) 0;display:flex;align-items:center;gap:12px;pointer-events:none">
           <sc-if value="{{ showUnits }}" hint-placeholder-val="{{ true }}">
           <div dir="ltr" role="group" aria-label="Units" style="display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px">
             <sc-for list="{{ unitOpts }}" as="o" hint-placeholder-count="2">
@@ -503,7 +504,7 @@ button{cursor:pointer}
     <sc-if value="{{ hasCrumbs }}" hint-placeholder-val="{{ false }}">
       <div style="max-width:var(--maxw);margin:0 auto;padding:20px var(--m) 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:500 13px var(--font);color:var(--muted)">
         <sc-for list="{{ crumbs }}" as="c" hint-placeholder-count="2">
-          <span style="display:flex;gap:6px;align-items:center"><button onClick="{{ c.go }}" aria-current="{{ c.cur }}" style="border:0;background:transparent;padding:4px 0;font:500 13px var(--font);font-weight:{{ c.fw }};color:{{ c.fg }}">{{ c.label }}</button><span aria-hidden="true" style="color:var(--muted);font:500 15px var(--font);padding:0 4px">{{ c.sep }}</span></span>
+          <span style="display:flex;gap:6px;align-items:center"><button onClick="{{ c.go }}" aria-current="{{ c.cur }}" style="border:0;background:transparent;padding:4px 0;cursor:{{ c.cursor }};font:500 13px var(--font);font-weight:{{ c.fw }};color:{{ c.fg }}">{{ c.label }}</button><span aria-hidden="true" style="color:var(--muted);font:500 15px var(--font);padding:0 4px">{{ c.sep }}</span></span>
         </sc-for>
       </div>
     </sc-if>
@@ -1346,7 +1347,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v111';
+const APP_VER = 'v112';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1903,7 +1904,7 @@ class Component extends DCLogic {
       if (R.page === 'product') { const f = famOf(prodData.fam); if (!f.direct) crumbs.push({ label:this.tr(f.name), r:{ page:'family', id:f.id } }); const cv = (prodData.variants || []).find(v => v.sku === String(R.v || '').replace(/-bar$/, '')) || (prodData.variants || [])[0]; crumbs.push({ label:this.tr(cv ? cv.name : prodData.name) }); }
       if (R.page === 'industrial') crumbs.length = 0;
     }
-    const crumbVals = crumbs.map((c, i) => ({ label:c.label, go:c.r ? go(c.r) : undefined, fg:c.r ? 'var(--muted)' : (pageFlag === 'industrial' ? 'var(--accent)' : 'var(--primary)'), fw:c.r ? 500 : 600, cur:c.r ? undefined : 'page', sep:i < crumbs.length - 1 ? '/' : '' }));
+    const crumbVals = crumbs.map((c, i) => ({ label:c.label, go:c.r ? go(c.r) : undefined, fg:c.r ? 'var(--muted)' : (pageFlag === 'industrial' ? 'var(--accent)' : 'var(--primary)'), fw:c.r ? 500 : 600, cur:c.r ? undefined : 'page', cursor:c.r ? 'pointer' : 'default', sep:i < crumbs.length - 1 ? '/' : '' }));
 
     // families
     const famCount = f => Object.values(PRODUCTS).filter(p => p.fam === f.id).length;
