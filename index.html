@@ -137,6 +137,7 @@ button{cursor:pointer}
 body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [data-capout][data-capout][data-capout]{position:static!important;transform:none!important;width:auto!important;margin-inline-start:auto;max-width:60%!important;text-align:end!important;color:rgba(255,255,255,.75)!important}
 [data-ppanel][data-fwide="true"] [data-capout]{display:none!important}
 [data-ppanel][data-fwrel="true"]{padding-left:calc((var(--fwH) - 20px) * .8 + 36px)!important}
+[data-ppanel][data-fwrel="true"] [data-reldesc]{position:absolute!important;right:36px;bottom:40px;left:calc((var(--fwH) - 20px) * .8 + 36px);margin:0!important;box-sizing:border-box}
 [data-ppanel][data-fwrel="true"] [data-fimg]{width:calc((var(--fwH) - 20px) * .8)}
 [data-ppanel][data-fwrel="true"] [data-relgrid]{margin-top:36px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:24px 28px!important}
 [data-ppanel][data-fwrel="true"] [data-relgrid] button > span:first-child{aspect-ratio:auto!important;height:calc((var(--fwH) - 420px) / 2)!important;background-size:contain!important;background-position:center bottom!important}
@@ -1434,7 +1435,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v201';
+const APP_VER = 'v202';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
