@@ -49,13 +49,13 @@ button{cursor:pointer}
 @keyframes drwIn{from{opacity:0}}
 [data-drwbox]{animation:drwIn 400ms ease 550ms both}
 [data-ppanel] [data-drwtxt][data-drwtxt]{color:var(--ink)!important}
-[data-target]{position:relative;width:34px;height:34px;display:block;background:center / contain no-repeat url(assets/icon-plus.svg?v=5);filter:drop-shadow(0 1px 3px rgba(0,0,0,.45));transition:transform 200ms}
+[data-target]{position:relative;width:34px;height:34px;display:block;background:center / contain no-repeat url(assets/icon-plus-w.svg);filter:drop-shadow(0 1px 3px rgba(0,0,0,.45));transition:transform 200ms}
 [data-target]::before,[data-target]::after{content:'';position:absolute;inset:1px;border:2px solid var(--accent);border-radius:50%;opacity:0;animation:xPulse 1.6s ease-in infinite;pointer-events:none}
 [data-target]::after{animation-delay:.8s}
 @keyframes tapHand{0%,100%{transform:none}40%{transform:scale(.86)}55%{transform:none}}
 @keyframes tapRip{0%,38%{opacity:0;transform:scale(.3)}42%{opacity:.95}100%{opacity:0;transform:scale(1.5)}}
 [data-drw]:hover [data-target]{transform:scale(1.15)}
-[data-plus]{position:relative;display:block;width:34px;height:34px;background:center / contain no-repeat url(assets/icon-plus.svg?v=5);filter:drop-shadow(0 1px 3px rgba(0,0,0,.45));transition:transform 200ms}
+[data-plus]{position:relative;display:block;width:34px;height:34px;background:center / contain no-repeat url(assets/icon-plus-w.svg);filter:drop-shadow(0 1px 3px rgba(0,0,0,.45));transition:transform 200ms}
 @keyframes plusP{50%{transform:scale(1.12)}}
 [data-drw]:hover [data-plus]{transform:scale(1.15)}
 
@@ -1435,7 +1435,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v203';
+const APP_VER = 'v204';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1757,7 +1757,7 @@ const SPOT_TXT = {"stand-1":[{"t":{"he":"גישה חזיתית","en":"Front acce
 SPOT_TXT['rav-ta'] = [{ t:{ he:'תא פתוח – מבט מקרוב', en:'Open bin – close-up' }, b:{ he:'לורם איפסום דולור סיט אמט, קונסקטורר אדיפיסינג אלית. סת אלמנקום ניסי נון ניבאה, דס איאקוליס וולופטה דיאם.', en:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' } }];
 const FAMILIES = [
   { id:'rav-ta', name:{ en:'Tilt Bins', he:'רב תא' }, sub:{ en:'Modular storage units with clear tilt-out bins, in six sizes, all 60 cm wide.', he:'פתרונות אחסון מודולריים לפריטים קטנים, רכיבים וחלקי חילוף. תאים שקופים, מגוון גדלים ואפשרויות התקנה המאפשרים לשמור על סביבת עבודה מסודרת ונגישה.' }, media:'TILT BINS FAMILY PHOTO' },
-  { id:'rav-ta-systems', name:{ en:'Tilt Bin Cabinets & Stands', he:'ארונות ומעמדי רב תא' }, sub:{ en:'Systems listed in the product sheet. SKUs, dimensions and photos are still missing.', he:'מערכות מטבלת המוצרים. מק״טים, מידות ותמונות חסרים.' }, media:'CABINETS & STANDS PHOTO' },
+  { id:'rav-ta-systems', name:{ en:'Tilt Bin Cabinets & Stands', he:'ארונות ומעמדי רב תא' }, sub:{ en:'Systems listed in the product sheet. SKUs, dimensions and photos are still missing.', he:'מערכות מטבלת המוצרים. מק״טים, מידות ותמונות חסרים.' }, media:'CABINETS & STANDS PHOTO', img:'assets/rav-systems-cover.webp' },
   { id:'picking', name:{ en:'Picking Bins', he:'ארקליות' }, sub:{ en:'Stackable open-front picking bins in four sizes.', he:'ארקליות פתוחות מלפנים, ניתנות להערמה, בארבעה גדלים.' }, media:'PICKING BINS PHOTO', img:'assets/picking-bins-cover.webp' },
   { id:'shelf-md', direct:'shelf-md', name:{ en:'Medium-Duty Shelving', he:'מדפים לעומס בינוני' }, sub:{ en:'Steel shelving for medium loads, in five widths, two heights and four layouts.', he:'מידוף פלדה לעומס בינוני, בחמישה רוחבים, שני גבהים וארבע תצורות חיבור.' }, media:'SHELVING PHOTO', img:'assets/shelving/shelf-cover-v2.webp' },
   { id:'locker', direct:'locker', name:{ en:'Lockers', he:'לוקרים' }, sub:{ en:'Steel lockers, 2 or 6 doors.', he:'לוקרים מפלדה, 2 או 6 דלתות.' }, media:'LOCKER PHOTO', img:'assets/lockers/locker-6-closed.webp' },
