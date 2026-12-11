@@ -1397,7 +1397,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v183';
+const APP_VER = 'v184';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1636,6 +1636,15 @@ mkP('iso-3040', 'sima-iso', 'מגש / סל ISO 30×40', 'ISO 30×40 Tray / Baske
   [{ type:'tray', h:'5', v:'std' }, 400, 308, 52, ISO_INF], [{ type:'tray', h:'10', v:'std' }, 400, 308, 102, ISO_INF], [{ type:'tray', h:'20', v:'std' }, 400, 308, 202, ISO_INF], [{ type:'tray', h:'10', v:'f' }, 300, 408, 102, ISO_INF], [{ type:'tray', h:'10', v:'noh' }, 400, 300, 100, ISO_INF],
   [{ type:'basket', h:'10', v:'std' }, 400, 300, 100, ISO_INF], [{ type:'basket', h:'10', v:'f' }, 300, 400, 100, ISO_INF], [{ type:'basket', h:'10', v:'handle' }, 400, 308, 102, ISO_INF]]);
 PRODUCTS['iso-3040'].opts[2].vals = PRODUCTS['iso-3040'].opts[2].vals.filter(x => !/^div/.test(x.v));
+const ISO_PH = new Set(["iso3040-bsk-blue", "iso3040-bsk-clear", "iso3040-bsk-cream", "iso3040-bsk-grey", "iso3040-bsk-grey-f", "iso3040-bsk-grey-handle", "iso3040-bsk-grey-lbl-blue", "iso3040-bsk-grey-lbl-green", "iso3040-bsk-grey-lbl-red", "iso3040-bsk-grey-lbl-white", "iso3040-bsk-grey-lbl-yellow", "iso3040-tray-blue", "iso3040-tray-blue-h20", "iso3040-tray-blue-h5", "iso3040-tray-clear", "iso3040-tray-clear-h20", "iso3040-tray-clear-h5", "iso3040-tray-cream", "iso3040-tray-cream-h20", "iso3040-tray-cream-h5", "iso3040-tray-grey", "iso3040-tray-grey-f", "iso3040-tray-grey-h5", "iso3040-tray-grey-lbl-blue", "iso3040-tray-grey-lbl-green", "iso3040-tray-grey-lbl-red", "iso3040-tray-grey-lbl-white", "iso3040-tray-grey-lbl-yellow", "iso3040-tray-grey-noh", "iso6040-bsk-blue", "iso6040-bsk-blue-h20", "iso6040-bsk-blue-h5", "iso6040-bsk-clear", "iso6040-bsk-clear-h20", "iso6040-bsk-clear-h5", "iso6040-bsk-cream", "iso6040-bsk-cream-h20", "iso6040-bsk-cream-h5", "iso6040-bsk-grey", "iso6040-bsk-grey-f", "iso6040-bsk-grey-h20", "iso6040-bsk-grey-h5", "iso6040-bsk-grey-handle", "iso6040-bsk-grey-lbl-blue", "iso6040-bsk-grey-lbl-green", "iso6040-bsk-grey-lbl-red", "iso6040-bsk-grey-lbl-white", "iso6040-bsk-grey-lbl-yellow"]);
+const ISO_C = O('c', 'צבע', 'Color', [['grey', 'אפור', 'Grey'], ['clear', 'שקוף', 'Clear'], ['blue', 'כחול', 'Blue'], ['cream', 'קרם', 'Cream']]);
+const ISO_L = O('lbl', 'תווית בידית', 'Handle label', [['none', 'ללא', 'None'], ['yellow', 'צהובה', 'Yellow'], ['red', 'אדומה', 'Red'], ['green', 'ירוקה', 'Green'], ['blue', 'כחולה', 'Blue'], ['white', 'לבנה', 'White']]);
+['iso-6040', 'iso-3040'].forEach(id => { const x = PRODUCTS[id], sz = id === 'iso-6040' ? '6040' : '3040', base = x.combos.map(c => ({ ...c, sel:{ ...c.sel, c:'grey', lbl:'none' } })), out = [];
+  const ph = sel => { const n = 'iso' + sz + '-' + (sel.type === 'tray' ? 'tray' : 'bsk') + '-' + sel.c + (sel.h !== '10' ? '-h' + sel.h : '') + (sel.v !== 'std' && sel.lbl === 'none' ? '-' + sel.v : '') + (sel.lbl !== 'none' ? '-lbl-' + sel.lbl : ''); return ISO_PH.has(n) ? ['assets/iso/' + n + '.webp'] : []; };
+  base.forEach(c => { out.push(c);
+    if (c.sel.v === 'std') ['clear', 'blue', 'cream'].forEach(cl => { const sel = { ...c.sel, c:cl }; if (ph(sel).length) out.push({ ...c, sel }); });
+    if (c.sel.h === '10' && (c.sel.type === 'tray' ? c.sel.v === 'std' : c.sel.v === 'handle')) ['yellow', 'red', 'green', 'blue', 'white'].forEach(l => { const sel = { ...c.sel, lbl:l }; if (ph(sel).length) out.push({ ...c, sel }); }); });
+  out.forEach(c => { c.gal = ph(c.sel); }); x.opts = [...x.opts, ISO_C, ISO_L]; x.combos = out; });
 mkP('sima-top', 'sima-iso', 'מערכת INDUSTRY + TOP למגשי ISO', 'INDUSTRY + TOP System for ISO Trays', [O('type', 'דגם', 'Model', [['cab2', 'ארון 2 טורים', '2-column cabinet'], ['cab3', 'ארון 3 טורים', '3-column cabinet'], ['cart', 'עגלה כפולה', 'Double cart']])],
   [[{ type:'cab2' }, 1324, 474, 1839, { rows:[RW('מגשים', 'Trays', 14)] }], [{ type:'cab3' }, 1964, 474, 1839, { rows:[RW('מגשים', 'Trays', 21)] }], [{ type:'cart' }, 1458, 540, 1485, { rows:[RW('מגשים', 'Trays', 14)] }]]);
 const TR = n => ({ rows:[RW('מגשים', 'Trays', n)] });
