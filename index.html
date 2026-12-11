@@ -117,9 +117,11 @@ button{cursor:pointer}
 [data-xf="0"]{transition-delay:calc(var(--xfd,600ms) * .6)!important;transition-duration:calc(var(--xfd,600ms) * .4)!important}
 @keyframes spGrow{from{opacity:0;scale:0}to{opacity:1;scale:1}}
 @keyframes spLine{from{clip-path:inset(var(--c0))}to{clip-path:inset(var(--c1))}}
-[data-sptag]{position:absolute;left:50%;top:50%;height:34px;width:max-content;box-sizing:border-box;transform:translateY(-50%);display:flex;align-items:center;padding:0 0 0 30px;max-width:0;overflow:hidden;white-space:nowrap;background:var(--accent);color:#3A4046;font:600 14px var(--font);border-radius:0 17px 17px 0;opacity:0;transition:max-width 320ms cubic-bezier(.4,0,.2,1),padding 320ms,opacity 160ms;pointer-events:none;z-index:-1}
+[data-sptag]{position:absolute;left:50%;top:50%;height:34px;line-height:34px;width:max-content;box-sizing:border-box;transform:translateY(-50%);display:flex;align-items:center;padding:0 0 0 30px;max-width:0;overflow:hidden;white-space:nowrap;background:var(--accent);color:#3A4046;font:600 14px var(--font);border-radius:0 17px 17px 0;opacity:0;transition:max-width 320ms cubic-bezier(.4,0,.2,1),padding 320ms,opacity 160ms;pointer-events:none;z-index:-1}
 [data-drw]:hover [data-sptag]{max-width:240px;padding-right:18px;opacity:1}
 [data-drw]:has([data-sptag]){overflow:visible}
+[data-drw]:has([data-sptag]) [data-target],[data-drw]:has([data-sptag]) [data-plus]{filter:none!important;transform:none!important}
+[data-drw]:has([data-sptag]) [data-target]::before,[data-drw]:has([data-sptag]) [data-target]::after{display:none}
 @keyframes famFade{from{opacity:0}to{opacity:1}}
 @keyframes famOpen{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 @font-face{font-family:'HL-H1';src:url(assets/fonts/heebo-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0030-0039,U+0041-005A,U+0061-007A;size-adjust:85.3%}
@@ -1412,7 +1414,7 @@ button{cursor:pointer}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v191';
+const APP_VER = 'v192';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
