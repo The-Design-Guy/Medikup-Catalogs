@@ -143,9 +143,9 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 [data-ppanel][data-fwrel="true"] [data-relgrid] button > span:first-child{aspect-ratio:auto!important;height:calc((var(--fwH) - 470px) / var(--relRows,2) - 8px)!important;background-size:contain!important;background-position:center bottom!important}
 [data-ppanel][data-fwrel="true"] [data-relgrid] button{padding:0!important}
 [data-ppanel][data-fwrel="true"] [data-famprods] > p{display:none}
-[role=dialog][data-side="true"]{min-height:calc(100dvh - 200px);justify-content:flex-end}
+[role=dialog][data-side="true"]{min-height:calc(100dvh - 200px);justify-content:flex-end;overflow:hidden}
 [role=dialog][data-side="true"] [data-spotbox]{position:absolute!important;inset:10px;width:auto!important;height:auto!important;margin:0!important;overflow:visible!important;background:transparent!important}
-[role=dialog][data-side="true"] [data-spotbox] > div[role=img]{background-size:contain!important;background-position:left center!important}
+[role=dialog][data-side="true"] [data-spotbox] > div[role=img]{background-size:contain!important;background-position:left center!important;left:-40px!important;right:40px!important}
 [role=dialog][data-side="true"] [data-spotbox] [data-xclose]{right:10px!important;left:auto!important;top:10px!important}
 [role=dialog][data-side="true"] > div:last-child{position:relative;z-index:1;width:calc(50% - 10px)}
 [data-fnav]{position:absolute;right:24px;bottom:24px;display:flex;gap:8px;z-index:2}
@@ -1441,7 +1441,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v208';
+const APP_VER = 'v209';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
