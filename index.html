@@ -1442,7 +1442,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v224';
+const APP_VER = 'v225';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1728,6 +1728,7 @@ addOpt('tonon', O('v', 'גרסה', 'Version', [['std', 'רגיל', 'Standard'], 
   [['d375', 1071, 399, 1850], ['d60', 1071, 624, 1850], ['wheels', 1095, 539, 1950], ['railsf', 1071, 474, 1896], ['railsbs', null, null, null], ['railsall', null, null, null]].map(([v, w, d, h]) => [{ l:'100', h:'185', c:'single', v }, w, d, h, SH5]));
 addOpt('king', O('r', 'מעקות', 'Rails', [['none', 'בלי', 'None'], ['lowall', 'נמוכים בכל המדפים', 'Low, all shelves'], ['lowmid', 'נמוכים במדפים האמצעיים', 'Low, middle shelves']]), [[{ s:'92x46', base:'legs', r:'lowall' }, 919, 459, 1986, SH4], [{ s:'92x46', base:'legs', r:'lowmid' }, null, null, null, SH4]]);
 addOpt('lafortezza', O('b', 'שדות', 'Bays', [['1', 'שדה אחד', '1 bay'], ['2', '2 שדות', '2 bays'], ['3', '3 שדות', '3 bays'], ['b2b', 'גב אל גב', 'Back to back']]), [[{ w:'97', d:'30', h:'200', b:'2' }, 2076, 327, 2003, SH5], [{ w:'97', d:'30', h:'200', b:'3' }, 3078, 327, 2003, SH5], [{ w:'97', d:'30', h:'200', b:'b2b' }, 1074, 647, 2003, SH5]]);
+['king', 'king-rails'].forEach(id => PRODUCTS[id].combos.forEach(c => { const n = id === 'king' ? 'king-' + c.sel.s + '-' + c.sel.base + (c.sel.r && c.sel.r !== 'none' ? '-' + c.sel.r : '') : 'king-r' + c.sel.s + '-' + c.sel.base; c.gal = ['assets/king/' + n + '.webp']; }));
 PRODUCTS['tonon'].combos.forEach(c => { const v = c.sel.v || 'std'; c.gal = ['assets/tonon/' + (v !== 'std' ? 'ton-100-185-' + v : 'ton-' + c.sel.l + '-' + c.sel.h + '-' + c.sel.c) + '.webp']; });
 PRODUCTS['lafortezza'].combos.forEach(c => { const n = 'lf-' + c.sel.w + '-' + c.sel.d + '-' + c.sel.h + (c.sel.b && c.sel.b !== '1' ? '-' + (c.sel.b === 'b2b' ? 'b2b' : 'b' + c.sel.b) : ''); c.gal = ['assets/lf/' + n + '.webp']; });
 PRODUCTS['shelf-md'].opts[2] = { ...PRODUCTS['shelf-md'].opts[2], vals:[...PRODUCTS['shelf-md'].opts[2].vals, { v:'h2', label:{ he:'ח – שתי פינות', en:'Two corners' } }] };
