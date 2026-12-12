@@ -115,7 +115,7 @@ button{cursor:pointer}
 [data-ppanel="true"] [style*="background:var(--line)"]{background:rgba(255,255,255,.18)!important}
 @keyframes navDrop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 [data-xf="0"]{transition-delay:calc(var(--xfd,600ms) * .6)!important;transition-duration:calc(var(--xfd,600ms) * .4)!important}
-[data-pimg] [data-xf]{--xfd:200ms!important;transition-duration:200ms!important}[data-pimg] [data-xf="0"]{transition-delay:120ms!important;transition-duration:80ms!important}[data-pimg] [style*="famFade"]{animation-duration:200ms!important}
+[data-pimg] [data-xf]{--xfd:200ms!important;transition:opacity 200ms linear!important}[data-pimg] [data-xf="1"]{z-index:1}[data-pimg] [data-xf="0"]{z-index:0;transition:opacity 0s linear 200ms!important}[data-pimg] [style*="famFade"]{animation-duration:200ms!important}
 @keyframes spGrow{from{opacity:0;scale:0}to{opacity:1;scale:1}}
 @keyframes spLine{from{clip-path:inset(var(--c0))}to{clip-path:inset(var(--c1))}}
 [data-sptag]{position:absolute;left:50%;top:50%;height:34px;line-height:34px;width:max-content;box-sizing:border-box;transform:translateY(-50%);display:flex;align-items:center;padding:0 0 0 30px;max-width:0;overflow:hidden;white-space:nowrap;background:var(--accent);color:#FFFFFF;font:600 14px var(--font);border-radius:0 17px 17px 0;opacity:0;transition:max-width 320ms cubic-bezier(.4,0,.2,1),padding 320ms,opacity 160ms;pointer-events:none;z-index:-1}
@@ -1442,7 +1442,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v219';
+const APP_VER = 'v220';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -2618,6 +2618,17 @@ class Component extends DCLogic {
     };
   }
 }
+</script>
+<script>
+// Left product image: when the photo URL changes, keep the old image on top until the new one has loaded, then fade the old one out over 200ms (A→B, no blank or white in between)
+(() => { const U = st => { const m = /url\((["']?)([^"')]+)\1\)/.exec(st || ''); return m ? m[2] : ''; };
+  new MutationObserver(ms => ms.forEach(m => { const el = m.target; if (m.attributeName !== 'style' || !el.matches || !el.matches('[data-pimg] [data-ph]')) return;
+    const a = U(m.oldValue), b = U(el.getAttribute('style')); if (!a || !b || a === b || +getComputedStyle(el).opacity < .5) return;
+    const r = el.getBoundingClientRect(); if (!r.width) return; const cs = getComputedStyle(el), g = document.createElement('div');
+    g.setAttribute('aria-hidden', 'true'); g.style.cssText = 'position:fixed;pointer-events:none;z-index:2;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;background:' + cs.backgroundPosition + ' / ' + cs.backgroundSize + ' no-repeat url("' + a + '");filter:' + cs.filter + ';opacity:1;transition:opacity 200ms linear';
+    document.body.appendChild(g); const img = new Image(); let done = false; const go = () => { if (done) return; done = true; requestAnimationFrame(() => { g.style.opacity = '0'; setTimeout(() => g.remove(), 260); }); };
+    img.onload = img.onerror = go; img.src = b; if (img.complete) go(); setTimeout(go, 1500); }))
+    .observe(document.documentElement, { subtree:true, attributes:true, attributeFilter:['style'], attributeOldValue:true }); })();
 </script>
 </body>
 </html>
