@@ -115,6 +115,7 @@ button{cursor:pointer}
 [data-ppanel="true"] [style*="background:var(--line)"]{background:rgba(255,255,255,.18)!important}
 @keyframes navDrop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 [data-xf="0"]{transition-delay:calc(var(--xfd,600ms) * .6)!important;transition-duration:calc(var(--xfd,600ms) * .4)!important}
+[data-pimg] [data-xf]{--xfd:200ms!important;transition-duration:200ms!important}[data-pimg] [data-xf="0"]{transition-delay:120ms!important;transition-duration:80ms!important}[data-pimg] [style*="famFade"]{animation-duration:200ms!important}
 @keyframes spGrow{from{opacity:0;scale:0}to{opacity:1;scale:1}}
 @keyframes spLine{from{clip-path:inset(var(--c0))}to{clip-path:inset(var(--c1))}}
 [data-sptag]{position:absolute;left:50%;top:50%;height:34px;line-height:34px;width:max-content;box-sizing:border-box;transform:translateY(-50%);display:flex;align-items:center;padding:0 0 0 30px;max-width:0;overflow:hidden;white-space:nowrap;background:var(--accent);color:#FFFFFF;font:600 14px var(--font);border-radius:0 17px 17px 0;opacity:0;transition:max-width 320ms cubic-bezier(.4,0,.2,1),padding 320ms,opacity 160ms;pointer-events:none;z-index:-1}
@@ -1441,7 +1442,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v218';
+const APP_VER = 'v219';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1740,6 +1741,11 @@ const SD = 'assets/draw/s/', SAV = new Set(['king-122x46-legs', 'king-122x46-whe
   'lafortezza-picking':c => 'lfp-' + c.sel.w + '-' + c.sel.d + '-' + c.sel.h + '-' + c.sel.a,
   'shelf-md':c => 'shelf-' + c.sel.w + '-' + c.sel.h + (c.sel.c !== 'single' ? '-' + c.sel.c : '') + (c.sel.dp !== '64' ? '-d' + c.sel.dp : '') };
 Object.keys(SDRAW).forEach(id => PRODUCTS[id].combos.forEach(c => { const n = SDRAW[id](c); if (SAV.has(n)) c.draw = SD + n + '.svg'; }));
+// shelves without their own drawing fall back to the closest drawing of the same layout; dimension labels still come from the combo
+const SFB = { 'shelf-md':c => { const L = c.sel.c !== 'single' ? '-' + c.sel.c : '', D = c.sel.dp !== '64' ? '-d' + c.sel.dp : ''; return ['shelf-120-200' + L + D, 'shelf-120-200' + L, 'shelf-' + c.sel.w + '-' + c.sel.h, 'shelf-120-200']; },
+  'tonon':c => c.sel.v !== 'std' ? ['ton-100-185-' + c.sel.v, 'ton-' + c.sel.l + '-' + c.sel.h, 'ton-100-185'] : ['ton-100-185-' + c.sel.c, 'ton-' + c.sel.l + '-' + c.sel.h, 'ton-100-185'],
+  'lafortezza-picking':c => ['lfp-' + c.sel.w + '-' + c.sel.d + '-200-' + c.sel.a, 'lfp-' + c.sel.w + '-' + c.sel.d + '-200-mix', 'lfp-97-30-200-mix'] };
+Object.keys(SFB).forEach(id => PRODUCTS[id].combos.forEach(c => { if (c.draw) return; const n = SFB[id](c).find(x => SAV.has(x)); if (n) c.draw = SD + n + '.svg'; }));
 // a product without options keeps no option bar
 // Dimension drawings (assets/draw/p) per option combination; lines and labels are drawn live by drawBox
 const PD = 'assets/draw/p/', PDRAW = {
