@@ -1443,7 +1443,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v233';
+const APP_VER = 'v234';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -2185,7 +2185,7 @@ class Component extends DCLogic {
     const famCount = f => Object.values(PRODUCTS).filter(p => p.fam === f.id).length;
     const famCols = dev.cols === 12 ? 3 : dev.sp3 === '1 / -1' ? 1 : 2;
     const families = FAMILIES.map((f, fi) => { const c = famCount(f); const pending = f.id !== 'rav-ta' && f.id !== 'picking';
-      const sl = this.slot('family-card:' + f.id, 'card', f.imgs || [f.id === 'rav-ta' ? 'assets/tiltbin-cover-v3.webp' : f.img], 'כרטיס משפחה: ' + this.tr(f.name));
+      const sl = this.slot('family-card:' + f.id, 'card', f.imgs || [f.id === 'rav-ta' ? 'assets/tiltbin-cover-v4.webp' : f.img], 'כרטיס משפחה: ' + this.tr(f.name));
       const open = s.famOpen === f.id, last = s.famLast === f.id, wide = (open || last) && famCols > 1, ci = fi % famCols, toEnd = ci < famCols - 1;
       const wsl = wide ? this.slot('family-wide:' + f.id, 'card', FAM_WIDE[f.id] || sl.imgs, 'תמונה רחבה: ' + this.tr(f.name)) : null;
       const cta = route => e => { if (e) e.stopPropagation(); this.go(route); };
