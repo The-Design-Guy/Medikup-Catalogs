@@ -453,6 +453,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
                     <div style="min-width:240px;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 36px rgba(16,24,32,.14);padding:6px;display:flex;flex-direction:column">
                       <sc-for list="{{ m.subs }}" as="u" hint-placeholder-count="4">
                         <button role="menuitem" onClick="{{ u.go }}" disabled="{{ u.soon }}" style="border:0;background:transparent;text-align:start;padding:11px 14px;border-radius:8px;font:500 15px var(--font);color:{{ u.fg }};display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:{{ u.cursor }};white-space:nowrap;transition:background 140ms, color 140ms" style-hover="{{ u.hov }}">{{ u.label }}<sc-if value="{{ u.soon }}" hint-placeholder-val="{{ false }}"><span style="font:600 11px var(--font);padding:2px 8px;border-radius:999px;background:var(--surface);color:var(--muted)">{{ L.soon }}</span></sc-if></button>
+                        <sc-if value="{{ u.hasKids }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;margin:-4px 0 4px"><sc-for list="{{ u.kids }}" as="k" hint-placeholder-count="3"><button role="menuitem" onClick="{{ k.go }}" style="border:0;background:transparent;text-align:start;padding:8px 14px;padding-inline-start:28px;border-radius:8px;font:400 14px var(--font);color:{{ k.fg }};cursor:pointer;white-space:nowrap;transition:background 140ms, color 140ms" style-hover="{{ k.hov }}">{{ k.label }}</button></sc-for></div></sc-if>
                       </sc-for>
                     </div>
                   </div>
@@ -511,6 +512,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
               <div style="display:grid;grid-template-rows:{{ m.mrows }};transition:grid-template-rows 260ms ease"><div style="overflow:hidden;min-height:0;display:flex;flex-direction:column;padding-inline-start:16px">
                 <sc-for list="{{ m.subs }}" as="u" hint-placeholder-count="3">
                   <button role="menuitem" onClick="{{ u.go }}" disabled="{{ u.soon }}" style="border:0;background:transparent;border-inline-start:2px solid var(--line);text-align:start;padding:0 16px;height:46px;font:500 16px var(--font);color:{{ u.fg }};display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:{{ u.cursor }}">{{ u.label }}<sc-if value="{{ u.soon }}" hint-placeholder-val="{{ false }}"><span style="font:600 11px var(--font);padding:2px 8px;border-radius:999px;background:var(--surface);color:var(--muted)">{{ L.soon }}</span></sc-if></button>
+                  <sc-if value="{{ u.hasKids }}" hint-placeholder-val="{{ false }}"><sc-for list="{{ u.kids }}" as="k" hint-placeholder-count="3"><button role="menuitem" onClick="{{ k.go }}" style="border:0;background:transparent;border-inline-start:2px solid var(--line);text-align:start;padding:0 16px;padding-inline-start:32px;height:40px;font:400 15px var(--font);color:{{ k.fg }};display:flex;align-items:center;cursor:pointer">{{ k.label }}</button></sc-for></sc-if>
                 </sc-for>
               </div></div>
             </div>
@@ -1443,7 +1445,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v234';
+const APP_VER = 'v235';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1809,15 +1811,20 @@ const FAM_INTRO = {
   'wire':{ he:'מדפי רשת לאחסון מאוורר ונקי, למחסנים ולמטבחים תעשייתיים.', en:'Wire shelving for ventilated, clean storage in stores and industrial kitchens.' },
   'premium':{ he:'מדפי פרימיום מסדרת לה פורטצה, לעומסים כבדים ולמראה מוקפד.', en:'Premium La Fortezza shelving for heavy loads and a refined look.' },
 };
+const RAV_STANDS = ['exclusive-cart', 'cart-120', 'stand-4-180', 'stand-1'];
 const T2 = (he, en) => ({ he, en });
 const IND_NAV = [
   { label:T2('פתרונות רב תא', 'Tilt Bin Solutions'), subs:[
     { label:T2('סטים בודדים', 'Single sets'), r:{ page:'family', id:'rav-ta' } },
-    { label:T2('תאים נעים', 'Sliding units'), r:{ page:'product', id:'deluxe' } },
+    { label:T2('תאים נעים', 'Sliding units'), kids:[
+      { label:T2('תא נע SMART', 'SMART sliding unit'), r:{ page:'product', id:'smart' } },
+      { label:T2('תא נע DELUXE עם 4 כנפיים', 'DELUXE sliding unit, 4 doors'), r:{ page:'product', id:'deluxe', v:'4-doors' } },
+      { label:T2('תא נע DELUXE עם 7 כנפיים', 'DELUXE sliding unit, 7 doors'), r:{ page:'product', id:'deluxe', v:'7-open' } },
+      { label:T2('תא נע DELUXE עם 10 כנפיים', 'DELUXE sliding unit, 10 doors'), r:{ page:'product', id:'deluxe', v:'10-doors' } }] },
     { label:T2('מחיצות רב תא', 'Tilt bin partitions'), r:{ page:'product', id:'partition-200' } },
-    { label:T2('מעמדים ועגלות', 'Stands & carts'), r:{ page:'family', id:'rav-ta-systems' } },
-    { label:T2('מתלי קיר', 'Wall rails'), r:{ page:'product', id:'wall-rail' } },
-    { label:T2('ארונות', 'Cabinets'), r:{ page:'product', id:'high-shutter' } }] },
+    { label:T2('מעמדים ועגלות', 'Stands & carts'), r:{ page:'family', id:'rav-ta-systems', v:'stands' } },
+    { label:T2('מתלי קיר', 'Wall rails'), kids:['60','120','200'].map(w => ({ label:T2('מתלה קיר ' + w + ' ס״מ', 'Wall rail ' + w + ' cm'), r:{ page:'product', id:'wall-rail', v:w } })) },
+    { label:T2('ארון מאובטח עם רב תא', 'Secure cabinet with tilt bins'), r:{ page:'product', id:'high-shutter' } }] },
   { label:T2('ארקליות', 'Picking Bins'), subs:[
     { label:T2('ארקליות - בסיס', 'Picking bins - basic'), r:{ page:'family', id:'picking' } },
     { label:T2('על מדפים', 'On shelving'), r:{ page:'product', id:'lafortezza-picking' } },
@@ -1896,7 +1903,7 @@ class Component extends DCLogic {
     let route = { page: 'home' };
     if (p[0] === 'industrial') route = { page: 'industrial' };
     else if (p[0] === 'intro') route = { page: 'intro' };
-    else if (p[0] === 'family' && p[1]) route = { page: 'family', id: p[1] };
+    else if (p[0] === 'family' && p[1]) route = { page: 'family', id: p[1], v: p[2] || null };
     else if (p[0] === 'product' && p[1]) route = { page: 'product', id: p[1], v: p[2] || null };
     else if (p[0] === 'project') route = { page: 'project', id: p[1] || 'p1' };
     else if (p[0] === 'medical') route = { page: 'medical' };
@@ -2208,8 +2215,8 @@ class Component extends DCLogic {
     const famDeskOk = R.page === 'family' && (R.id === 'rav-ta' || Object.values(PRODUCTS).some(p => p.fam === R.id));
     if (R.page === 'family') {
       const f = famOf(R.id) || FAMILIES[0];
-      fam.name = this.tr(f.name); fam.sub = this.tr(f.sub);
-      const items = Object.values(PRODUCTS).filter(p => p.fam === f.id);
+      fam.name = this.tr(f.name); fam.sub = this.tr(f.sub); if (R.v === 'stands') fam.name = lang === 'he' ? 'מעמדים ועגלות' : 'Stands & carts';
+      const items = Object.values(PRODUCTS).filter(p => p.fam === f.id && (R.v !== 'stands' || RAV_STANDS.includes(p.id)));
       const card = p => { const sl = this.slot('product-card:' + p.id, 'card', cardGalOf(p), 'כרטיס: ' + this.tr(p.name)); return { sl, layers:sl.layers, img:sl.imgs[0] || '', hasImg:sl.has, noImg:sl.none, name:this.tr(p.name), sub:p.variants ? `${p.variants.length} ${L.sizes}` : '', pending:!!p.pending, go:go({ page:'product', id:p.id }) }; };
       if (f.id === 'rav-ta') {
         const sc = 150 / 354;
@@ -2517,7 +2524,8 @@ class Component extends DCLogic {
       drawerLinks: [[T2('פתרונות', 'Solutions'), { page:'industrial' }], [T2('פרויקטים', 'Projects'), { page:'project', id:'p1' }], [T2('הסיפור שלי', 'My Story'), null], [T2('דברו איתי', 'Talk to me'), 'contact']].map(([l, r]) => { const soon = !r, act = r && r.page && (r.page === 'industrial' ? pageFlag === 'industrial' : R.page === r.page); return { label:this.tr(l), soon, fg:soon ? 'rgba(255,255,255,.38)' : act ? 'var(--accent)' : '#FFFFFF', cursor:soon ? 'default' : 'pointer', hov:soon ? '' : 'color:var(--accent)', go:soon ? undefined : () => { if (r === 'contact') this.setState({ menu:false, quote:{ item:lang === 'he' ? 'פנייה כללית' : 'General enquiry', sku:'—', sent:false } }); else { this.setState({ menu:false }); this.go(r); } } }; }),
       get indNavDesk() { return this.indNav.filter(m => m.hasSub); },
       indNav: IND_NAV.map((m, i) => { const hasSub = !!m.subs, open = s.navOpen === i, mopen = s.mNavOpen === i, cur = !hasSub && m.r && R.page === m.r.page;
-        const subs = (m.subs || []).map(u => { const soon = !u.r, act = u.r && R.page === u.r.page && R.id === u.r.id; return { label:this.tr(u.label), soon, go:soon ? undefined : () => { this.setState({ navOpen:null, mNavOpen:null, menu:false }); this.go(u.r); }, fg:soon ? 'var(--muted)' : act ? 'var(--primary)' : 'var(--ink)', cursor:soon ? 'default' : 'pointer', hov:soon ? '' : 'background:#EEF1F3;color:var(--primary)' }; });
+        const kidOf = k => { const act = R.page === k.r.page && R.id === k.r.id && (R.v || null) === (k.r.v || null); return { label:this.tr(k.label), go:() => { this.setState({ navOpen:null, mNavOpen:null, menu:false }); this.go(k.r); }, fg:act ? 'var(--primary)' : 'var(--ink)', hov:'background:#EEF1F3;color:var(--primary)' }; };
+        const subs = (m.subs || []).map(u => { const hasKids = !!u.kids, soon = !u.r && !hasKids, act = u.r && R.page === u.r.page && R.id === u.r.id && (R.v || null) === (u.r.v || null); return { hasKids, kids:(u.kids || []).map(kidOf), label:this.tr(u.label), soon, go:soon || hasKids ? undefined : () => { this.setState({ navOpen:null, mNavOpen:null, menu:false }); this.go(u.r); }, fg:soon ? 'var(--muted)' : act ? 'var(--primary)' : 'var(--ink)', cursor:soon || hasKids ? 'default' : 'pointer', hov:soon || hasKids ? '' : 'background:#EEF1F3;color:var(--primary)' }; });
         const nav = () => { if (m.r) { this.setState({ navOpen:null, menu:false }); this.go(m.r); } };
         return { label:this.tr(m.label), hasSub, open:open && hasSub, subs, rot:open ? 'rotate(180deg)' : 'none', bg:open ? '#EEF1F3' : 'transparent', fg:open || cur ? 'var(--primary)' : m.r || hasSub ? 'var(--ink)' : 'var(--muted)', cur:cur ? 'page' : undefined,
           enter:() => { if (hasSub) this.setState({ navOpen:i }); }, leave:() => { if (this.state.navOpen === i) this.setState({ navOpen:null }); },
@@ -2542,7 +2550,7 @@ class Component extends DCLogic {
       query: s.query, onQuery: e => this.setState({ query:e.target.value }), hasQuery: !!q, results, noResults: !!q && !results.length,
       fr: (() => { const EMPTY = { relLike:false, relCols:3, relRows:2, rD:{ t:'', b:'' }, fWide:false, rImgs:[], fImgs:[], spots:[], spHot:false, sp:null, spOn:false, spOut:false, layers:[], sizes:[], prods:[], table:[], feats:[], tabs:[], rel:[], projs:[] }; if (!(famDeskOk && dev.cols === 12)) return EMPTY;
         if (R.id !== 'rav-ta') {
-          const he4 = lang === 'he', tk = s.frTab || 'sizes', items = Object.values(PRODUCTS).filter(x => x.fam === R.id), hovI = s.frHov, fi = tk === 'feats' ? s.frFeatPick != null ? s.frFeatPick : 0 : null;
+          const he4 = lang === 'he', tk = s.frTab || 'sizes', items = Object.values(PRODUCTS).filter(x => x.fam === R.id && (R.v !== 'stands' || RAV_STANDS.includes(x.id))), hovI = s.frHov, fi = tk === 'feats' ? s.frFeatPick != null ? s.frFeatPick : 0 : null;
           const src = items.find(x => (x.features || []).length) || {}, feats = src.features || [], drawOf = x => ((x.combos || []).find(c => c.draw) || {}).draw || x.draw || ''; const dimOf = x => ({ ...(x.dims || {}), ...(((x.combos || []).find(c => c.dims) || {}).dims || {}) }), cmD = mm => mm ? this.fmt(mm / 10) : '—';
           const hasDraw = items.some(drawOf), showIdx = hovI != null && items[hovI] ? hovI : 0, featOn = tk === 'feats' && fi != null && feats[fi] && feats[fi].img;
           const relRav = items.some(x => x.relRav), sysAll = relRav ? Object.values(PRODUCTS).filter(x => x.fam === 'rav-ta-systems') : [], relCard = x => ({ name:this.tr(x.name), desc:(x.desc && this.tr(x.desc)) || (lang === 'he' ? 'לורם איפסום דולור סיט אמט, קונסקטורר אדיפיסינג אלית, סת אלמנקום ניסי נון ניבאה.' : 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.'), img:onDark(cardGalOf(x)[0] || ''), go:go({ page:'product', id:x.id }) });
