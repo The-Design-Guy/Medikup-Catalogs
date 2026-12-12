@@ -1443,7 +1443,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v232';
+const APP_VER = 'v233';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1792,7 +1792,7 @@ const FAMILIES = [
   { id:'salus', name:{ en:'SALUS Racks & Carts for ISO Trays', he:'SALUS – מתלים ועגלות למגשי ISO' }, sub:{ en:'', he:'' }, media:'SALUS PHOTO' },
   { id:'cab-office', name:{ en:'Office Cabinets', he:'ארונות משרדיים' }, sub:{ en:'', he:'' }, media:'OFFICE CABINET PHOTO' },
   { id:'cab-tech', name:{ en:'Technical Cabinets', he:'ארונות טכניים' }, sub:{ en:'', he:'' }, media:'TECHNICAL CABINET PHOTO' },
-  { id:'workbench', name:{ en:'Workbenches', he:'שולחנות עבודה' }, sub:{ en:'', he:'' }, media:'WORKBENCH PHOTO' },
+  { id:'workbench', name:{ en:'Workbenches', he:'שולחנות עבודה' }, sub:{ en:'', he:'' }, media:'WORKBENCH PHOTO', img:'assets/workbench/workbench-card.webp' },
   { id:'premium', name:{ en:'Premium Shelving (La Fortezza)', he:'מדפי פרימיום (לה פורטצה)' }, sub:{ en:'', he:'' }, media:'PREMIUM SHELVING PHOTO', img:'assets/premium-cover-2.webp' }
 ];
 FAMILIES.forEach(f => { if (FAM_SUB[f.id]) f.sub = FAM_SUB[f.id]; });
