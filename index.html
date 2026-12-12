@@ -1441,7 +1441,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v213';
+const APP_VER = 'v214';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -2257,7 +2257,7 @@ class Component extends DCLogic {
       prod.hasPhoto = !!cur; prod.noPhoto = !cur && !pgal && !p.img; prod.singleAr = vs.length ? '5/4' : '4/5';
       if (cur) { prod.photo = pgal ? pgal[gi] : cur.img; prod.photoAlt = this.tr(cur.name) + ' — ' + this.tr(p.color); prod.diagram = cur.diagram; prod.diagramAlt = (lang === 'he' ? 'איור טכני של ' : 'Technical illustration of ') + this.tr(cur.name); }
       prod.photos = (cur ? [{ src:prod.photo, alt:prod.photoAlt }] : pgal ? pgal.map((src, j) => ({ src, alt:this.tr(p.name) + ' — ' + (j + 1) + '/' + pgal.length, on:j === gi })) : p.img ? [{ src:p.img, alt:this.tr(p.name) }] : []).map(ph => ({ ...ph, fd:gsl.fade, op:ph.on === false ? 0 : 1, hid:ph.on === false ? 'true' : undefined, canZoom:(p.fam === 'rav-ta-systems' || p.fam === 'shelf-md') && ph.on !== false, zoom:() => this.setState({ lb:{ src:ph.src, alt:ph.alt } }) })); if (!cur && p.img) { prod.hasPhoto = true; prod.noPhoto = false; } prod.dimSvg = cur ? dimSvg(cur.n, L) : null; prod.dimSvgHl = cur ? dimSvg(cur.n, L, this.state.dimHl, k => this.setState({ dimHl:k })) : null; prod.diagrams = cur ? [{ src:prod.diagram, alt:prod.diagramAlt }] : [];
-      { const shown = (prod.photos.find(ph => ph.op === 1) || {}).src, sx = shown && SPOT_XY[shown.split('?')[0]], txt = sx && SPOT_TXT[sx.k], sOpen = s.spot && s.spot.g === gid + '|' + shown ? s.spot.i : -1, seenS = !!(s.spotSeen || {})[p.id];
+      { const shown = (prod.photos.find(ph => ph.op === 1) || {}).src, sx = shown && SPOT_XY[shown.split('?')[0]], txt = sx && SPOT_TXT[sx.k], sOpen = s.spot && (s.spot.g === gid + '|' + shown || (p.id === 'sima-top' && /\/top-[23]-/.test(shown) && s.spot.g.indexOf('sima-top') === 0 && (s.spot.g.match(/\/top-([23])-/) || [])[1] === (shown.match(/\/top-([23])-/) || [])[1])) ? s.spot.i : -1, seenS = !!(s.spotSeen || {})[p.id];
         const ok = !!(sx && txt && dev.cols === 12 && !gsl.overridden); if (ok) prod.drw = null;
         const sq = ok && sx.seq && sOpen >= 0 ? sx.seq : null; const pq = sq ? (sx.pop || sq) : null; let kk = 0, lk = 0; if (ok && sx.seq) { if (sq) { kk = ((s.spStep || 0) % pq.length + pq.length) % pq.length; lk = sx.seqMap ? sx.seqMap[kk] : kk; } prod.photos = [...prod.photos.map(ph => sq ? { ...ph, op:0, hid:'true', canZoom:false } : ph), ...sx.seq.map((src, j) => ({ src, alt:'', fd:450, op:sq && j === lk ? 1 : 0, hid:sq && j === lk ? undefined : 'true', canZoom:false }))]; } if (ok && sx.frame && sq && prod.slides && prod.slides.length === 1 && prod.slides[0].layers) prod.slides = [{ ...prod.slides[0], layers:[...prod.slides[0].layers.map(l => ({ ...l, op:0 })), ...sx.seq.map((src, j) => ({ src, op:j === lk ? 1 : 0, fd:450 }))] }];
         const mark = () => { const sn = { ...(this.state.spotSeen || {}) }; if (!sn[p.id]) { sn[p.id] = 1; try { localStorage.setItem('mk-spot-seen', JSON.stringify(sn)); } catch (e) {} } return sn; };
