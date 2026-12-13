@@ -80,10 +80,6 @@ button{cursor:pointer}
 
 [data-ppanel="true"]{background:var(--ink);border-radius:var(--r);padding:36px 36px 40px;align-self:start;box-sizing:border-box;height:calc(100vh - 200px);height:calc(100dvh - 200px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
 
-[data-dev="Mobile"] [data-tabnav]{top:106px!important;right:0!important;left:0!important;width:auto!important;flex-direction:row!important;gap:6px!important;overflow-x:auto;scrollbar-width:none;padding:0 var(--m) 4px;box-sizing:border-box}
-[data-dev="Mobile"] section[data-screen-label="Product"],[data-dev="Mobile"] section[data-screen-label^="Family"]{padding-top:84px!important}
-[data-dev="Mobile"] [data-tabnav]::-webkit-scrollbar{display:none}
-[data-dev="Mobile"] [data-tabnav] > button{flex:0 0 auto;border-radius:999px!important;padding:9px 14px!important;white-space:nowrap;font-size:13px!important}
 [data-dev="Mobile"] [data-pimg][data-fwide="true"]{display:none!important}
 [data-dev="Mobile"] [data-ppanel][data-fwide="true"],[data-dev="Mobile"] [data-ppanel][data-fwrel="true"]{grid-row:1!important;padding:16px 16px 24px!important;animation:none!important}
 [data-dev="Mobile"] [data-ppanel] [data-fimg]{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;aspect-ratio:1/1;order:-1;margin:0 0 4px;background:#fff}
@@ -108,6 +104,16 @@ button{cursor:pointer}
 [data-dev="Mobile"] [data-ppanel="true"] div[role="radiogroup"]{margin-top:0!important}
 [data-dev="Mobile"] [data-ppanel="true"] div[role="radiogroup"] > button:nth-of-type(n+4){margin-top:0!important}
 [data-dev="Mobile"] [data-ppanel="true"] div[role="radiogroup"] > button:nth-of-type(n+4) > span:last-child{margin-top:0!important}
+[data-tabnavm]{display:none}
+[data-dev="Mobile"] [data-tabnav]{display:none!important}
+[data-dev="Mobile"] [data-tabnavm]{display:flex;flex-wrap:wrap;gap:8px;grid-column:1 / -1;grid-row:1;margin:20px 0 20px}
+[data-dev="Mobile"] [data-tabnavm] > button{border:0;border-radius:999px;background:var(--surface);padding:9px 14px;font:600 13px/1.2 var(--font);cursor:pointer;white-space:nowrap}
+[data-dev="Mobile"] section[data-screen-label="Product"],[data-dev="Mobile"] section[data-screen-label^="Family"]{padding-top:0!important;row-gap:0!important}
+[data-dev="Mobile"] [data-pimg="true"]{grid-row:2!important;background:var(--ink);border-radius:var(--r) var(--r) 0 0;padding:10px 10px 0;box-sizing:border-box}
+[data-dev="Mobile"] [data-pimg="true"] [data-sbox],[data-dev="Mobile"] [data-pimg="true"] [data-pscroll]{background:#FFFFFF!important;border-radius:calc(var(--r) - 6px)}
+[data-dev="Mobile"] [data-pimg="true"] [data-optbox]{background:#FFFFFF;border-radius:calc(var(--r) - 6px);padding:8px 12px!important;margin-top:10px!important}
+[data-dev="Mobile"] [data-ppanel="true"]{grid-row:3!important;margin-top:0!important;border-radius:0 0 var(--r) var(--r)!important}
+[data-dev="Mobile"] [data-ppanel][data-fwide="true"],[data-dev="Mobile"] [data-ppanel][data-fwrel="true"]{grid-row:2!important;border-radius:var(--r)!important}
 [data-ppanel="true"] [style*="background: var(--primary)"][aria-hidden]{background:var(--accent)!important}
 [data-ppanel="true"] [data-pcta]{margin-top:auto!important;padding-top:24px}
 [data-ppanel="true"] [data-share]{background:transparent!important;border:0!important;color:var(--accent)!important;padding:0!important;height:auto!important;box-shadow:none!important;transition:color 500ms ease!important}
@@ -718,6 +724,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 
     <sc-if value="{{ famRavDesk }}" hint-placeholder-val="{{ false }}">
       <section data-screen-label="Family rav-ta" style="max-width:var(--maxw);margin:0 auto;padding:24px var(--m) 0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--g)">
+        <nav data-tabnavm="1" aria-label="{{ fr.title }}"><sc-for list="{{ fr.tabs }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.go }}" aria-current="{{ t.cur }}" style="color:{{ t.fg }}">{{ t.label }}</button></sc-for></nav>
         <div data-pimg="true" data-wide="true" data-fwide="{{ fr.fWide }}" style="--pImgH:calc(100dvh - 200px);grid-column:8 / span 5;grid-row:1;position:relative;min-width:0">
           <div data-sbox="1" style="position:relative;height:var(--pImgH)">
             <sc-for list="{{ fr.layers }}" as="ly" hint-placeholder-count="1"><div data-sly="1" role="img" aria-label="{{ ly.alt }}" data-xf="{{ ly.op }}" style="--xfd:1000ms;position:absolute;inset:0;background:{{ ly.bg }} url({{ ly.src }});opacity:{{ ly.op }};transition:opacity 1000ms ease"></div></sc-for>
@@ -876,6 +883,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 
     <sc-if value="{{ pProduct }}" hint-placeholder-val="{{ false }}">
       <section data-screen-label="Product" style="max-width:var(--maxw);margin:0 auto;padding:24px var(--m) 0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--g);row-gap:32px">
+        <sc-if value="{{ pTabsOn }}" hint-placeholder-val="{{ false }}"><nav data-tabnavm="1" aria-label="{{ prod.title }}"><sc-for list="{{ pTabs }}" as="t" hint-placeholder-count="5"><button onClick="{{ t.go }}" aria-current="{{ t.cur }}" style="color:{{ t.fg }}">{{ t.label }}</button></sc-for></nav></sc-if>
         <div data-pimg="{{ deskProd }}" data-fwide="{{ pFeatWide }}" data-imgout="{{ imgOut }}" data-wide="{{ prod.wideImg }}" style="--pImgH:{{ pImgH }};--optIn:{{ pOptIn }};--optExt:{{ pOptExt }};grid-column:var(--spA);grid-row:var(--heroRow);position:relative;display:flex;flex-direction:column;gap:12px;min-width:0">
           <sc-if value="{{ pTabDiag }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:2% 3% 2% 1%;animation:famFade 360ms ease both">{{ pDrawEl }}</div></sc-if>
           
@@ -937,7 +945,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
           </sc-if>
             </sc-if>
           <sc-if value="{{ pOptsShow }}" hint-placeholder-val="{{ false }}">
-              <div style="opacity:{{ pOptsOp }};pointer-events:{{ pOptsPe }};transition:opacity 1000ms ease;display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:12px;align-items:center">
+              <div data-optbox="1" style="opacity:{{ pOptsOp }};pointer-events:{{ pOptsPe }};transition:opacity 1000ms ease;display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:12px;align-items:center">
                 <sc-for list="{{ pOptsUnder }}" as="og" hint-placeholder-count="2">
                   <sc-if value="{{ og.isToggle }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px;width:calc(100% - var(--optIn) + var(--optExt));align-self:flex-start;margin-inline-start:var(--optIn)"><sc-for list="{{ og.tlist }}" as="tt" hint-placeholder-count="1"><div style="display:flex;align-items:center;gap:12px;min-height:40px">
                   <span aria-hidden="true" style="flex:0 0 22px;width:22px;height:22px;background:var(--ink);-webkit-mask:center / contain no-repeat url({{ tt.ic }});mask:center / contain no-repeat url({{ tt.ic }})"></span>
@@ -1490,7 +1498,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v245';
+const APP_VER = 'v246';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
