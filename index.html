@@ -654,7 +654,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
     <sc-if value="{{ mtOn }}" hint-placeholder-val="{{ false }}">
       <div data-mtbar="1" dir="{{ dir }}" style="position:sticky;top:66px;z-index:29;background:var(--ink)">
         <div style="position:relative;z-index:2;display:flex;align-items:center;gap:4px;padding:0 var(--m);height:48px">
-          <div style="display:{{ mtNumsDisp }};align-items:center;gap:4px"><sc-for list="{{ mtTabs }}" as="t" hint-placeholder-count="6"><button onClick="{{ t.goM }}" aria-label="{{ t.label }}" aria-current="{{ t.cur }}" style="border:0;background:transparent;width:34px;height:34px;border-radius:50%;font:{{ t.nfw }} 16px var(--font);color:{{ t.nfg }};cursor:pointer">{{ t.n }}</button></sc-for></div>
+          <div style="display:{{ mtNumsDisp }};align-items:center;gap:4px"><sc-for list="{{ mtTabs }}" as="t" hint-placeholder-count="6"><button onClick="{{ t.goM }}" aria-label="{{ t.label }}" aria-current="{{ t.cur }}" style="border:0;background:{{ t.nbg }};width:30px;height:30px;margin:0 2px;border-radius:50%;padding:0;font:{{ t.nfw }} 15px/30px var(--font);color:{{ t.nfg }};cursor:pointer">{{ t.n }}</button></sc-for></div>
           <div style="flex:1"></div>
           <button onClick="{{ mtToggle }}" aria-expanded="{{ mtOpen }}" aria-label="{{ mtLabel }}" style="border:0;background:transparent;width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#FFFFFF;cursor:pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transition:transform 220ms ease;transform:{{ mtRot }}"><path d="M6 9l6 6 6-6"></path></svg></button>
         </div>
@@ -1573,7 +1573,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v263';
+const APP_VER = 'v264';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -2774,7 +2774,7 @@ class Component extends DCLogic {
     };
     { const src = V.isMobile && V.famRavDesk ? V.fr.tabs : V.isMobile && V.pProduct && V.pTabsOn ? V.pTabs : null;
       V.mtOn = !!(src && src.length);
-      V.mtTabs = (src || []).map(t => ({ ...t, nfg:t.cur ? 'var(--accent)' : '#FFFFFF', nfw:t.cur ? '700' : '400', ibg:t.cur ? 'var(--accent)' : 'transparent', ifw:t.cur ? '600' : '400', goM:() => { this.setState({ mtOpen:false }); t.go(); try { window.scrollTo(0, 0); } catch (e) {} } })); }
+      V.mtTabs = (src || []).map(t => ({ ...t, nfg:t.cur ? '#1D2327' : '#FFFFFF', nbg:t.cur ? 'var(--accent)' : 'transparent', nfw:t.cur ? '600' : '400', ibg:t.cur ? 'var(--accent)' : 'transparent', ifw:t.cur ? '600' : '400', goM:() => { this.setState({ mtOpen:false }); t.go(); try { window.scrollTo(0, 0); } catch (e) {} } })); }
     return V;
   }
 }
