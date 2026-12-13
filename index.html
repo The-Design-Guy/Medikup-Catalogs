@@ -1661,7 +1661,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v281';
+const APP_VER = 'v282';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -2164,6 +2164,8 @@ class Component extends DCLogic {
   mfStep(d) { const sc = document.querySelector('[data-mfscroll]'); if (!sc) return; const cards = [...sc.children], rtl = getComputedStyle(sc).direction === 'rtl', x0 = sc.getBoundingClientRect(); let cur = 0, best = 1e9; cards.forEach((c, i) => { const r = c.getBoundingClientRect(), off = Math.abs(rtl ? x0.right - r.right : r.left - x0.left); if (off < best) { best = off; cur = i; } }); const t = cards[Math.max(0, Math.min(cards.length - 1, cur + d))]; if (t) sc.scrollTo({ left:t.offsetLeft - (rtl ? sc.clientWidth - t.offsetWidth - parseFloat(getComputedStyle(sc).paddingRight || 0) : 0), behavior:'smooth' }); }
   famToggle(id) {
     const prev = this.state.famOpen, open = prev === id ? null : id;
+    if (!this._famLock) { this._famLock = e => { if (this.state.famOpen && this.device === 'Mobile' && document.querySelector('[data-mfam="1"]') && Date.now() - (this._famOpenT || 0) > 700) e.preventDefault(); }; document.addEventListener('wheel', this._famLock, { passive:false, capture:true }); document.addEventListener('touchmove', this._famLock, { passive:false, capture:true }); }
+    if (open) this._famOpenT = Date.now();
     clearTimeout(this._famT);
     this.setState({ famOpen:open, famLast:prev && prev !== open ? prev : null, hov:null }); if (open && this.device === 'Mobile') setTimeout(() => { if (this.state.famOpen === open) this.setState({ hov:{ id:'family-wide:' + open, t0:Date.now() } }); }, 80);
     if (open && this.device === 'Mobile') setTimeout(() => { const el = document.querySelector('[data-famcell="' + open + '"]'); if (el) el.scrollIntoView({ behavior:'smooth', block:'start' }); }, 60);
