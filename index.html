@@ -150,6 +150,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 [role=dialog][data-side="true"] [data-spotbox] > div[role=img][style*="deluxe-sizes"]{left:0!important;right:0!important}
 [data-mfam="0"],[data-mfam="1"]{bottom:auto!important;height:100%;transition:width 520ms cubic-bezier(.4,0,.2,1), height 520ms cubic-bezier(.4,0,.2,1), box-shadow 300ms ease!important}
 [data-mfam="1"]{height:calc(var(--vh,100dvh) - 66px - 74px - 2 * var(--m))}
+[data-mfam] .fw-x{inset-inline-end:auto!important;right:14px!important;left:auto!important}
 [data-mfam] .fw-wide{width:100%!important;bottom:auto!important;height:56%}
 [data-mfam] .fw-side{top:auto!important;width:100%!important;height:44%;padding:20px!important;transform:none!important}
 [data-mfam="0"] .fw-side{opacity:0!important}
@@ -661,7 +662,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
               <div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,var(--surface) 0 12px,color-mix(in srgb,var(--surface),var(--ink) 5%) 12px 24px);display:flex;align-items:flex-start;padding:14px;font:500 11px var(--font);letter-spacing:.08em;color:var(--muted)">{{ f.media }}</div>
               <sc-if value="{{ f.showWide }}" hint-placeholder-val="{{ false }}"><div class="fw-wide" style="position:absolute;top:0;bottom:0;inset-inline-end:0;width:{{ f.wideW }};overflow:hidden;z-index:1;opacity:{{ f.wideOp }};transition:opacity 520ms ease, width 520ms cubic-bezier(.4,0,.2,1)"><sc-for list="{{ f.wlayers }}" as="ly" hint-placeholder-count="1"><div role="img" aria-label="{{ f.name }}" data-sid="{{ ly.sid }}" data-xf="{{ ly.op }}" style="--xfd:800ms;position:absolute;inset:0;background:center / cover no-repeat url({{ ly.src }});opacity:{{ ly.op }};transform:{{ ly.tf }};transition:{{ ly.tr }}"></div></sc-for></div></sc-if>
               <div style="position:absolute;inset:0;opacity:{{ f.narrowOp }};transition:opacity 520ms ease"><sc-for list="{{ f.layers }}" as="ly" hint-placeholder-count="1"><div role="img" aria-label="{{ f.name }}" data-sid="{{ ly.sid }}" data-xf="{{ ly.op }}" style="--xfd:800ms;position:absolute;inset:0;background:center / cover no-repeat url({{ ly.src }});opacity:{{ ly.op }};transform:{{ ly.tf }};transition:{{ ly.tr }}"></div></sc-for></div>
-              <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position:absolute;top:14px;inset-inline-end:14px;z-index:3;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 1px 4px rgba(16,24,32,.18);display:flex;align-items:center;justify-content:center;color:var(--ink);animation:famFade 400ms ease both"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></span></sc-if>
+              <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><span class="fw-x" aria-hidden="true" style="position:absolute;top:14px;inset-inline-end:14px;z-index:3;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 1px 4px rgba(16,24,32,.18);display:flex;align-items:center;justify-content:center;color:var(--ink);animation:famFade 400ms ease both"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></span></sc-if>
               <div class="fw-side" style="position:absolute;top:0;bottom:0;inset-inline-start:0;z-index:3;box-sizing:border-box;width:calc((100% - 7 * var(--g)) * 3 / 8 + 2 * var(--g));padding:28px 28px 28px;display:flex;flex-direction:column;gap:12px;background:var(--ink);opacity:{{ f.sideOp }};transform:{{ f.sideTf }};pointer-events:{{ f.sidePE }};transition:opacity 420ms ease {{ f.sideDelay }}, transform 520ms cubic-bezier(.2,.8,.2,1) {{ f.sideDelay }}">
                 <span style="font:var(--wh3) calc(var(--h3) * 1.15)/1.2 var(--font);color:var(--accent)">{{ f.name }}</span>
                 <p style="margin:0;font:400 var(--body)/1.6 var(--font);color:rgba(255,255,255,.9);text-wrap:pretty">{{ f.intro }}</p>
@@ -1458,7 +1459,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v240';
+const APP_VER = 'v241';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1957,7 +1958,7 @@ class Component extends DCLogic {
   famToggle(id) {
     const prev = this.state.famOpen, open = prev === id ? null : id;
     clearTimeout(this._famT);
-    this.setState({ famOpen:open, famLast:prev && prev !== open ? prev : null, hov:null });
+    this.setState({ famOpen:open, famLast:prev && prev !== open ? prev : null, hov:null }); if (open && this.device === 'Mobile') setTimeout(() => { if (this.state.famOpen === open) this.setState({ hov:{ id:'family-wide:' + open, t0:Date.now() } }); }, 80);
     if (open && this.device === 'Mobile') setTimeout(() => { const el = document.querySelector('[data-famcell="' + open + '"]'); if (el) el.scrollIntoView({ behavior:'smooth', block:'start' }); }, 60);
     if (prev && prev !== open) this._famT = setTimeout(() => this.setState({ famLast:null }), 560);
   }
