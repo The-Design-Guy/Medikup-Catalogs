@@ -790,7 +790,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
     <sc-if value="{{ famRavDesk }}" hint-placeholder-val="{{ false }}">
       <section data-screen-label="Family rav-ta" style="max-width:var(--maxw);margin:0 auto;padding:24px var(--m) 0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--g)">
         <sc-if value="{{ fr.tFeats }}" hint-placeholder-val="{{ false }}"><div data-mfeat="1" style="grid-column:1 / -1;grid-row:2;flex-direction:column;gap:16px;margin-bottom:40px">
-          <h1 style="margin:0;font:var(--wh1) 26px/1.15 var(--font);color:var(--ink)">{{ fr.h1 }}</h1>
+          <h1 style="margin:0;font:var(--wh1) 26px/1.15 var(--font);color:var(--accent)">{{ fr.h1 }}</h1>
           <div data-mfscroll="1" style="display:flex;gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline-end:calc(-1 * var(--m));padding-inline-end:var(--m)">
             <sc-for list="{{ fr.feats }}" as="f" hint-placeholder-count="3"><article style="flex:0 0 calc((var(--vw,100vw) - 2 * var(--m) - 5 * var(--g)) / 6 * 5 + 4 * var(--g));scroll-snap-align:start;background:var(--ink);border-radius:var(--r);padding:10px 10px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
               <div role="img" aria-label="{{ f.title }}" style="aspect-ratio:1/1;border-radius:calc(var(--r) - 6px);background:#2A3035 center / {{ f.fit }} no-repeat url({{ f.img }})"></div>
@@ -1573,7 +1573,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v260';
+const APP_VER = 'v261';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
