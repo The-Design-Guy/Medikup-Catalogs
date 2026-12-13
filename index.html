@@ -126,7 +126,7 @@ button{cursor:pointer}
 [data-dev="Mobile"] [data-ppanel][data-ttable="true"] h1{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 [data-dev="Mobile"] [data-ppanel][data-ttable="true"] [data-h1aside]{display:inline}
 [data-dev="Mobile"] [data-ppanel][data-ttable="true"]{grid-row:2!important;border-radius:var(--r)!important;margin-bottom:20px!important}
-[data-dev="Mobile"] section:has([data-ttable="true"]) [data-pimg="true"]{grid-row:3!important;background:transparent!important;padding:0!important;border-radius:0!important}
+[data-dev="Mobile"] section:has([data-ttable="true"]) [data-pimg="true"]{grid-row:3!important;background:transparent!important;padding:0!important;border-radius:0!important;margin-top:20px!important}
 [data-dev="Mobile"]{--dlOff:7px;--dlFs:12px}
 [data-dev="Mobile"] [data-ppanel][data-ttable="true"] h1{font-size:22px!important;white-space:nowrap}
 [data-dev="Mobile"] [data-ppanel][data-ttable="true"] table{font-size:12.5px!important}
@@ -1539,7 +1539,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v249';
+const APP_VER = 'v250';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
