@@ -376,6 +376,14 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
   </aside>
 </sc-if>
 
+<sc-if value="{{ tmpCtl }}" hint-placeholder-val="{{ false }}">
+  <div dir="ltr" aria-label="Preview controls (temporary)" style="position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:9999;display:flex;flex-direction:column;gap:6px;padding:6px;background:rgba(255,255,255,.92);border:1px solid #E3E6E9;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.14)">
+    <sc-for list="{{ tmpDev }}" as="o" hint-placeholder-count="3">
+      <button onClick="{{ o.go }}" aria-pressed="{{ o.on }}" style="border:1px solid #E3E6E9;background:{{ o.bg }};color:{{ o.fg }};padding:7px 10px;border-radius:8px;font:600 12px Heebo;cursor:pointer;min-width:72px">{{ o.label }}</button>
+    </sc-for>
+    <button onClick="{{ toggleGrid }}" aria-pressed="{{ gridOn }}" style="border:1px solid #E3E6E9;background:{{ tmpGrid.bg }};color:{{ tmpGrid.fg }};padding:7px 10px;border-radius:8px;font:600 12px Heebo;cursor:pointer;min-width:72px">{{ tmpGrid.label }}</button>
+  </div>
+</sc-if>
 <main ref="{{ canvasRef }}" style="flex:1;min-width:0;overflow:{{ mainOv }};height:{{ mainH }};padding:{{ canvasPad }};display:flex;justify-content:center;align-items:flex-start">
   <div data-screen-label="Site preview" class="{{ fontCls }}" dir="{{ dir }}" lang="{{ lang }}" style="{{ frameStyle }}">
 
@@ -1443,7 +1451,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v237';
+const APP_VER = 'v238';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1891,7 +1899,7 @@ class Component extends DCLogic {
     this.state = {
       draft: saved?.draft || defConfig(), published: saved?.published || defConfig(),
       hotspots: saved?.hotspots || clone(DEF_HOTSPOTS),
-      site: h.site, route: h.route, device: saved?.device || 'Desktop', viewAs: 'admin', grid: false, tab: 'theme', scope: 'shared',
+      site: h.site, route: h.route, devOv: (() => { try { return sessionStorage.getItem('mk_devov') || null; } catch (e) { return null; } })(), device: saved?.device || 'Desktop', viewAs: 'admin', grid: false, tab: 'theme', scope: 'shared',
       lang: 'he', unit: null, assume: 'mm', sampleFiles: false, query: '', menu: false, thumb: 0, copied: false,
       pop: null, hsEdit: false, hsProduct: 'rav-ta', quote: null, importOpen: false, importErr: '',
       demo: { customer: 'standard' }, cw: 1200, famTab: 'products', famIdx: 0,
@@ -1971,6 +1979,7 @@ class Component extends DCLogic {
   get touch() { return this.device !== 'Desktop'; }
   get device() {
     if (!this.state.site) return this.state.device;
+    if (this.state.devOv) return this.state.devOv;
     const w = window.innerWidth; return w <= 560 ? 'Mobile' : w <= 1024 ? 'Tablet' : 'Desktop';
   }
   themeFor(cat) { const t = this.cfg.theme; return { ...t.shared, ...(cat ? t[cat] : {}) }; }
@@ -2157,7 +2166,7 @@ class Component extends DCLogic {
     const rb = t.btn === 'pill' ? '999px' : t.btn === 'square' ? '4px' : '8px';
     const sh = t.shadow === 'soft' ? '0 1px 2px rgba(16,24,32,.04),0 10px 30px rgba(16,24,32,.06)' : 'none';
     const zoom = s.site ? 1 : Math.min(1, ((s.cw || 1200) - 48) / dev.w);
-    const fw = s.site ? '100%' : dev.w + 'px';
+    const fw = s.site ? (s.devOv && s.devOv !== 'Desktop' ? dev.w + 'px' : '100%') : dev.w + 'px';
     const frameStyle = `position:relative;width:${fw};zoom:${zoom};min-height:100%;background:${t.bg};color:${t.ink};font-family:${t.font === 'Heebo' ? "'HL-B'," : ''}'${t.font}',Heebo,sans-serif;${s.site ? '' : 'box-shadow:0 0 0 1px #E3E6E9,0 20px 60px rgba(0,0,0,.08);border-radius:10px;overflow:clip;'}` +
       `--primary:${t.primary};--accent:${t.accent};--ink:${t.ink};--muted:${t.muted};--bg:${t.bg};--surface:${t.surface};--line:${t.line};--onp:${onp};--accentInk:${accentInk};--font:${t.font === 'Heebo' ? "'HL-B'," : ''}'${t.font}',Heebo,sans-serif;--wh1:${t.wH1};--wh2:${t.wH2};--wh3:${t.wH3};--r:${t.radius}px;--rb:${rb};--sh:${sh};` +
       `--maxw:1440px;--hdrMax:${dev.cols === 12 ? 'none' : '1440px'};--hdrPad:${dev.cols === 12 ? 40 : dev.m}px;--m:${dev.m}px;--g:${dev.g}px;--cols:${dev.cols};--h1:${dev.h1}px;--h2:${dev.h2}px;--h3:${dev.h3}px;--body:${dev.body}px;--sec:${Math.round(dev.sec * dens)}px;` +
@@ -2433,6 +2442,9 @@ class Component extends DCLogic {
       deviceOpts: this.seg(['Desktop','Tablet','Mobile'], s.device, v => { this.setState({ device:v }); this.persist({ device:v }); }),
       viewOpts: this.seg([{ v:'admin', label:'Admin preview' }, { v:'public', label:'Public visitor' }], s.viewAs, v => this.setState({ viewAs:v })),
       gridOn: s.grid, toggleGrid: () => this.setState({ grid:!s.grid }),
+      // TEMP floating preview controls (site mode): device override + grid
+      tmpCtl: !!s.site, tmpDev: ['Desktop', 'Tablet', 'Mobile'].map(d => { const on = this.device === d; return { label:d, on, bg:on ? '#1D2327' : '#fff', fg:on ? '#fff' : '#1D2327', go:() => { const v = d === 'Desktop' && window.innerWidth > 1024 ? null : d; try { v ? sessionStorage.setItem('mk_devov', v) : sessionStorage.removeItem('mk_devov'); } catch (e) {} this.setState({ devOv:v }); } }; }),
+      tmpGrid: { label:'GRID ' + (s.grid ? 'ON' : 'OFF'), bg:s.grid ? '#FF2FD0' : '#fff', fg:s.grid ? '#fff' : '#1D2327' },
       gridBtn: s.grid ? { label:'Hide grid', bg:'#FFE8F9', fg:'#B0108A', bd:'#FFB8EE' } : { label:'Show grid', bg:'#fff', fg:'#1D2327', bd:'#E3E6E9' },
       gridCols: Array.from({ length:dev.cols }, (_, i) => String(i + 1)),
       gridLabel: `${this.device} · ${dev.cols} cols · ${dev.g}px gutter · ${dev.m}px margin`,
