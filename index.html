@@ -155,6 +155,8 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 [data-mfam] .fw-side{top:auto!important;width:100%!important;height:44%;padding:20px!important;transform:none!important}
 [data-mfam="0"] .fw-side{opacity:0!important}
 [data-mfam] [data-card-band]{padding:10px 12px 12px!important}
+[data-mfam="0"] [data-card-band]{background:color-mix(in srgb,var(--ink) 90%,transparent)!important}
+[data-mfam="0"] [data-card-band] > span{color:var(--accent)!important}
 [data-mfam] [data-card-band] > span{font-size:15px!important}
 [data-side="true"] [data-spotbox] [data-xclose]{right:10px!important;left:auto!important;top:10px!important}
 [role=dialog][data-side="true"] > div:last-child{position:relative;z-index:1;width:calc(50% - 10px)}
@@ -1459,7 +1461,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v241';
+const APP_VER = 'v242';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
