@@ -135,8 +135,8 @@ button{cursor:pointer}
 
 /* mobile product page, specs + all-sizes tabs: title & table in a dark frame first, frameless drawing below with "all in cm" note */
 [data-dev="Mobile"] [data-ppanel][data-ptab="specs"],[data-dev="Mobile"] [data-ppanel][data-ptab="sizes"]{grid-row:2!important;border-radius:var(--r)!important;margin-bottom:20px!important;padding-bottom:16px!important}
-[data-dev="Mobile"] [data-pimg][data-ptab="specs"],[data-dev="Mobile"] [data-pimg][data-ptab="sizes"]{grid-row:3!important;background:transparent!important;padding:0!important;border-radius:0!important;margin-top:70px!important;height:var(--pImgH);margin-bottom:-53px}
-[data-dev="Mobile"] [data-pimg][data-ptab="specs"] [data-dallcm],[data-dev="Mobile"] [data-pimg][data-ptab="sizes"] [data-dallcm]{display:block!important;position:absolute;top:-58px;inset-inline-start:0;font:400 13px/1.3 var(--font);color:var(--muted)}
+[data-dev="Mobile"] [data-pimg][data-ptab="specs"],[data-dev="Mobile"] [data-pimg][data-ptab="sizes"]{grid-row:3!important;background:transparent!important;padding:0!important;border-radius:0!important;margin-top:90px!important;height:var(--pImgH);margin-bottom:-73px}
+[data-dev="Mobile"] [data-pimg][data-ptab="specs"] [data-dallcm],[data-dev="Mobile"] [data-pimg][data-ptab="sizes"] [data-dallcm]{display:block!important;position:absolute;top:-78px;inset-inline-start:0;font:400 13px/1.3 var(--font);color:var(--muted)}
 [data-dev="Mobile"] [data-ppanel][data-ptab="specs"] h1,[data-dev="Mobile"] [data-ppanel][data-ptab="sizes"] h1{font-size:30px!important;white-space:nowrap;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 [data-dev="Mobile"] [data-ppanel][data-ptab="specs"] [data-h1aside],[data-dev="Mobile"] [data-ppanel][data-ptab="sizes"] [data-h1aside]{display:inline;color:#FFFFFF;font:500 15px var(--font);letter-spacing:0}
 [data-dev="Mobile"] [data-ppanel][data-ptab="sizes"] h2{display:none!important}
@@ -166,6 +166,7 @@ button{cursor:pointer}
 [data-dev="Mobile"] section[data-screen-label="Product"],[data-dev="Mobile"] section[data-screen-label^="Family"]{padding-bottom:20px!important}
 [data-dev="Mobile"] [data-mfeat]{margin-bottom:20px!important}
 
+[data-dev="Mobile"] [data-ppanel][data-ptab="specs"] [data-specrow]{margin-inline:-20px!important;padding-inline:20px!important}
 /* mobile all-sizes tab: title (+ "all sizes" on the left) and table in a dark frame, drawing below on the page background */
 [data-mob]{display:none}
 [data-h1aside]{display:none}
@@ -1217,7 +1218,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
             <sc-if value="{{ pt.specs }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:22px">
               <sc-for list="{{ pSpecGroups }}" as="g" hint-placeholder-count="2"><div style="display:flex;flex-direction:column">
                 <div style="font:600 15px var(--font);color:var(--accent);padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.25)">{{ g.title }}</div>
-                <sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="3"><div onMouseEnter="{{ r.enter }}" onMouseLeave="{{ r.leave }}" style="display:flex;justify-content:space-between;gap:16px;padding:10px 10px;margin-inline:-10px;border-bottom:1px solid rgba(255,255,255,.1);font:500 15px var(--font);cursor:{{ r.cur }};background:{{ r.rbg }};transition:background 160ms"><span style="display:flex;align-items:center;gap:10px;color:{{ r.lc }};transition:color 160ms"><sc-if value="{{ r.ic }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex:0 0 20px;width:20px;height:20px;background:{{ r.icBg }};transition:background 160ms;-webkit-mask:center / contain no-repeat url({{ r.ic }});mask:center / contain no-repeat url({{ r.ic }})"></span></sc-if>{{ r.label }}</span><span style="color:{{ r.vc }};font-weight:{{ r.vw }};transition:color 160ms">{{ r.value }}</span></div></sc-for>
+                <sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="3"><div data-specrow="1" onMouseEnter="{{ r.enter }}" onMouseLeave="{{ r.leave }}" style="display:flex;justify-content:space-between;gap:16px;padding:10px 10px;margin-inline:-10px;border-bottom:1px solid rgba(255,255,255,.1);font:500 15px var(--font);cursor:{{ r.cur }};background:{{ r.rbg }};transition:background 160ms"><span style="display:flex;align-items:center;gap:10px;color:{{ r.lc }};transition:color 160ms"><sc-if value="{{ r.ic }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex:0 0 20px;width:20px;height:20px;background:{{ r.icBg }};transition:background 160ms;-webkit-mask:center / contain no-repeat url({{ r.ic }});mask:center / contain no-repeat url({{ r.ic }})"></span></sc-if>{{ r.label }}</span><span style="color:{{ r.vc }};font-weight:{{ r.vw }};transition:color 160ms">{{ r.value }}</span></div></sc-for>
               </div></sc-for>
             </div></sc-if>
             <sc-if value="{{ pt.sizes }}" hint-placeholder-val="{{ false }}"><div style="overflow:auto;max-height:calc(100dvh - 380px)"><table style="width:100%;table-layout:fixed;border-collapse:collapse;font:500 14px var(--font);font-variant-numeric:tabular-nums;color:#FFFFFF">
@@ -1647,7 +1648,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v277';
+const APP_VER = 'v278';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
