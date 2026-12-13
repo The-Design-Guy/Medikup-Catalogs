@@ -135,7 +135,7 @@ button{cursor:pointer}
 
 /* mobile product page, specs + all-sizes tabs: title & table in a dark frame first, frameless drawing below with "all in cm" note */
 [data-dev="Mobile"] [data-ppanel][data-ptab="specs"],[data-dev="Mobile"] [data-ppanel][data-ptab="sizes"]{grid-row:2!important;border-radius:var(--r)!important;margin-bottom:20px!important;padding-bottom:16px!important}
-[data-dev="Mobile"] [data-pimg][data-ptab="specs"],[data-dev="Mobile"] [data-pimg][data-ptab="sizes"]{grid-row:3!important;background:transparent!important;padding:0!important;border-radius:0!important;margin-top:90px!important;height:var(--pImgH);margin-bottom:-73px}
+[data-dev="Mobile"] [data-pimg][data-ptab="specs"],[data-dev="Mobile"] [data-pimg][data-ptab="sizes"]{grid-row:3!important;background:transparent!important;padding:0!important;border-radius:0!important;margin-top:90px!important;height:var(--pImgH);margin-bottom:-67px}
 [data-dev="Mobile"] [data-pimg][data-ptab="specs"] [data-dallcm],[data-dev="Mobile"] [data-pimg][data-ptab="sizes"] [data-dallcm]{display:block!important;position:absolute;top:-78px;inset-inline-start:0;font:400 13px/1.3 var(--font);color:var(--muted)}
 [data-dev="Mobile"] [data-ppanel][data-ptab="specs"] h1,[data-dev="Mobile"] [data-ppanel][data-ptab="sizes"] h1{font-size:30px!important;white-space:nowrap;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 [data-dev="Mobile"] [data-ppanel][data-ptab="specs"] [data-h1aside],[data-dev="Mobile"] [data-ppanel][data-ptab="sizes"] [data-h1aside]{display:inline;color:#FFFFFF;font:500 15px var(--font);letter-spacing:0}
@@ -177,7 +177,7 @@ button{cursor:pointer}
 [data-dev="Mobile"] [data-ppanel][data-ttable="true"]{grid-row:2!important;border-radius:var(--r)!important;margin-bottom:20px!important}
 [data-dev="Mobile"] [data-ppanel][data-ttable="true"] [data-capline]{display:none!important}
 [data-dev="Mobile"] [data-ppanel][data-ttable="true"]{padding-bottom:16px!important}
-[data-dev="Mobile"] section:has([data-ttable="true"]) [data-pimg="true"]{grid-row:3!important;background:transparent!important;padding:0!important;border-radius:0!important;margin-top:40px!important;margin-bottom:-55px!important}
+[data-dev="Mobile"] section:has([data-ttable="true"]) [data-pimg="true"]{grid-row:3!important;background:transparent!important;padding:0!important;border-radius:0!important;margin-top:40px!important;margin-bottom:-70px!important}
 [data-dev="Mobile"]{--dlOff:7px;--dlFs:12px}
 [data-dev="Mobile"] [data-ppanel][data-ttable="true"] h1{font-size:30px!important;white-space:nowrap}
 [data-dev="Mobile"] section:has([data-ttable="true"]) [data-dallcm]{display:block!important;position:absolute;top:-28px;inset-inline-start:0;font:400 13px/1.3 var(--font);color:var(--muted)}
@@ -1648,7 +1648,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v278';
+const APP_VER = 'v279';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
