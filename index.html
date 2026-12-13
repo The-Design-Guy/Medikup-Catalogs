@@ -166,9 +166,11 @@ button{cursor:pointer}
 [data-dev="Mobile"] [data-ppanel][data-tsizes="true"] [data-capline]{grid-column:1 / -1;grid-row:5;padding:0!important;margin:-8px 0 16px!important;justify-content:center}
 [data-dev="Mobile"] [data-ppanel][data-tsizes="true"] [data-capline] [data-capout]{position:static!important;transform:none!important;max-width:none!important;text-align:center!important}
 [data-dev="Mobile"] [data-capout]{white-space:pre-line!important}
+[data-dev="Mobile"] [data-capline][data-capline]{justify-content:flex-start!important}
+[data-dev="Mobile"] [data-ppanel] [data-capout][data-capout][data-capout][data-capout]{text-align:start!important;margin-inline-start:0!important}
 [data-dev="Mobile"] [data-ppanel][data-tsizes="true"] [data-famsizes]{grid-row:6!important}
-[data-dev="Mobile"] [data-ppanel][data-tsizes="true"] [data-famsizes] button[role="radio"] > span:first-child{aspect-ratio:25/18!important}
-[data-dev="Mobile"] [data-ppanel][data-tsizes="true"] [data-famsizes] button[role="radio"] > span:first-child > span{width:120%!important;flex:0 0 120%}
+[data-dev="Mobile"] [data-ppanel][data-tsizes="true"] [data-famsizes] button[role="radio"] > span:first-child{aspect-ratio:16/15!important}
+[data-dev="Mobile"] [data-ppanel][data-tsizes="true"] [data-famsizes] button[role="radio"] > span:first-child > span{width:156%!important;flex:0 0 156%}
 [data-ppanel="true"] [style*="background: var(--primary)"][aria-hidden]{background:var(--accent)!important}
 [data-ppanel="true"] [data-pcta]{margin-top:auto!important;padding-top:24px}
 [data-ppanel="true"] [data-share]{background:transparent!important;border:0!important;color:var(--accent)!important;padding:0!important;height:auto!important;box-shadow:none!important;transition:color 500ms ease!important}
@@ -1577,7 +1579,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v267';
+const APP_VER = 'v269';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
