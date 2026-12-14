@@ -164,7 +164,7 @@ button{cursor:pointer}
 /* mobile: the last dark frame of every section sits 20px above the footer line (same as the side margins) */
 [data-dev="Mobile"] [data-psp]{display:none}
 [data-dev="Mobile"] section[data-screen-label="Product"],[data-dev="Mobile"] section[data-screen-label^="Family"]{padding-bottom:20px!important}
-[data-dev="Mobile"] [data-mfeat]{margin-bottom:20px!important}
+[data-dev="Mobile"] [data-mfeat]{margin-bottom:0!important;min-height:calc(var(--vh,100dvh) - var(--mfTop,175px) - 74px - 20px)}
 
 [data-dev="Mobile"] [data-ppanel][data-ptab="specs"] [data-specrow]{margin-inline:-20px!important;padding-inline:20px!important}
 /* mobile product: accordions without outer hairlines, open = brand green with white; Tilt Bin sizes like the family page; specs table without last hairline; option labels a bit lower */
@@ -207,15 +207,15 @@ button{cursor:pointer}
 [data-h1aside]{display:none}
 [data-dev="Mobile"] [data-mob]{display:inline}
 [data-dev="Mobile"] [data-dsk]{display:none}
-[data-dev="Mobile"] [data-ppanel][data-ttable="true"] h1{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+[data-dev="Mobile"] [data-ppanel][data-ttable="true"] h1{display:flex;justify-content:flex-start;align-items:baseline;gap:10px}
 [data-dev="Mobile"] [data-ppanel][data-ttable="true"] [data-h1aside]{display:inline}
 [data-dev="Mobile"] [data-ppanel][data-ttable="true"]{grid-row:2!important;border-radius:var(--r)!important;margin-bottom:20px!important}
 [data-dev="Mobile"] [data-ppanel][data-ttable="true"] [data-capline]{display:none!important}
 [data-dev="Mobile"] [data-ppanel][data-ttable="true"]{padding-bottom:16px!important}
-[data-dev="Mobile"] section:has([data-ttable="true"]) [data-pimg="true"]{grid-row:3!important;background:transparent!important;padding:0!important;border-radius:0!important;margin-top:40px!important;margin-bottom:-70px!important}
+[data-dev="Mobile"] section:has([data-ttable="true"]) [data-pimg="true"]{grid-row:3!important;background:transparent!important;padding:0!important;border-radius:0!important;margin-top:25px!important;margin-bottom:-70px!important}
 [data-dev="Mobile"]{--dlOff:7px;--dlFs:12px}
 [data-dev="Mobile"] [data-ppanel][data-ttable="true"] h1{font-size:30px!important;white-space:nowrap}
-[data-dev="Mobile"] section:has([data-ttable="true"]) [data-dallcm]{display:block!important;position:absolute;top:-28px;inset-inline-start:0;font:400 13px/1.3 var(--font);color:var(--muted)}
+[data-dev="Mobile"] section:has([data-ttable="true"]) [data-dallcm]{display:none!important;position:absolute;top:-28px;inset-inline-start:0;font:400 13px/1.3 var(--font);color:var(--muted)}
 [data-dev="Mobile"] [data-ppanel][data-ttable="true"] div:has(> table){margin-inline:-20px!important}
 [data-dev="Mobile"] [data-ppanel][data-ttable="true"] :is(td,th):first-child{padding-inline-start:20px!important;width:50px!important}
 [data-dev="Mobile"] [data-ppanel][data-ttable="true"] :is(td,th):last-child{padding-inline-end:20px!important}
@@ -891,13 +891,14 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
       <section data-screen-label="Family rav-ta" style="max-width:var(--maxw);margin:0 auto;padding:24px var(--m) 0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--g)">
         <sc-if value="{{ fr.tFeats }}" hint-placeholder-val="{{ false }}"><div data-mfeat="1" style="grid-column:1 / -1;grid-row:2;flex-direction:column;gap:16px;margin-bottom:40px">
           <h1 style="margin:0;font:var(--wh1) 26px/1.15 var(--font);color:var(--accent)">{{ fr.h1 }}</h1>
-          <div data-mfscroll="1" style="display:flex;gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline-end:calc(-1 * var(--m));padding-inline-end:var(--m)">
+          <div data-mfscroll="1" onScroll="{{ mfOnScroll }}" style="display:flex;gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline-end:calc(-1 * var(--m));padding-inline-end:var(--m)">
             <sc-for list="{{ fr.feats }}" as="f" hint-placeholder-count="3"><article style="flex:0 0 calc((var(--vw,100vw) - 2 * var(--m) - 5 * var(--g)) / 6 * 5 + 4 * var(--g));scroll-snap-align:start;background:var(--ink);border-radius:var(--r);padding:10px 10px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
               <div role="img" aria-label="{{ f.title }}" style="aspect-ratio:1/1;border-radius:calc(var(--r) - 6px);background:#2A3035 center / {{ f.fit }} no-repeat url({{ f.img }})"></div>
               <div style="padding:0 10px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:600 19px/1.25 var(--font);color:var(--accent)">{{ f.title }}</h3><p style="margin:0;font:400 15px/1.5 var(--font);color:#FFFFFF">{{ f.body }}</p></div>
             </article></sc-for>
           </div>
-          <div dir="ltr" style="display:flex;gap:8px;justify-content:flex-end"><button type="button" data-spnav="1" onClick="{{ mfNext }}" aria-label="{{ L.prev }}" style="width:36px;height:36px;border:0;border-radius:50%;background:var(--accent);color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-spnav="1" onClick="{{ mfPrev }}" aria-label="{{ L.next }}" style="width:36px;height:36px;border:0;border-radius:50%;background:var(--accent);color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+          <div data-mfdots="1" style="display:flex;justify-content:center;align-items:center;gap:6px"><sc-for list="{{ mfDots }}" as="d" hint-placeholder-count="5"><span style="display:block;width:{{ d.w }};height:8px;border-radius:4px;background:{{ d.bg }};transition:width 200ms ease,background 200ms ease"></span></sc-for></div>
+          <div data-mfnav="1" dir="ltr" style="display:flex;gap:8px;justify-content:flex-end;margin-top:auto"><button type="button" data-spnav="1" onClick="{{ mfNext }}" aria-label="{{ L.prev }}" style="width:36px;height:36px;border:0;border-radius:50%;background:var(--accent);color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-spnav="1" onClick="{{ mfPrev }}" aria-label="{{ L.next }}" style="width:36px;height:36px;border:0;border-radius:50%;background:var(--accent);color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
         </div></sc-if>
         <nav data-tabnavm="1" aria-label="{{ fr.title }}"><sc-for list="{{ fr.tabs }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.go }}" aria-current="{{ t.cur }}" style="color:{{ t.fg }}">{{ t.label }}</button></sc-for></nav>
         <div data-pimg="true" data-wide="true" data-fwide="{{ fr.fWide }}" style="--pImgH:calc(100dvh - 200px);grid-column:8 / span 5;grid-row:1;position:relative;min-width:0">
@@ -1060,13 +1061,14 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
       <section data-screen-label="Product" style="max-width:var(--maxw);margin:0 auto;padding:24px var(--m) 0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--g);row-gap:32px">
         <sc-if value="{{ pt.feats }}" hint-placeholder-val="{{ false }}"><div data-mfeat="1" style="grid-column:1 / -1;grid-row:2;flex-direction:column;gap:16px;margin-bottom:40px">
           <h1 style="margin:0;font:var(--wh1) 26px/1.15 var(--font);color:var(--accent)">{{ pTabLabel }}</h1>
-          <div data-mfscroll="1" style="display:flex;gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline-end:calc(-1 * var(--m));padding-inline-end:var(--m)">
+          <div data-mfscroll="1" onScroll="{{ mfOnScroll }}" style="display:flex;gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline-end:calc(-1 * var(--m));padding-inline-end:var(--m)">
             <sc-for list="{{ pFeats }}" as="f" hint-placeholder-count="3"><article style="flex:0 0 calc((var(--vw,100vw) - 2 * var(--m) - 5 * var(--g)) / 6 * 5 + 4 * var(--g));scroll-snap-align:start;background:var(--ink);border-radius:var(--r);padding:10px 10px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
               <div role="img" aria-label="{{ f.title }}" style="aspect-ratio:1/1;border-radius:calc(var(--r) - 6px);background:#2A3035 center / {{ f.fit }} no-repeat url({{ f.img }})"></div>
               <div style="padding:0 10px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font:600 19px/1.25 var(--font);color:var(--accent)">{{ f.title }}</h3><p style="margin:0;font:400 15px/1.5 var(--font);color:#FFFFFF">{{ f.body }}</p></div>
             </article></sc-for>
           </div>
-          <div dir="ltr" style="display:flex;gap:8px;justify-content:flex-end"><button type="button" data-spnav="1" onClick="{{ mfNext }}" aria-label="{{ L.prev }}" style="width:36px;height:36px;border:0;border-radius:50%;background:var(--accent);color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-spnav="1" onClick="{{ mfPrev }}" aria-label="{{ L.next }}" style="width:36px;height:36px;border:0;border-radius:50%;background:var(--accent);color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+          <div data-mfdots="1" style="display:flex;justify-content:center;align-items:center;gap:6px"><sc-for list="{{ mfDots }}" as="d" hint-placeholder-count="5"><span style="display:block;width:{{ d.w }};height:8px;border-radius:4px;background:{{ d.bg }};transition:width 200ms ease,background 200ms ease"></span></sc-for></div>
+          <div data-mfnav="1" dir="ltr" style="display:flex;gap:8px;justify-content:flex-end;margin-top:auto"><button type="button" data-spnav="1" onClick="{{ mfNext }}" aria-label="{{ L.prev }}" style="width:36px;height:36px;border:0;border-radius:50%;background:var(--accent);color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-spnav="1" onClick="{{ mfPrev }}" aria-label="{{ L.next }}" style="width:36px;height:36px;border:0;border-radius:50%;background:var(--accent);color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
         </div></sc-if>
         <sc-if value="{{ pTabsOn }}" hint-placeholder-val="{{ false }}"><nav data-tabnavm="1" aria-label="{{ prod.title }}"><sc-for list="{{ pTabs }}" as="t" hint-placeholder-count="5"><button onClick="{{ t.go }}" aria-current="{{ t.cur }}" style="color:{{ t.fg }}">{{ t.label }}</button></sc-for></nav></sc-if>
         <div data-pimg="{{ deskProd }}" data-ptab="{{ pTabK }}" data-fwide="{{ pFeatWide }}" data-imgout="{{ imgOut }}" data-wide="{{ prod.wideImg }}" style="--pImgH:{{ pImgH }};--optIn:{{ pOptIn }};--optExt:{{ pOptExt }};grid-column:var(--spA);grid-row:var(--heroRow);position:relative;display:flex;flex-direction:column;gap:12px;min-width:0">
@@ -1683,7 +1685,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v285';
+const APP_VER = 'v286';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -2184,6 +2186,7 @@ class Component extends DCLogic {
   commit(draft) { this.hist.push(this.state.draft); if (this.hist.length > 80) this.hist.shift(); this.setState({ draft }); this.persist({ draft }); }
   mobTop() { setTimeout(() => { const el = document.querySelector('[data-ppanel="true"]'); if (el) el.scrollIntoView({ behavior:'smooth', block:'start' }); }, 30); }
   mfStep(d) { const sc = document.querySelector('[data-mfscroll]'); if (!sc) return; const cards = [...sc.children], rtl = getComputedStyle(sc).direction === 'rtl', x0 = sc.getBoundingClientRect(); let cur = 0, best = 1e9; cards.forEach((c, i) => { const r = c.getBoundingClientRect(), off = Math.abs(rtl ? x0.right - r.right : r.left - x0.left); if (off < best) { best = off; cur = i; } }); const t = cards[Math.max(0, Math.min(cards.length - 1, cur + d))]; if (t) sc.scrollTo({ left:t.offsetLeft - (rtl ? sc.clientWidth - t.offsetWidth - parseFloat(getComputedStyle(sc).paddingRight || 0) : 0), behavior:'smooth' }); }
+  mfScroll() { const sc = document.querySelector('[data-mfscroll]'); if (!sc) return; const cards = [...sc.children], rtl = getComputedStyle(sc).direction === 'rtl', x0 = sc.getBoundingClientRect(); let cur = 0, best = 1e9; cards.forEach((c, i) => { const r = c.getBoundingClientRect(), off = Math.abs(rtl ? x0.right - r.right : r.left - x0.left); if (off < best) { best = off; cur = i; } }); if (cur !== (this.state.mfIdx || 0)) this.setState({ mfIdx:cur }); }
   famToggle(id) {
     const prev = this.state.famOpen, open = prev === id ? null : id;
     if (!this._famLock) { this._famLock = e => { if (this.state.famOpen && this.device === 'Mobile' && document.querySelector('[data-mfam="1"]') && Date.now() - (this._famOpenT || 0) > 700) e.preventDefault(); }; document.addEventListener('wheel', this._famLock, { passive:false, capture:true }); document.addEventListener('touchmove', this._famLock, { passive:false, capture:true }); }
@@ -2884,6 +2887,10 @@ class Component extends DCLogic {
       quoteOpen: !!s.quote, quoteSent: !!s.quote?.sent, quoteForm: !!s.quote && !s.quote.sent, quoteItem: s.quote?.item || '', quoteSku: s.quote?.sku || '',
       sendQuote: () => this.setState({ quote:{ ...s.quote, sent:true } }), closeQuote: () => this.setState({ quote:null })
     };
+    { const fl = V.fr && V.fr.tFeats ? V.fr.feats : V.pt && V.pt.feats ? V.pFeats : null, mi = s.mfIdx || 0;
+      if (!fl && mi) setTimeout(() => this.setState({ mfIdx:0 }), 0);
+      V.mfOnScroll = () => this.mfScroll();
+      V.mfDots = (fl || []).map((f, i) => ({ bg:i === mi ? 'var(--accent)' : '#C9CED3', w:i === mi ? '20px' : '8px' })); }
     { const mD = this.device === 'Mobile', src = mD && V.famRavDesk ? V.fr.tabs : mD && V.pProduct && V.pTabsOn ? V.pTabs : null;
       V.mtOn = !!(src && src.length);
       V.mtTabs = (src || []).map(t => ({ ...t, nfg:t.cur ? '#FFFFFF' : '#FFFFFF', nbg:t.cur ? 'var(--accent)' : 'transparent', nfw:t.cur ? '600' : '400', ibg:t.cur ? 'var(--accent)' : 'transparent', ifw:t.cur ? '600' : '400', goM:() => { this.setState({ mtOpen:false }); t.go(); try { window.scrollTo(0, 0); } catch (e) {} } })); }
