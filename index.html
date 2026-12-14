@@ -224,6 +224,20 @@ button{cursor:pointer}
 /* desktop + tablet: hamburger / X as far from the right edge as the logo is from the left */
 [data-dev="Desktop"] [data-ham],[data-dev="Tablet"] [data-ham]{transform:translateX(12px)}
 
+/* side menu (desktop drawer + mobile): slides from the right; the brand line drops from the top once it is open, and rises back before it slides out */
+[role="menu"][data-mside="true"]::before{content:"";position:absolute;top:0;left:0;width:2px;height:0;background:var(--accent);z-index:3;pointer-events:none}
+[role="menu"][data-mside="true"][data-mopen="true"]{transition:transform 320ms cubic-bezier(.2,.8,.2,1),visibility 0s!important}
+[role="menu"][data-mside="true"][data-mopen="true"]::before{height:100%;transition:height 360ms cubic-bezier(.4,0,.2,1) 320ms}
+[role="menu"][data-mside="true"][data-mopen="false"]{transition:transform 320ms cubic-bezier(.4,0,.2,1) 300ms,visibility 0s 620ms!important}
+[role="menu"][data-mside="true"][data-mopen="false"]::before{height:0;transition:height 300ms cubic-bezier(.4,0,.2,1)}
+/* mobile side menu: dark, tighter rows, smaller sub-items, units right after the links */
+
+[data-dev="Mobile"] [role="menu"] button[role="menuitem"]{height:44px!important}
+[data-dev="Mobile"] [role="menu"] button[role="menuitem"][aria-expanded] svg{color:inherit}
+[data-dev="Mobile"] [role="menu"] div[style*="grid-template-rows"] button[role="menuitem"]{height:36px!important;font-size:14px!important;color:rgba(255,255,255,.85)!important;border-inline-start-color:rgba(255,255,255,.2)!important}
+[data-dev="Mobile"] [role="menu"] [data-munits]{margin:12px 0 0!important;border-top-color:rgba(255,255,255,.2)!important;max-width:none!important}
+[data-dev="Mobile"] [role="menu"] [data-munits] span{color:rgba(255,255,255,.6)!important}
+
 /* mobile all-sizes tab: title (+ "all sizes" on the left) and table in a dark frame, drawing below on the page background */
 [data-mob]{display:none}
 [data-h1aside]{display:none}
@@ -716,7 +730,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
         </sc-if>
       </div>
       <div onClick="{{ closeMenu }}" aria-hidden="true" style="position:absolute;top:0;left:0;right:0;height:{{ menuH }};z-index:60;background:{{ backdropBg }};transition:opacity 220ms ease;opacity:{{ menuBackdropOp }};pointer-events:{{ menuPE }}"></div>
-      <div role="menu" aria-label="{{ L.menu }}" style="position:absolute;top:0;{{ menuBox }}height:{{ menuH }};z-index:61;background:var(--bg);padding:8px var(--m) calc(97px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;overflow:auto;box-shadow:0 20px 40px rgba(0,0,0,0.12);transition:transform 320ms cubic-bezier(.2,.8,.2,1), visibility 320ms;transform:{{ menuTransform }};visibility:{{ menuVis }};{{ menuExtra }}">
+      <div role="menu" data-mside="{{ menuSide }}" data-mopen="{{ menuOpen }}" aria-label="{{ L.menu }}" style="position:absolute;top:0;{{ menuBox }}height:{{ menuH }};z-index:61;background:var(--bg);padding:8px var(--m) calc(97px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;overflow:auto;box-shadow:0 20px 40px rgba(0,0,0,0.12);transition:transform 320ms cubic-bezier(.2,.8,.2,1), visibility 320ms;transform:{{ menuTransform }};visibility:{{ menuVis }};{{ menuExtra }}">
         <div dir="ltr" style="display:flex;justify-content:space-between;align-items:center;height:48px">
           <button onClick="{{ goHome }}" aria-label="MEDIKUP home" style="border:0;background:transparent;padding:0;cursor:pointer;display:flex"><img src="{{ drawerLogo }}" alt="" style="display:block;height:37px;width:auto"></button>
           <span aria-hidden="true" style="width:48px;height:48px"></span>
@@ -751,7 +765,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
         </div>
         </sc-if>
         <sc-if value="{{ notDeskDrawer }}" hint-placeholder-val="{{ true }}">
-        <div style="width:100%;max-width:560px;margin:auto auto 0;display:flex;flex-direction:row;gap:12px;padding:20px 16px 0;border-top:1px solid var(--line)">
+        <div data-munits="1" style="width:100%;max-width:560px;margin:auto auto 0;display:flex;flex-direction:row;gap:12px;padding:20px 16px 0;border-top:1px solid var(--line)">
           <sc-if value="{{ showLang }}" hint-placeholder-val="{{ false }}">
             <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><span style="font:500 13px var(--font);color:var(--muted)">{{ L.language }}</span>
             <div dir="ltr" role="group" aria-label="Language" style="display:flex;gap:2px;padding:3px;background:var(--surface);border-radius:10px">
@@ -1707,7 +1721,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v295';
+const APP_VER = 'v296';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -2748,7 +2762,7 @@ class Component extends DCLogic {
       hsList: s.hotspots.map((h, i) => ({ label:PRODUCTS[h.pid].name.en + (h.v ? ' · ' + h.v : ''), coords:`x ${h.x.toFixed(2)} · y ${h.y.toFixed(2)}`, remove:() => { const hotspots = s.hotspots.filter((_, j) => j !== i); this.setState({ hotspots, pop:null }); this.persist({ hotspots }); } })),
       // site
       goHome: go({ page:'home' }), goIndustrial: go({ page:'industrial' }), goProject: go({ page:'project', id:'p1' }), goRavProduct: go({ page:'product', id:'rav-ta', v:'2040' }),
-      backdropBg: indMenu && !isTouch ? 'rgba(0,0,0,0.55)' : 'rgba(0,0,0,0.35)', drawerLogo: indMenu && !isTouch ? 'assets/medikup-logo-on-dark.svg?v=2' : 'assets/medikup-logo-bold-light.svg',
+      backdropBg: this.device === 'Mobile' ? 'rgba(0,0,0,.8)' : indMenu && !isTouch ? 'rgba(0,0,0,0.55)' : 'rgba(0,0,0,0.35)', drawerLogo: (indMenu && !isTouch) || this.device === 'Mobile' ? 'assets/medikup-logo-on-dark.svg?v=2' : 'assets/medikup-logo-bold-light.svg',
       pSpotOn: !!(prod && prod.spotOpen), spotOut: !!s.spotOut, pSpots: prod && prod.spots ? prod.spots : [], pSpotOpen: prod && prod.spotOpen ? prod.spotOpen : null, pDrw: prod && prod.drw ? prod.drw : null, pDrwZoom: !!(prod && prod.drw && prod.drw.zoom), pDrwHot: !!(prod && prod.drw && !prod.drw.zoom) && !(s.pTab === 'specs' && prod.hasSpecs),
       shareAnchored: !!(s.shareOpen && s.shareRect && DK && R.page === 'product'),
       devName: this.device, mfPrev: () => this.mfStep(-1), mfNext: () => this.mfStep(1), deskProd: DK, mtOpen: !!s.mtOpen, mtRot: s.mtOpen ? 'rotate(180deg)' : 'none', mtRows: s.mtOpen ? '1fr' : '0fr', mtMt: s.mtOpen ? '-48px' : '0px', mtNumsDisp: s.mtOpen ? 'none' : 'flex', mtToggle: () => this.setState({ mtOpen:!s.mtOpen }), mtLabel: lang === 'he' ? 'כל הלשוניות' : 'All tabs', notDeskProd: !DK, imgOut: !!s.imgOut,
@@ -2813,10 +2827,10 @@ class Component extends DCLogic {
         return { label:this.tr(m.label), hasSub, open:open && hasSub, subs, rot:open ? 'rotate(180deg)' : 'none', bg:open ? '#EEF1F3' : 'transparent', fg:open || cur ? 'var(--primary)' : m.r || hasSub ? 'var(--ink)' : 'var(--muted)', cur:cur ? 'page' : undefined,
           enter:() => { if (hasSub) this.setState({ navOpen:i }); }, leave:() => { if (this.state.navOpen === i) this.setState({ navOpen:null }); },
           click:hasSub ? () => this.setState({ navOpen:open ? null : i }) : nav,
-          mopen, mrows:mopen ? '1fr' : '0fr', mrot:mopen ? 'rotate(180deg)' : 'none', mfg:mopen || cur ? 'var(--accent)' : m.r || hasSub ? 'var(--ink)' : 'var(--muted)', mclick:hasSub ? () => this.setState({ mNavOpen:mopen ? null : i }) : nav }; }),
+          mopen, mrows:mopen ? '1fr' : '0fr', mrot:mopen ? 'rotate(180deg)' : 'none', mfg:mopen || cur ? 'var(--accent)' : this.device === 'Mobile' ? (m.r || hasSub ? '#FFFFFF' : 'rgba(255,255,255,.5)') : m.r || hasSub ? 'var(--ink)' : 'var(--muted)', mclick:hasSub ? () => this.setState({ mNavOpen:mopen ? null : i }) : nav }; }),
       navItems: navItems.map((n, i) => ({ ...n, ...(k => ({ ic_home:k === 'home', ic_industrial:k === 'industrial', ic_medical:k === 'medical', ic_projects:k === 'projects', ic_demo:k === 'demo' }))(navDefs.filter(d => d.on || this.vis(d.f))[i].ic), menuBg: 'transparent', menuFg: n.cur ? 'var(--accent)' : 'var(--ink)' })), isMobile, notMobile: !isMobile, isTouch, titleTop: isTouch && !DK, titleSide: !isTouch || DK, deskCta: !isTouch, menuOpen: mo, hamColor: 'var(--accent)', hdrBg: isMobile ? '#F6F8F9' : '#005377', hdrLogo: isMobile ? 'assets/medikup-logo-bold-light.svg' : 'assets/medikup-logo-header.svg?v=2', toggleMenu: () => this.setState({ menu:!s.menu }), closeMenu: () => this.setState({ menu:false }),
       bgA: { op:mo ? 0 : 1, tf:mo ? 'rotate(90deg) scale(.6)' : 'none' }, bgB: { op:mo ? 1 : 0, tf:mo ? 'none' : 'rotate(-90deg) scale(.6)' },
-      menuTransform: mo ? 'none' : (indMenu && !isTouch ? 'translateX(105%)' : 'translateY(-105%)'), menuBox: indMenu && !isTouch ? 'right:0;left:auto;width:332px;max-width:100vw;' : 'left:0;right:0;', menuExtra: indMenu && !isTouch ? 'background:var(--ink);border-left:2px solid var(--accent);padding:8px 40px 32px 40px;box-shadow:-20px 0 40px rgba(0,0,0,0.18)' : '', showHam: isTouch || (indMenu && !isTouch), menuVis: mo ? 'visible' : 'hidden', menuBackdropOp: mo ? 1 : 0, menuPE: mo ? 'auto' : 'none',
+      menuSide: (indMenu && !isTouch) || this.device === 'Mobile', menuTransform: mo ? 'none' : ((indMenu && !isTouch) || this.device === 'Mobile' ? 'translateX(105%)' : 'translateY(-105%)'), menuBox: indMenu && !isTouch ? 'right:0;left:auto;width:332px;max-width:100vw;' : this.device === 'Mobile' ? 'right:0;left:auto;width:calc(var(--vw,100vw) - var(--m) - (var(--vw,100vw) - 2 * var(--m) - 5 * var(--g)) / 6 - var(--g));' : 'left:0;right:0;', menuExtra: indMenu && !isTouch ? 'background:var(--ink);padding:8px 40px 32px 40px;box-shadow:-20px 0 40px rgba(0,0,0,0.18)' : this.device === 'Mobile' ? 'background:var(--ink);box-shadow:none;padding:8px var(--m) calc(97px + env(safe-area-inset-bottom)) var(--m)' : '', showHam: isTouch || (indMenu && !isTouch), menuVis: mo ? 'visible' : 'hidden', menuBackdropOp: mo ? 1 : 0, menuPE: mo ? 'auto' : 'none',
       menuH: s.site ? '100vh' : Math.round((window.innerHeight - 56) / zoom) + 'px',
       barLang: this.seg([{ v:'en', label:'EN' }, { v:'he', label:'עב' }], lang, v => this.setState({ lang:v, unit:null })).map(o => ({ ...o, bg:o.on ? '#006197' : 'transparent', fg:o.on ? '#fff' : '#5B6770', sh:'none' })),
       barUnit: this.seg([{ v:'metric', label:'cm' }, { v:'imperial', label:'in' }], this.unit, v => this.setState({ unit:v })),
