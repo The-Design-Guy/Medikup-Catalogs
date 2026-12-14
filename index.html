@@ -206,6 +206,7 @@ button{cursor:pointer}
 [data-dev="Mobile"] [data-ppanel][data-fwrel="true"] [data-mrel],[data-dev="Mobile"] [data-ppanel][data-ptab^="rel"] [data-mrel]{display:flex!important;order:1}
 [data-dev="Mobile"] [data-ppanel][data-fwrel="true"] [data-fimg],[data-dev="Mobile"] [data-ppanel][data-ptab^="rel"] [data-fimg],[data-dev="Mobile"] [data-ppanel][data-fwrel="true"] [data-famrel],[data-dev="Mobile"] [data-ppanel][data-ptab^="rel"] [data-relgrid],[data-dev="Mobile"] [data-ppanel][data-fwrel="true"] [data-relgrid]{display:none!important}
 [data-dev="Mobile"] [data-ppanel][data-fwrel="true"] [data-reldesc],[data-dev="Mobile"] [data-ppanel][data-ptab^="rel"] [data-reldesc]{border-bottom:0!important;padding-bottom:0!important}
+[data-dev="Mobile"] [data-ppanel][data-fwrel="true"] [data-reldesc] > span:nth-of-type(2),[data-dev="Mobile"] [data-ppanel][data-ptab^="rel"] [data-reldesc] > span:nth-of-type(2){min-height:calc(4 * 1.55em);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 [data-mrelscroll]::-webkit-scrollbar{display:none}
 
 /* mobile specs: title "product dimensions" + unit, no sub line, first group title hidden (the title says it) */
@@ -1697,7 +1698,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v288';
+const APP_VER = 'v289';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
