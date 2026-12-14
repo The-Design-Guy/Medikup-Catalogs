@@ -215,6 +215,12 @@ button{cursor:pointer}
 [data-dev="Mobile"] [data-ppanel][data-ptab="specs"] [data-specgroup]:nth-child(1 of [data-specgroup]) > div:first-child{display:none!important}
 [data-dev="Mobile"] [data-ppanel][data-ptab] [data-h1aside],[data-dev="Mobile"] [data-ppanel][data-ttable="true"] [data-h1aside]{font:400 17px var(--font)!important;color:#FFFFFF!important}
 
+/* mobile: thin white separators pinned under the top bars and on top of the bottom bar, so dark boxes never merge with them */
+[data-dev="Mobile"] header{box-shadow:0 2px 0 #FFFFFF}
+[data-dev="Mobile"]:has([data-mtbar]) header{box-shadow:none}
+[data-dev="Mobile"] [data-mtbar]{box-shadow:0 2px 0 #FFFFFF}
+[data-dev="Mobile"] [data-mbotbar]{box-shadow:0 -2px 0 #FFFFFF}
+
 /* mobile all-sizes tab: title (+ "all sizes" on the left) and table in a dark frame, drawing below on the page background */
 [data-mob]{display:none}
 [data-h1aside]{display:none}
@@ -1665,7 +1671,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
       </div>
     </sc-if>
     <sc-if value="{{ touchBar }}" hint-placeholder-val="{{ false }}">
-      <div style="position:sticky;bottom:0;z-index:35;background:var(--ink);padding:10px var(--m) calc(10px + env(safe-area-inset-bottom))">
+      <div data-mbotbar="1" style="position:sticky;bottom:0;z-index:35;background:var(--ink);padding:10px var(--m) calc(10px + env(safe-area-inset-bottom))">
         <div style="display:flex;gap:10px;align-items:center;justify-content:center">
           <sc-if value="{{ quoteOn }}" hint-placeholder-val="{{ true }}">
             <button onClick="{{ openQuote }}" style="flex:1;min-width:0;height:52px;border:0;border-radius:var(--rb);background:var(--accent);color:#fff;font:600 16px var(--font);cursor:pointer">{{ L.requestQuote }}</button>
@@ -1698,7 +1704,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v293';
+const APP_VER = 'v294';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
