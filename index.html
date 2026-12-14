@@ -197,6 +197,11 @@ button{cursor:pointer}
 [data-dev="Mobile"] [data-pimg][data-ptab="specs"][data-wide="true"]{margin-bottom:-20px!important}
 [data-dev="Mobile"] [data-pimg][data-ptab="specs"] [data-dallcm]{display:none!important}
 
+/* mobile all-sizes tab on product pages: no note above the drawing (the table title says it), aside two spaces from the title, drawing higher */
+[data-dev="Mobile"] [data-pimg][data-ptab="sizes"] [data-dallcm]{display:none!important}
+[data-dev="Mobile"] [data-pimg][data-ptab="sizes"]{margin-top:30px!important}
+[data-dev="Mobile"] [data-ppanel][data-ptab="sizes"] h1{justify-content:flex-start!important;gap:10px!important}
+
 /* mobile all-sizes tab: title (+ "all sizes" on the left) and table in a dark frame, drawing below on the page background */
 [data-mob]{display:none}
 [data-h1aside]{display:none}
@@ -1678,7 +1683,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v284';
+const APP_VER = 'v285';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
