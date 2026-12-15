@@ -623,7 +623,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </sc-if>
 
 <sc-if value="{{ tmpCtl }}" hint-placeholder-val="{{ false }}">
-  <div dir="ltr" aria-label="Preview controls (temporary)" style="position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:9999;display:flex;flex-direction:column;gap:6px;padding:6px;background:rgba(255,255,255,.92);border:1px solid #E3E6E9;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.14)">
+  <div dir="ltr" aria-label="Preview controls (temporary)" style="position:fixed;right:12px;bottom:96px;z-index:9999;display:flex;flex-direction:column;gap:6px;padding:6px;background:rgba(255,255,255,.92);border:1px solid #E3E6E9;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.14)">
     <sc-for list="{{ tmpDev }}" as="o" hint-placeholder-count="3">
       <button onClick="{{ o.go }}" aria-pressed="{{ o.on }}" style="border:1px solid #E3E6E9;background:{{ o.bg }};color:{{ o.fg }};padding:7px 10px;border-radius:8px;font:600 12px Heebo;cursor:pointer;min-width:72px">{{ o.label }}</button>
     </sc-for>
@@ -1739,7 +1739,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v306';
+const APP_VER = 'v307';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
