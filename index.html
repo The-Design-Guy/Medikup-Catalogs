@@ -236,7 +236,14 @@ button{cursor:pointer}
 [data-dev="Mobile"] [role="menu"] button[role="menuitem"][aria-expanded] svg{color:inherit}
 [data-dev="Mobile"] [role="menu"] div[style*="grid-template-rows"] button[role="menuitem"]{height:36px!important;font-size:14px!important;color:rgba(255,255,255,.85)!important;border-inline-start-color:rgba(255,255,255,.2)!important}
 [data-dev="Mobile"] [role="menu"] [data-munits]{margin:12px 0 0!important;border-top-color:rgba(255,255,255,.2)!important;max-width:none!important}
-[data-dev="Mobile"] [role="menu"] [data-munits] span{color:rgba(255,255,255,.6)!important}
+[data-dev="Mobile"] [role="menu"] [data-munitold] > span{color:rgba(255,255,255,.6)!important}
+[data-dev="Mobile"] [role="menu"] [data-munitrow]{display:flex!important}
+[data-dev="Mobile"] [role="menu"] [data-munitold]{display:none!important}
+[data-dev="Mobile"] [role="menu"] [data-munits]{padding:16px 16px 0 5px!important}
+[data-dev="Mobile"] [role="menu"] [data-mver]{margin-top:auto!important;text-align:right!important;color:rgba(255,255,255,.5)!important;padding:0 16px}
+[data-dev="Mobile"] [role="menu"] > div:first-child img{transform:translateX(6px)}
+[data-dev="Mobile"] [role="menu"] button[role="menuitem"][aria-expanded]{padding-left:0!important;margin-left:-11px}
+
 
 /* mobile all-sizes tab: title (+ "all sizes" on the left) and table in a dark frame, drawing below on the page background */
 [data-mob]{display:none}
@@ -775,7 +782,8 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
             </div></div>
           </sc-if>
           <sc-if value="{{ showUnits }}" hint-placeholder-val="{{ true }}">
-            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><span style="font:500 13px var(--font);color:var(--muted)">{{ L.units }}</span>
+            <div data-munitrow="1" style="display:none;flex:1;align-items:center;justify-content:space-between;gap:12px"><span style="font:600 17px var(--font);color:#FFFFFF">{{ L.units }}</span><div role="group" aria-label="Units" style="display:flex;gap:18px"><sc-for list="{{ unitTxt }}" as="o" hint-placeholder-count="2"><button onClick="{{ o.go }}" aria-pressed="{{ o.on }}" style="border:0;background:transparent;padding:6px 0;font:600 17px var(--font);color:{{ o.fg }};cursor:pointer">{{ o.label }}</button></sc-for></div></div>
+            <div data-munitold="1" style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><span style="font:500 13px var(--font);color:var(--muted)">{{ L.units }}</span>
             <div dir="ltr" role="group" aria-label="Units" style="display:flex;gap:2px;padding:3px;background:var(--surface);border-radius:10px">
               <sc-for list="{{ unitOpts }}" as="o" hint-placeholder-count="2">
                 <button onClick="{{ o.go }}" aria-pressed="{{ o.on }}" style="flex:1;border:0;height:44px;border-radius:8px;font:600 15px var(--font);background:{{ o.bg }};color:{{ o.fg }};cursor:pointer">{{ o.label }}</button>
@@ -783,7 +791,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
             </div></div>
           </sc-if>
         </div>
-        <div dir="ltr" title="Version" style="width:100%;max-width:560px;margin:0 auto;text-align:center;direction:ltr;font:500 11px var(--font);color:var(--muted)">{{ appVer }}</div>
+        <div data-mver="1" dir="ltr" title="Version" style="width:100%;max-width:560px;margin:0 auto;text-align:center;direction:ltr;font:500 11px var(--font);color:var(--muted)">{{ appVer }}</div>
         </sc-if>
       </div>
     </header>
@@ -1721,7 +1729,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v296';
+const APP_VER = 'v297';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -2835,7 +2843,7 @@ class Component extends DCLogic {
       barLang: this.seg([{ v:'en', label:'EN' }, { v:'he', label:'עב' }], lang, v => this.setState({ lang:v, unit:null })).map(o => ({ ...o, bg:o.on ? '#006197' : 'transparent', fg:o.on ? '#fff' : '#5B6770', sh:'none' })),
       barUnit: this.seg([{ v:'metric', label:'cm' }, { v:'imperial', label:'in' }], this.unit, v => this.setState({ unit:v })),
       showLang: this.vis('hebrew'), langOpts: this.seg([{ v:'en', label:'EN' }, { v:'he', label:'עב' }], lang, v => this.setState({ lang:v, unit:null }), true).map(o => ({ ...o, bg:o.on ? 'var(--primary)' : 'transparent', fg:o.on ? 'var(--onp)' : 'var(--muted)' })),
-      showUnits: this.vis('units'), unitOpts: this.seg([{ v:'metric', label:L.u.cm }, { v:'imperial', label:L.u.in }], this.unit, v => this.setState({ unit:v }), true).map(o => ({ ...o, bg:o.on ? 'var(--primary)' : 'transparent', fg:o.on ? 'var(--onp)' : 'var(--muted)' })),
+      showUnits: this.vis('units'), unitTxt: this.seg([{ v:'metric', label:L.u.cm }, { v:'imperial', label:L.u.in }], this.unit, v => this.setState({ unit:v }), true).map(o => ({ ...o, fg:o.on ? 'var(--accent)' : '#FFFFFF' })), unitOpts: this.seg([{ v:'metric', label:L.u.cm }, { v:'imperial', label:L.u.in }], this.unit, v => this.setState({ unit:v }), true).map(o => ({ ...o, bg:o.on ? 'var(--primary)' : 'transparent', fg:o.on ? 'var(--onp)' : 'var(--muted)' })),
       hasCrumbs: crumbVals.length > 0, crumbs: crumbVals,
       pHome: pg === 'home', pIntro: pg === 'intro', notIntro: pg !== 'intro', touchBar: isTouch && pg !== 'intro', pIndustrial: pg === 'industrial', pFamily: pg === 'family' && !(famDeskOk && DK), famRavDesk: pg === 'family' && famDeskOk && DK, pProduct: pg === 'product', pProject: pg === 'project', pMedical: pg === 'medical', pDemo: pg === 'demo', pBlocked: pg === 'blocked',
       blockedNote: this.viewAs === 'admin' && !s.site ? 'Simulated: this page is switched Off in Pages & features.' : 'It may have moved, or isn’t public yet.',
