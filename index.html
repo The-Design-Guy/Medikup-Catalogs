@@ -1775,7 +1775,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v342';
+const APP_VER = 'v343';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1876,7 +1876,7 @@ function wingBoxM(cfg, open, sel, setSel, setOpen, he, hiT) {
   const LW = 290, rowsP = []; let k0 = 0; w.rows.forEach(([n, c]) => { for (let u = 0; u < c; u++) { rowsP.push({ n, pts:IM.p.slice(k0, k0 + n) }); k0 += n; } });
   const kids = [h('image', { key:'im', href:src, x:0, y:oy, width:IM.w, height:IM.h })];
   if (hiT) rowsP.forEach((rw, ri) => { if (rw.n === hiT) kids.push(...litCells(h, rw.pts, rw.n, oy, 'lc' + ri + '_')); });
-  kids.push(...rowLabels(h, rowsP.map(rw => { const L = rw.pts.reduce((a, q) => q[0] < a[0] ? q : a, rw.pts[0]); return { n:rw.n, x:L[0] - L[2] * .55, y:L[1] + oy }; }), { hiT, bx:-78, lx:-90, sw:2.5, dash:'5 6', dot:7, font:'700 42px var(--font)', text:true, key:'rg', lbl:n => (he ? 'רב תא ' : 'Tilt Bin ') + n }));
+  kids.push(...rowLabels(h, rowsP.map(rw => { const L = rw.pts.reduce((a, q) => q[0] < a[0] ? q : a, rw.pts[0]); return { n:rw.n, x:L[0] - L[2] * .55 - 35, y:L[1] + oy }; }), { hiT, bx:-78, lx:-112, sw:2.5, dash:'5 6', dot:7, font:'700 42px var(--font)', text:true, key:'rg', lbl:n => (he ? 'רב תא ' : 'Tilt Bin ') + n }));
   const chev = d => h('svg', { viewBox:'0 0 24 24', width:16, height:16, fill:'none', stroke:'currentColor', strokeWidth:2.4, strokeLinecap:'round', strokeLinejoin:'round', 'aria-hidden':true }, h('path', { d }));
   const nav = (d, txt, left) => h('button', { type:'button', dir:'ltr', onClick:() => setSel((sel + d + cfg.list.length) % cfg.list.length), style:{ display:'inline-flex', alignItems:'center', gap:'4px', border:0, background:'transparent', padding:'8px 0', color:'var(--accent)', font:'600 15px var(--font)', cursor:'pointer' } }, left ? chev('M15 6l-6 6 6 6') : null, h('span', null, txt), left ? null : chev('M9 6l6 6-6 6'));
   return h('div', { 'data-wingm':'2', style:{ position:'relative', display:'flex', flexDirection:'column', gap:'12px', animation:'famFade 300ms ease both' } },
