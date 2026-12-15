@@ -1772,7 +1772,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v329';
+const APP_VER = 'v330';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1836,7 +1836,7 @@ function wingCfg(id, n) { const W = WING_ROWS[id]; if (!W) return null; const [b
 function wingBox(cfg, sel, setSel, he, close, hiT) {
   const h = React.createElement, w = cfg.list[sel], wid = cfg.id + sel, NM = { back:he ? 'אחורית' : 'Back', mid:he ? 'אמצעית' : 'Middle', front:he ? 'קדמית' : 'Front' };
   const IM = WING_IMG[(cfg.id === 'smart' ? 'sm' : 'dl') + (w.kind === 'back' ? '-back' : '-front')], kids = [h('image', { key:'im', href:'assets/wing-' + (cfg.id === 'smart' ? 'sm' : 'dl') + (w.kind === 'back' ? '-back' : '-front') + '.webp', x:0, y:0, width:IM.w, height:IM.h })];
-  const LW = 210, rowsP = []; let k0 = 0; w.rows.forEach(([n, c]) => { for (let u = 0; u < c; u++) { rowsP.push({ n, pts:IM.p.slice(k0, k0 + n) }); k0 += n; } });
+  const LW = 142, rowsP = []; let k0 = 0; w.rows.forEach(([n, c]) => { for (let u = 0; u < c; u++) { rowsP.push({ n, pts:IM.p.slice(k0, k0 + n) }); k0 += n; } });
   rowsP.forEach((rw, ri) => { const L = rw.pts.reduce((a, q) => q[0] < a[0] ? q : a, rw.pts[0]), x1 = L[0] - L[2] * .55, y1 = L[1], on = !hiT || rw.n === hiT, dl = Math.round(ri * Math.min(40, 700 / rowsP.length)) + 'ms';
     kids.push(h('g', { key:'r' + ri, style:{ opacity:on ? 1 : .2, transition:'opacity 200ms' } },
       h('line', { x1:-24, y1:y1, x2:x1, y2:y1, stroke:'var(--accent)', strokeWidth:2, strokeDasharray:'4 5', style:{ animation:'famFade 300ms ease ' + dl + ' both' } }),
