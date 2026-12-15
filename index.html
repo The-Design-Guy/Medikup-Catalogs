@@ -1775,7 +1775,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v340';
+const APP_VER = 'v341';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1842,8 +1842,8 @@ function wingBox(cfg, sel, setSel, he, close, hiT) {
   const LW = 142 - 0, rowsP = []; let k0 = 0; w.rows.forEach(([n, c]) => { for (let u = 0; u < c; u++) { rowsP.push({ n, pts:IM.p.slice(k0, k0 + n) }); k0 += n; } });
   if (hiT) rowsP.forEach((rw, ri) => { if (rw.n === hiT) kids.push(...litCells(h, rw.pts, rw.n, 0, 'lc' + ri + '_')); });
   const rlD = rowsP.map(rw => { const L = rw.pts.reduce((a, q) => q[0] < a[0] ? q : a, rw.pts[0]); return { n:rw.n, x:L[0] - L[2] * .55, y:L[1] }; }), bxD = Math.min(-12, Math.min(...rlD.map(r => r.x)) - 26);
-  kids.push(...rowLabels(h, rlD, { hiT, bx:bxD, lx:bxD - 14, sw:2, dash:'4 5', dot:6, font:'700 28px var(--font)', text:true, key:'rg', lbl:n => (he ? 'רב תא ' : 'Tilt Bin ') + n }));
-  const elev = h('svg', { key:wid, viewBox:(bxD - 116) + ' 0 ' + (IM.w - (bxD - 116)) + ' ' + IM.h, preserveAspectRatio:'xMinYMid meet', direction:'ltr', style:{ height:'100%', width:'100%', display:'block', overflow:'visible', direction:'ltr' }, 'aria-label':(he ? 'כנף ' : 'Wing ') + NM[w.kind] + ' ' + w.no }, kids);
+  const pxU = 2.35; kids.push(...rowLabels(h, rlD, { hiT, bx:bxD - 10 * pxU, lx:bxD - 14 - 20 * pxU, sw:2, dash:'4 5', dot:6, font:'700 28px var(--font)', text:true, key:'rg', lbl:n => (he ? 'רב תא ' : 'Tilt Bin ') + n }));
+  const elev = h('svg', { key:wid, viewBox:(bxD - 116 - 20 * pxU) + ' 0 ' + (IM.w - (bxD - 116 - 20 * pxU)) + ' ' + IM.h, preserveAspectRatio:'xMinYMid meet', direction:'ltr', style:{ height:'100%', width:'100%', display:'block', overflow:'visible', direction:'ltr' }, 'aria-label':(he ? 'כנף ' : 'Wing ') + NM[w.kind] + ' ' + w.no }, kids);
   const CK = cfg.id === 'smart' ? 'sm' : 'dl' + cfg.n, CB = WING_CAB[CK], sid = q => ({ back:'rear', mid:'middle', front:'front' })[q.kind] + '-' + (q.no - 1);
   const plan = h('svg', { viewBox:'0 0 ' + CB.w + ' ' + CB.h, style:{ width:'100%', height:'auto', display:'block', maxHeight:'340px' }, role:'group', 'aria-label':he ? 'מיקום הכנף בארון' : 'Wing position in the cabinet' },
     h('image', { href:'assets/wcab-' + CK + '.webp', x:0, y:0, width:CB.w, height:CB.h }),
