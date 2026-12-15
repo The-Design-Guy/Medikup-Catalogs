@@ -237,6 +237,8 @@ button{cursor:pointer}
 [data-dev="Mobile"] [role="menu"] div[style*="grid-template-rows"] button[role="menuitem"]{height:36px!important;font-size:14px!important;color:rgba(255,255,255,.85)!important;border-inline-start-color:rgba(255,255,255,.2)!important}
 [data-dev="Mobile"] [role="menu"] [data-munits]{margin:12px 0 0!important;border-top-color:rgba(255,255,255,.2)!important;max-width:none!important}
 [data-dev="Mobile"] [role="menu"] [data-munitold] > span{color:rgba(255,255,255,.6)!important}
+/* mobile: the open menu (and its backdrop) sits above the pinned share bar */
+[data-dev="Mobile"] header{z-index:40!important}
 [data-dev="Mobile"] [role="menu"] [data-munitrow]{display:flex!important}
 [data-dev="Mobile"] [role="menu"] [data-munitold]{display:none!important}
 [data-dev="Mobile"] [role="menu"] [data-munits]{padding:16px 16px 0 5px!important}
@@ -1729,7 +1731,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v297';
+const APP_VER = 'v298';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -2838,7 +2840,7 @@ class Component extends DCLogic {
           mopen, mrows:mopen ? '1fr' : '0fr', mrot:mopen ? 'rotate(180deg)' : 'none', mfg:mopen || cur ? 'var(--accent)' : this.device === 'Mobile' ? (m.r || hasSub ? '#FFFFFF' : 'rgba(255,255,255,.5)') : m.r || hasSub ? 'var(--ink)' : 'var(--muted)', mclick:hasSub ? () => this.setState({ mNavOpen:mopen ? null : i }) : nav }; }),
       navItems: navItems.map((n, i) => ({ ...n, ...(k => ({ ic_home:k === 'home', ic_industrial:k === 'industrial', ic_medical:k === 'medical', ic_projects:k === 'projects', ic_demo:k === 'demo' }))(navDefs.filter(d => d.on || this.vis(d.f))[i].ic), menuBg: 'transparent', menuFg: n.cur ? 'var(--accent)' : 'var(--ink)' })), isMobile, notMobile: !isMobile, isTouch, titleTop: isTouch && !DK, titleSide: !isTouch || DK, deskCta: !isTouch, menuOpen: mo, hamColor: 'var(--accent)', hdrBg: isMobile ? '#F6F8F9' : '#005377', hdrLogo: isMobile ? 'assets/medikup-logo-bold-light.svg' : 'assets/medikup-logo-header.svg?v=2', toggleMenu: () => this.setState({ menu:!s.menu }), closeMenu: () => this.setState({ menu:false }),
       bgA: { op:mo ? 0 : 1, tf:mo ? 'rotate(90deg) scale(.6)' : 'none' }, bgB: { op:mo ? 1 : 0, tf:mo ? 'none' : 'rotate(-90deg) scale(.6)' },
-      menuSide: (indMenu && !isTouch) || this.device === 'Mobile', menuTransform: mo ? 'none' : ((indMenu && !isTouch) || this.device === 'Mobile' ? 'translateX(105%)' : 'translateY(-105%)'), menuBox: indMenu && !isTouch ? 'right:0;left:auto;width:332px;max-width:100vw;' : this.device === 'Mobile' ? 'right:0;left:auto;width:calc(var(--vw,100vw) - var(--m) - (var(--vw,100vw) - 2 * var(--m) - 5 * var(--g)) / 6 - var(--g));' : 'left:0;right:0;', menuExtra: indMenu && !isTouch ? 'background:var(--ink);padding:8px 40px 32px 40px;box-shadow:-20px 0 40px rgba(0,0,0,0.18)' : this.device === 'Mobile' ? 'background:var(--ink);box-shadow:none;padding:8px var(--m) calc(97px + env(safe-area-inset-bottom)) var(--m)' : '', showHam: isTouch || (indMenu && !isTouch), menuVis: mo ? 'visible' : 'hidden', menuBackdropOp: mo ? 1 : 0, menuPE: mo ? 'auto' : 'none',
+      menuSide: (indMenu && !isTouch) || this.device === 'Mobile', menuTransform: mo ? 'none' : ((indMenu && !isTouch) || this.device === 'Mobile' ? 'translateX(105%)' : 'translateY(-105%)'), menuBox: indMenu && !isTouch ? 'right:0;left:auto;width:332px;max-width:100vw;' : this.device === 'Mobile' ? 'right:0;left:auto;width:calc(var(--vw,100vw) - var(--m) - (var(--vw,100vw) - 2 * var(--m) - 5 * var(--g)) / 6 - var(--g));' : 'left:0;right:0;', menuExtra: indMenu && !isTouch ? 'background:var(--ink);padding:8px 40px 32px 40px;box-shadow:-20px 0 40px rgba(0,0,0,0.18)' : this.device === 'Mobile' ? 'background:var(--ink);box-shadow:none;padding:8px var(--m) calc(16px + env(safe-area-inset-bottom)) var(--m)' : '', showHam: isTouch || (indMenu && !isTouch), menuVis: mo ? 'visible' : 'hidden', menuBackdropOp: mo ? 1 : 0, menuPE: mo ? 'auto' : 'none',
       menuH: s.site ? '100vh' : Math.round((window.innerHeight - 56) / zoom) + 'px',
       barLang: this.seg([{ v:'en', label:'EN' }, { v:'he', label:'עב' }], lang, v => this.setState({ lang:v, unit:null })).map(o => ({ ...o, bg:o.on ? '#006197' : 'transparent', fg:o.on ? '#fff' : '#5B6770', sh:'none' })),
       barUnit: this.seg([{ v:'metric', label:'cm' }, { v:'imperial', label:'in' }], this.unit, v => this.setState({ unit:v })),
