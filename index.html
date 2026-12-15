@@ -1731,7 +1731,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v299';
+const APP_VER = 'v300';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -2205,6 +2205,9 @@ class Component extends DCLogic {
   }
   routeHash(r) { r = r || this.state.route; return '/' + [r.page === 'home' ? '' : r.page, r.id, r.v].filter(Boolean).join('/'); }
   componentDidMount() {
+    this.navSync();
+    this._onPop = () => { const { route } = this.parseHash(), st = history.state || {}; this._popping = true; this.setState({ route, pTab:st.pTab || null, frTab:st.frTab || null, menu:false, pop:null, spot:null, gal:null, hov:null, famOpen:null, mtOpen:false, frRel:null, relHov:null, mfIdx:0, szHov:null, dimHl:null }); const top = () => { if (this._cv) this._cv.scrollTop = 0; window.scrollTo(0, 0); if (document.scrollingElement) document.scrollingElement.scrollTop = 0; }; top(); requestAnimationFrame(top); };
+    window.addEventListener('popstate', this._onPop);
     this._onKey = e => { if (e.key === 'Escape') { const sp = this.state.spot; this.setState({ pop: null, menu: false, quote: null, importOpen: false, shareOpen: false, lb: null }); if (sp) { clearTimeout(this._spT); this.setState({ spotOut:true }); this._spT = setTimeout(() => this.setState({ spot:null, spotOut:false }), 270); setTimeout(() => { const b = document.querySelector('[data-spot="' + sp.i + '"]'); if (b) b.focus(); }, 340); } } };
     this._onRes = () => { this.forceUpdate(); this._footFix(); };
     setTimeout(() => this._footFix(), 300); try { this._ffRO = new ResizeObserver(() => this._footFix()); this._ffRO.observe(document.body); } catch (e) {}
@@ -2245,8 +2248,7 @@ class Component extends DCLogic {
   }
   go(route) {
     this._t0 = Date.now();
-    this.setState({ route, menu: false, pop: null, thumb: 0, copied: false, gal: null, galPause: null, slotIdx: {}, hov: null, famOpen: null, famLast: null, navOpen: null, mNavOpen: null, pTab: route.page === 'product' && this.state.route && this.state.route.id === route.id ? this.state.pTab : null, szHov: null, featHov: null, featOpen: null, featPick: null, relHov: null, optHov: null, dimHl: null, now: this._t0 });
-    try { history.replaceState(null, '', '#' + (this.state.site ? 'site' : '') + this.routeHash(route)); } catch (e) {}
+    this.setState({ route, menu: false, pop: null, thumb: 0, copied: false, gal: null, galPause: null, slotIdx: {}, hov: null, famOpen: null, famLast: null, navOpen: null, mNavOpen: null, pTab: null, frTab: null, mtOpen: false, frRel: null, mfIdx: 0, szHov: null, featHov: null, featOpen: null, featPick: null, relHov: null, optHov: null, dimHl: null, now: this._t0 });
     const top = () => { if (this._cv) this._cv.scrollTop = 0; window.scrollTo(0, 0); if (document.scrollingElement) document.scrollingElement.scrollTop = 0; };
     top(); requestAnimationFrame(top);
     if (route.page === 'product') setTimeout(() => this.pScrollTo(true), 60);
@@ -2258,7 +2260,9 @@ class Component extends DCLogic {
     const z = parseFloat(cs.zoom) || 1, cur = parseFloat(f.style.marginTop) || 0, nat = f.offsetTop - cur;
     const want = on ? Math.max(0, Math.ceil(window.innerHeight / z - nat)) : 0;
     if (Math.abs(want - cur) > 1) f.style.marginTop = want + 'px'; }); }
-  componentDidUpdate() { this._footFix(); const b = this.state.route || {}; const key = b.page === 'product' ? b.id + '|' + (this._pc ? this._pc.gid + '|' + this._pc.idx : '') : ''; const prev = this._pKey; this._pKey = key; if (!prev || !key || prev === key || prev.split('|')[0] !== b.id) return; if (this._pSwipe) this._pSwipe = false; else this.pScrollTo(true); }
+  navHash() { const r = this.state.route || {}; return '#' + (this.state.site ? 'site' : '') + this.routeHash({ ...r, v:r.v ? String(r.v).replace(/-bar$/, '') : r.v }); }
+  navSync() { const h = this.navHash(), st = { pTab:this.state.pTab || null, frTab:this.state.frTab || null }, k = h + '|' + st.pTab + '|' + st.frTab; if (k === this._navKey) return; const first = this._navKey == null; this._navKey = k; if (this._popping || first) { this._popping = false; try { history.replaceState(st, '', h); } catch (e) {} return; } try { history.pushState(st, '', h); } catch (e) {} }
+  componentDidUpdate() { this._footFix(); this.navSync(); const b = this.state.route || {}; const key = b.page === 'product' ? b.id + '|' + (this._pc ? this._pc.gid + '|' + this._pc.idx : '') : ''; const prev = this._pKey; this._pKey = key; if (!prev || !key || prev === key || prev.split('|')[0] !== b.id) return; if (this._pSwipe) this._pSwipe = false; else this.pScrollTo(true); }
   get cfg() { return this.state.site ? this.state.published : this.state.draft; }
   get viewAs() { return this.state.site ? 'public' : this.state.viewAs; }
   comboOf(p) { const s = this.state, r = s.route || {}; const fromUrl = r.id === p.id && r.v ? Object.fromEntries(p.opts.map((o, i) => [o.k, r.v.split('-')[i]])) : null; const sel = fromUrl || (s.osel && s.osel.id === p.id ? s.osel.sel : null); return (sel && p.combos.find(c => Object.keys(c.sel).every(k => c.sel[k] === sel[k]))) || p.combos[0]; }
