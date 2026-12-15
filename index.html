@@ -1739,7 +1739,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v313';
+const APP_VER = 'v314';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1809,7 +1809,7 @@ function drawBox(src, labels, hl, setHl) {
     const dia = 'min(20px, ' + (sp * .92).toFixed(2) + 'cqw)', fs = 'min(11px, ' + (sp * .4).toFixed(2) + 'cqw)', step = Math.min(35, 1400 / Math.max(1, pts.length));
     pts.forEach((q, i) => kids.push(h('span', { key:'mk' + i, 'aria-hidden':true, style:{ position:'absolute', left:q[0] + '%', top:q[1] + '%', transform:'translate(-50%,-50%)', zIndex:3, width:dia, height:dia, borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', background:'var(--accent)', color:'#FFFFFF', font:'700 ' + fs + '/1 var(--font)', letterSpacing:'-.02em', pointerEvents:'none', animation:'spGrow 260ms cubic-bezier(.2,.8,.3,1.25) ' + Math.round(i * step) + 'ms both' } }, q[2] != null ? String(q[2]) : String(i + 1))));
     const tot = labels.__cnt, hidN = tot ? tot.n - pts.length : 0;
-    if (D.hid && hidN > 0) kids.push(h('span', { key:'mkhid', 'aria-hidden':true, style:{ position:'absolute', left:(D.hp || [50, 2])[0] + '%', top:(D.hp || [50, 2])[1] + '%', transform:'translate(-50%,-50%)', zIndex:4, whiteSpace:'nowrap', padding:'6px 14px', borderRadius:'999px', background:'var(--ink)', color:'#FFFFFF', font:'600 13px/1.2 var(--font)', direction:'rtl', pointerEvents:'none', animation:'spGrow 300ms cubic-bezier(.2,.8,.3,1.25) ' + Math.round(pts.length * step + 120) + 'ms both' } }, (tot.he ? 'עוד ' + hidN + ' ' + tot.unit + ' שאתם לא רואים, ' + D.hid : hidN + ' more ' + tot.unit + ' not visible, ' + (D.hidEn || D.hid)))); }
+    if (D.hid && hidN > 0) kids.push(h('span', { key:'mkhid', 'aria-hidden':true, style:{ position:'absolute', left:(D.hp || [50, 2])[0] + '%', top:(D.hp || [50, 2])[1] + '%', transform:'translate(-50%,-50%)', zIndex:4, whiteSpace:'nowrap', padding:'6px 14px', borderRadius:'999px', background:'var(--accent)', color:'#FFFFFF', font:'600 13px/1.2 var(--font)', direction:'rtl', pointerEvents:'none', animation:'spGrow 300ms cubic-bezier(.2,.8,.3,1.25) ' + Math.round(pts.length * step + 120) + 'ms both' } }, (tot.he ? 'עוד ' + hidN + ' ' + tot.unit + ' שאתם לא רואים, ' + D.hid : hidN + ' more ' + tot.unit + ' not visible, ' + (D.hidEn || D.hid)))); }
   return h('div', { style:{ position:'absolute', inset:0, containerType:'size', display:'flex', alignItems:'center', justifyContent:'center' } },
     h('div', { role:'img', 'aria-label':Object.values(labels).filter(v => typeof v === 'string').join(' · '), style:{ position:'relative', flex:'none', containerType:'size', width:'min(' + (100 * z).toFixed(1) + 'cqw, ' + (100 * ar * z).toFixed(2) + 'cqh)', height:'min(' + (100 * z).toFixed(1) + 'cqh, ' + (100 * z / ar).toFixed(2) + 'cqw)', transform:'translate(' + (-(cx - .5) * 100).toFixed(2) + '%, ' + (-(cy - .5) * 100).toFixed(2) + '%)', background:'center / contain no-repeat url(' + src + ')' } }, kids));
 }
