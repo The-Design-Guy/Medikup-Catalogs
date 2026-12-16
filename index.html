@@ -1798,7 +1798,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v367';
+const APP_VER = 'v368';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -2193,9 +2193,9 @@ mkP('cab-2door', 'cab-office', 'ארון 2 דלתות, 4 מדפים', '2-Door Ca
 mkP('cab-2door-picking', 'cab-office', 'ארון 2 דלתות עם ארקליות', '2-Door Cabinet with Picking Bins', [ARR], [[{ a:'mix' }, 900, 419, 1950, { cont:[[20,2],[30,3]], contKind:'pick', vol:267.0 }], [{ a:'p3' }, 900, 419, 1950, { cont:[[78,3]], contKind:'pick', vol:241.8 }]]);
 mkP('tech-cab', 'cab-tech', 'ארון עבודה טכני', 'Technical Work Cabinet', [O('t', 'דגם', 'Model', [['s4', '4 מדפים', '4 shelves'], ['s8', '8 מדפים', '8 shelves'], ['d1', 'מגירה 1', '1 drawer'], ['d3', '3 מגירות', '3 drawers']])],
   [[{ t:'s4' }, 1000, 579, 1950, null], [{ t:'s8' }, 1000, 579, 1950, { cont:[[32,2]], contKind:'pick', vol:278.4 }], [{ t:'d1' }, 1000, 579, 1950, { cont:[[3,4]], contKind:'pick', vol:2.5 }], [{ t:'d3' }, 1000, 579, 1950, null]]);
-(() => { const P = PRODUCTS['tech-cab'], MISS = ['s4-blue-industrial', 's4-blue-hitech', 's4-grey-industrial', 's4-grey-hitech', 'd3-grey-hitech'];
+(() => { const P = PRODUCTS['tech-cab'], MISS = ['s4-grey-industrial', 's4-grey-hitech', 'd3-grey-hitech'];
   P.opts = [...P.opts, O('c', 'צבע', 'Color', [['blue', 'כחול', 'Blue'], ['grey', 'גוף אפור 7035, דלתות כחולות', 'Grey 7035 body, blue doors']])];
-  P.combos = P.combos.flatMap(c => ['blue', 'grey'].map(col => ({ ...c, sel:{ ...c.sel, c:col }, gal:['empty', 'industrial', 'hitech'].map(v => c.sel.t + '-' + col + '-' + v).filter(k => !MISS.includes(k)).map(k => 'assets/tech/tech-' + k + '.webp').concat('assets/tech/tech-closed-' + col + '.webp') })));
+  P.combos = P.combos.flatMap(c => ['blue', 'grey'].map(col => ({ ...c, sel:{ ...c.sel, c:col }, gal:['empty', 'industrial', 'hitech'].map(v => c.sel.t + '-' + col + '-' + v).filter(k => !MISS.includes(k)).map(k => 'assets/tech/tech-' + k + '.webp').concat(c.sel.t === 's4' && col === 'blue' ? ['assets/tech/tech-s4-blue-industrial-bins.webp'] : []).concat('assets/tech/tech-closed-' + col + '.webp') })));
   P.combos.sort((a, b) => (b.sel.t === 's8' && b.sel.c === 'blue') - (a.sel.t === 's8' && a.sel.c === 'blue')); P.img = 'assets/tech/tech-s8-blue-industrial.webp'; P.gallery = P.combos[0].gal; })();
 mkP('workbench', 'workbench', 'שולחן עבודה מאסיבי', 'Heavy-Duty Workbench', [O('t', 'דגם', 'Model', [['d2', '2 מגירות', '2 drawers'], ['d2b', '2 מגירות + גב', '2 drawers + back panel'], ['d4b', '4 מגירות + גב', '4 drawers + back panel']]), O('eq', 'ציוד', 'Equipment', [['none', 'בלי', 'Without'], ['with', 'עם', 'With']])],
   [[{ t:'d2', eq:'none' }, 1500, 750, 841, null], [{ t:'d2b', eq:'none' }, 1500, 750, 1700, null], [{ t:'d2b', eq:'with' }, 1500, 750, 1700, null], [{ t:'d4b', eq:'none' }, null, null, null, null], [{ t:'d4b', eq:'with' }, null, null, null, null]]);
