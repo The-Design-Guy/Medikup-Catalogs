@@ -290,13 +290,13 @@ button{cursor:pointer}
 
 [data-dev="Mobile"] [data-hidpill]{top:auto!important;bottom:2%!important;font-size:12px!important;padding:5px 12px!important}
 
-[data-dev="Mobile"] [data-cntmix]{width:min(52%, 200px)!important}
-[data-dev="Mobile"] [data-cntmix] > div{font-size:12px!important;padding:4px 0!important}
 
-[data-dev="Mobile"] [data-cntwrap]{padding:0 0 calc(var(--mixN, 4) * 27px + 52px) 0!important}
-[data-dev="Mobile"] [data-cntmix]{width:auto!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;transform:none!important}
-[data-dev="Mobile"] [data-cntwrap] [data-hidpill]{display:none!important}
-[data-dev="Mobile"] [data-cntwrap] [data-hidm]{display:block!important;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--mixN, 4) * 27px + 14px);white-space:nowrap;padding:5px 12px;border-radius:999px;background:var(--accent);color:#FFFFFF;font:600 12px/1.2 var(--font);direction:rtl;z-index:4}
+
+/* count view: the sets breakdown on its own grid column(s) beside the drawing – desktop: column 8, mobile: columns 1–2 */
+[data-cntwrap]{padding-right:calc((100% - 96px) / 5 + 24px)!important}
+[data-cntmix]{width:calc((100% - 96px) / 5)}
+[data-dev="Mobile"] [data-cntwrap]{padding-right:calc((100% - 80px) / 3 + 32px)!important}
+[data-dev="Mobile"] [data-cntmix]{width:calc((100% - 80px) / 3 + 16px)}
 
 /* mobile all-sizes tab: title (+ "all sizes" on the left) and table in a dark frame, drawing below on the page background */
 [data-mob]{display:none}
@@ -1785,7 +1785,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v346';
+const APP_VER = 'v347';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1939,7 +1939,7 @@ function drawBox(src, labels, hl, setHl) {
       const rows = []; pts.forEach((q, i) => { const pr = i ? pts[i - 1] : null, nr = !pr || q[3] !== pr[3] || (q[4] ? q[4] !== pr[4] : q[0] > pr[0] + .3); if (nr) rows.push([]); rows[rows.length - 1].push(q); });
       const lefts = rows.map(r => r.reduce((m, q) => q[0] < m[0] ? q : m, r[0])), gmin = Math.min(...lefts.map(q => q[0])), colX = Math.max(10, Math.min(gmin - 3, (D.ox != null ? D.ox : gmin) - 1.5)), pk = labels.__pk, lbl = (n) => (labels.__he === false ? (pk ? 'Picking bin ' : 'Tilt Bin ') : (pk ? 'ארקלית ' : 'רב תא ')) + n;
       if (labels.__mix && labels.__mix.length) { const he = labels.__he !== false, pk = labels.__pk;
-        mixOn = true; mixEl = (h('div', { key:'mix', 'data-cntmix':'1', style:{ position:'absolute', right:'0', top:'50%', transform:'translateY(-50%)', width:'34%', zIndex:4, display:'flex', flexDirection:'column', direction:he ? 'rtl' : 'ltr', background:'color-mix(in srgb, var(--bg) 88%, transparent)', animation:'famFade 300ms ease both' } }, labels.__mix.map(([m, c], i) => { const on = hiT === m; return h('div', { key:'x' + i, style:{ display:'flex', justifyContent:'space-between', gap:'10px', padding:'5px 0', borderBottom:'1px solid var(--line, #E3E6E8)', font:(on ? '700' : '500') + ' 13px/1.3 var(--font)', color:on ? 'var(--accent)' : 'var(--ink)', opacity:hiT && !on ? .45 : 1, transition:'opacity 200ms, color 200ms' } }, h('span', null, (pk ? (he ? 'ארקלית ' : 'Picking bin ') : (he ? 'רב תא ' : 'Tilt Bin ')) + m + ' × ' + c), h('span', { style:{ color:on ? 'var(--accent)' : 'var(--muted)' } }, pk ? c + (he ? ' ארקליות' : ' bins') : (m * c) + (he ? ' תאים' : ' cells'))); }))); }
+        mixOn = true; mixEl = h('div', { key:'mix', 'data-cntmix':'1', style:{ position:'absolute', right:'0', top:'50%', transform:'translateY(-50%)', zIndex:4, display:'flex', flexDirection:'column', direction:he ? 'rtl' : 'ltr', animation:'famFade 300ms ease both' } }, labels.__mix.map(([m, c], i) => { const on = hiT === m, tot = pk ? c : m * c; return h('div', { key:'x' + i, style:{ padding:'8px 0', borderBottom:'1px solid var(--line, #E3E6E8)', color:on ? 'var(--accent)' : 'var(--ink)', opacity:hiT && !on ? .45 : 1, transition:'opacity 200ms, color 200ms' } }, h('div', { style:{ font:'700 13px/1.3 var(--font)', whiteSpace:'nowrap' } }, (pk ? (he ? 'ארקלית ' : 'Picking bin ') : (he ? 'רב תא ' : 'Tilt Bin ')) + m, h('span', { style:{ margin:'0 6px', opacity:.45, fontWeight:400 } }, '|'), c), h('div', { style:{ font:'500 11px/1.3 var(--font)', color:on ? 'var(--accent)' : 'var(--muted)', marginTop:'2px', whiteSpace:'nowrap' } }, (he ? 'סה״כ ' : 'Total ') + tot + (pk ? (he ? ' ארקליות' : ' bins') : (he ? ' תאים' : ' cells')))); })); }
       const lrows = []; rows.forEach((r, ri) => { const L = lefts[ri]; if (D.lsec ? L[0] > gmin + 15 : D.lf && !String(r[0][4] || '').endsWith(D.lf)) return; const sp = r[1] ? Math.abs(r[1][0] - r[0][0]) : 2, sx = D.sl && D.sl[Math.round(L[1])] != null ? D.sl[Math.round(L[1])] + .4 : L[0] - sp * .72; lrows.push({ n:r[0][3], x:Math.min(L[0] - .5, sx), y:L[1] }); });
       const segs = rowLabels(h, lrows, { hiT, bx:colX + .6, sw:1.4, dash:'3 3', dot:0, nss:true, key:'rgd', onGroup:(g, ym, on) => {
         kids.push(h('span', { key:'rl' + ym, 'aria-hidden':true, style:{ position:'absolute', left:colX + '%', top:ym + '%', transform:'translate(calc(-100% - 8px),-50%)', zIndex:3, whiteSpace:'nowrap', font:'700 max(10px, min(12px, 2.6cqw))/1 var(--font)', color:hiT && on ? 'var(--accent)' : 'var(--ink)', opacity:on ? 1 : .25, transition:'opacity 200ms, color 200ms', pointerEvents:'none', paddingInlineEnd:'4px', animation:'famFade 300ms ease both' } }, lbl(g.n)));
@@ -1952,7 +1952,7 @@ function drawBox(src, labels, hl, setHl) {
     const tot = labels.__cnt, T = labels.__cntT, hidN = hiT && T && T[hiT] ? Math.max(0, T[hiT].n - pts.filter(q => q[3] === hiT).length) : tot ? tot.n - pts.length : 0, hidU = hiT && T && T[hiT] ? T[hiT].u : tot && tot.unit;
     if (D.hid && hidN > 0) hidTxt = tot.he ? 'עוד ' + hidN + ' ' + hidU + ' שאתם לא רואים, ' + D.hid : hidN + ' more ' + hidU + ' not visible, ' + (D.hidEn || D.hid);
     if (D.hid && hidN > 0) kids.push(h('span', { key:'mkhid', 'data-hidpill':'1', 'aria-hidden':true, style:{ position:'absolute', left:(D.hp || [50, 2])[0] + '%', top:(D.hp || [50, 2])[1] + '%', transform:'translate(-50%,-50%)', zIndex:4, whiteSpace:'nowrap', padding:'6px 14px', borderRadius:'999px', background:'var(--accent)', color:'#FFFFFF', font:'600 13px/1.2 var(--font)', direction:'rtl', pointerEvents:'none', animation:'spGrow 300ms cubic-bezier(.2,.8,.3,1.25) ' + Math.round(pts.length * step + 120) + 'ms both' } }, (tot.he ? 'עוד ' + hidN + ' ' + hidU + ' שאתם לא רואים, ' + D.hid : hidN + ' more ' + hidU + ' not visible, ' + (D.hidEn || D.hid)))); }
-  return h('div', { 'data-cntwrap':mixOn ? '1' : undefined, style:{ position:'absolute', inset:0, containerType:'size', display:'flex', alignItems:'center', justifyContent:'center', paddingRight:mixOn ? '38%' : 0, boxSizing:'border-box', transition:'padding 300ms ease', '--mixN':mixOn ? labels.__mix.length : 0 } }, mixEl, mixOn && hidTxt ? h('span', { key:'hidm', 'data-hidm':'1', 'aria-hidden':true, style:{ display:'none' } }, hidTxt) : null,
+  return h('div', { 'data-cntwrap':mixOn ? '1' : undefined, style:{ position:'absolute', inset:0, containerType:'size', display:'flex', alignItems:'center', justifyContent:'center', paddingRight:0, boxSizing:'border-box', transition:'padding 300ms ease', '--mixN':mixOn ? labels.__mix.length : 0 } }, mixEl, 
     h('div', { role:'img', 'aria-label':Object.values(labels).filter(v => typeof v === 'string').join(' · '), style:{ position:'relative', flex:'none', containerType:'size', width:'min(' + (100 * z).toFixed(1) + 'cqw, ' + (100 * ar * z).toFixed(2) + 'cqh)', height:'min(' + (100 * z).toFixed(1) + 'cqh, ' + (100 * z / ar).toFixed(2) + 'cqw)', transform:'translate(' + (-(cx - .5) * 100).toFixed(2) + '%, ' + (-(cy - .5) * 100).toFixed(2) + '%)', background:'center / contain no-repeat url(' + src + ')' } }, kids));
 }
 function dimSvg(n, L, hl, setHl) {
