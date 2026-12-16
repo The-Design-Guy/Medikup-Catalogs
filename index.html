@@ -295,7 +295,7 @@ button{cursor:pointer}
 /* count view: the sets breakdown on its own grid column(s) beside the drawing – desktop: column 8, mobile: columns 1–2 */
 [data-cntwrap]{padding-right:calc((100% - 96px) / 5 + 24px)!important}
 [data-cntmix]{width:calc((100% - 96px) / 5)}
-[data-dev="Mobile"] [data-cntwrap]{padding:28px calc((100% - 80px) / 6 + 16px) calc(var(--mixN, 3) * 44px - 30px) 0!important}
+[data-dev="Mobile"] [data-cntwrap]{padding:38px calc((100% - 80px) / 6 + 16px) calc(var(--mixN, 3) * 44px - 30px) 0!important}
 [data-dev="Mobile"] [data-cntmix] > div{padding:5px 0!important}
 [data-dev="Mobile"] [data-cntmix]{width:calc((100% - 80px) / 3 + 16px);top:auto!important;bottom:0!important;transform:none!important}
 [data-dev="Mobile"] [data-cntwrap] [data-hidpill]{display:none!important}
@@ -1791,7 +1791,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v349';
+const APP_VER = 'v350';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
