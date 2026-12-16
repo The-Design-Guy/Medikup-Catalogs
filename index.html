@@ -1794,7 +1794,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v353';
+const APP_VER = 'v354';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1883,7 +1883,7 @@ function wingBox(cfg, sel, setSel, he, close, hiT) {
 }
 
 const TT_D = ['M14,26.11c-6.66,0-12.07-5.45-12.07-12.14S7.34,1.89,14,1.89s12.07,5.45,12.07,12.14-5.42,12.07-12.07,12.07ZM14,3.35c-5.85,0-10.61,4.76-10.61,10.62s4.76,10.68,10.61,10.68,10.62-4.76,10.62-10.62S19.85,3.35,14,3.35Z', 'M14.23,21.56c-.9,0-1.58-.68-1.58-1.58s.68-1.58,1.58-1.58,1.58.68,1.58,1.58c0,.83-.68,1.58-1.58,1.58Z', 'M14.08,6.44c1.96,0,3.54.98,4.36,2.48.75,1.51.6,3.24-.38,4.52-.6.83-1.28,1.28-1.73,1.58-.53.38-.75.53-.83,1.35,0,.38-.38.68-.75.68h-1.13c-.45,0-.75-.38-.75-.83.15-2.03.9-2.71,1.88-3.39.38-.3.75-.53,1.13-1.05.38-.53.45-1.2.15-1.81-.23-.38-.75-1.05-2.03-1.05-1.66,0-2.18,1.05-2.33,1.88-.08.38-.38.6-.75.6h-1.13c-.45,0-.83-.38-.75-.83.38-2.03,1.96-4.14,5.04-4.14Z'];
-function ttBtn(h, on, onClick, he) { return h('button', { type:'button', 'data-tt':'1', 'aria-pressed':on, 'aria-label':he ? 'הדגש תאים' : 'Highlight cells', onClick:e => { e.stopPropagation(); onClick(); }, style:{ flex:'none', alignSelf:'center', width:'28px', height:'28px', margin:'0', padding:'2px', border:0, background:'transparent', color:on ? 'var(--accent)' : 'var(--muted)', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', opacity:1 } }, h('svg', { viewBox:'0 0 28 28', width:22, height:22, fill:'currentColor', 'aria-hidden':true }, TT_D.map((d, i) => h('path', { key:i, d })))); }
+function ttBtn(h, on, onClick, he) { return h('button', { type:'button', 'data-tt':'1', 'aria-pressed':on, 'aria-label':he ? 'הדגש תאים' : 'Highlight cells', onClick:e => { e.stopPropagation(); onClick(); }, style:{ flex:'none', alignSelf:'center', width:'23px', height:'23px', margin:'0', padding:'2px', border:0, background:'transparent', color:on ? 'var(--accent)' : 'var(--muted)', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', opacity:1 } }, h('svg', { viewBox:'0 0 28 28', width:17.6, height:17.6, fill:'currentColor', 'aria-hidden':true }, TT_D.map((d, i) => h('path', { key:i, d })))); }
 function wingBoxM(cfg, open, sel, setSel, setOpen, he, hiT, pickT) {
   const h = React.createElement, NM = { back:he ? 'אחורית' : 'Back', mid:he ? 'אמצעית' : 'Middle', front:he ? 'קדמית' : 'Front' }, CK = cfg.id === 'smart' ? 'sm' : 'dl' + cfg.n, CB = WING_CAB[CK], sid = q => ({ back:'rear', mid:'middle', front:'front' })[q.kind] + '-' + (q.no - 1);
   if (!open) return h('div', { 'data-wingm':'1', style:{ display:'flex', flexDirection:'column', alignItems:'center', gap:'12px', animation:'famFade 300ms ease both' } },
