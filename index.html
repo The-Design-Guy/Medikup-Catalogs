@@ -295,8 +295,12 @@ button{cursor:pointer}
 /* count view: the sets breakdown on its own grid column(s) beside the drawing – desktop: column 8, mobile: columns 1–2 */
 [data-cntwrap]{padding-right:calc((100% - 96px) / 5 + 24px)!important}
 [data-cntmix]{width:calc((100% - 96px) / 5)}
-[data-dev="Mobile"] [data-cntwrap]{padding-right:calc((100% - 80px) / 3 + 32px)!important}
-[data-dev="Mobile"] [data-cntmix]{width:calc((100% - 80px) / 3 + 16px)}
+[data-dev="Mobile"] [data-cntwrap]{padding:28px calc((100% - 80px) / 6 + 16px) calc(var(--mixN, 3) * 24px) 0!important}
+[data-dev="Mobile"] [data-cntmix] > div{padding:5px 0!important}
+[data-dev="Mobile"] [data-pimg]:has([data-cntwrap]){height:max(var(--pImgH, 0px), calc(380px + var(--mixN, 3) * 24px))!important}
+[data-dev="Mobile"] [data-cntmix]{width:calc((100% - 80px) / 3 + 16px);top:auto!important;bottom:0!important;transform:none!important}
+[data-dev="Mobile"] [data-cntwrap] [data-hidpill]{display:none!important}
+[data-dev="Mobile"] [data-cntwrap] [data-hidm]{display:block!important;position:absolute;top:0;left:50%;transform:translateX(-50%);white-space:nowrap;padding:5px 12px;border-radius:999px;background:var(--accent);color:#FFFFFF;font:600 12px/1.2 var(--font);direction:rtl;z-index:4}
 
 /* mobile all-sizes tab: title (+ "all sizes" on the left) and table in a dark frame, drawing below on the page background */
 [data-mob]{display:none}
@@ -1785,7 +1789,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v347';
+const APP_VER = 'v348';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1952,7 +1956,7 @@ function drawBox(src, labels, hl, setHl) {
     const tot = labels.__cnt, T = labels.__cntT, hidN = hiT && T && T[hiT] ? Math.max(0, T[hiT].n - pts.filter(q => q[3] === hiT).length) : tot ? tot.n - pts.length : 0, hidU = hiT && T && T[hiT] ? T[hiT].u : tot && tot.unit;
     if (D.hid && hidN > 0) hidTxt = tot.he ? 'עוד ' + hidN + ' ' + hidU + ' שאתם לא רואים, ' + D.hid : hidN + ' more ' + hidU + ' not visible, ' + (D.hidEn || D.hid);
     if (D.hid && hidN > 0) kids.push(h('span', { key:'mkhid', 'data-hidpill':'1', 'aria-hidden':true, style:{ position:'absolute', left:(D.hp || [50, 2])[0] + '%', top:(D.hp || [50, 2])[1] + '%', transform:'translate(-50%,-50%)', zIndex:4, whiteSpace:'nowrap', padding:'6px 14px', borderRadius:'999px', background:'var(--accent)', color:'#FFFFFF', font:'600 13px/1.2 var(--font)', direction:'rtl', pointerEvents:'none', animation:'spGrow 300ms cubic-bezier(.2,.8,.3,1.25) ' + Math.round(pts.length * step + 120) + 'ms both' } }, (tot.he ? 'עוד ' + hidN + ' ' + hidU + ' שאתם לא רואים, ' + D.hid : hidN + ' more ' + hidU + ' not visible, ' + (D.hidEn || D.hid)))); }
-  return h('div', { 'data-cntwrap':mixOn ? '1' : undefined, style:{ position:'absolute', inset:0, containerType:'size', display:'flex', alignItems:'center', justifyContent:'center', paddingRight:0, boxSizing:'border-box', transition:'padding 300ms ease', '--mixN':mixOn ? labels.__mix.length : 0 } }, mixEl, 
+  return h('div', { 'data-cntwrap':mixOn ? '1' : undefined, style:{ position:'absolute', inset:0, containerType:'size', display:'flex', alignItems:'center', justifyContent:'center', paddingRight:0, boxSizing:'border-box', transition:'padding 300ms ease', '--mixN':mixOn ? labels.__mix.length : 0 } }, mixEl, mixOn && hidTxt ? h('span', { key:'hidm', 'data-hidm':'1', 'aria-hidden':true, style:{ display:'none' } }, hidTxt) : null, 
     h('div', { role:'img', 'aria-label':Object.values(labels).filter(v => typeof v === 'string').join(' · '), style:{ position:'relative', flex:'none', containerType:'size', width:'min(' + (100 * z).toFixed(1) + 'cqw, ' + (100 * ar * z).toFixed(2) + 'cqh)', height:'min(' + (100 * z).toFixed(1) + 'cqh, ' + (100 * z / ar).toFixed(2) + 'cqw)', transform:'translate(' + (-(cx - .5) * 100).toFixed(2) + '%, ' + (-(cy - .5) * 100).toFixed(2) + '%)', background:'center / contain no-repeat url(' + src + ')' } }, kids));
 }
 function dimSvg(n, L, hl, setHl) {
