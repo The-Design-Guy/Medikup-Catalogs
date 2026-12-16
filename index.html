@@ -1798,7 +1798,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v364';
+const APP_VER = 'v365';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -2131,7 +2131,7 @@ PRODUCTS['bin-single'].dims = { w:318, d:478, h:101 };
 ['bin-single', 'bin-cab', 'bin-cart', 'bin-combo'].forEach(id => { const r = PRODUCTS['rav-ta']; PRODUCTS[id].features = r.features; PRODUCTS[id].projects = r.projects || []; PRODUCTS[id].relRav = false; });
 // Product photos are already cut out (transparent background) – shown as they are on the dark panels
 const onDark = src => src;
-PRODUCTS['shutter-4'] = { id:'shutter-4', fam:'shutter', name:{ en:'Shutter Cabinet, 4 Shelves', he:'ארון תריס 4 מדפים' }, pending:true, projects:[], dims:{ w:900, d:450, h:1950 } };
+PRODUCTS['shutter-4'] = { id:'shutter-4', fam:'shutter', name:{ en:'Shutter Cabinet, 4 Shelves', he:'ארון תריס 4 מדפים' }, pending:true, projects:[], img:'assets/shutter/shutter-office-binders.webp', gallery:['assets/shutter/shutter-office-empty.webp', 'assets/shutter/shutter-office-binders.webp', 'assets/shutter/shutter-office-closed.webp'], dims:{ w:900, d:450, h:1950 } };
 // Product data 10.12.2026: picking bins = catalogue outer size (mm: width = short side, depth = long side), inside size, volume, divider
 [[307, 504, 194, '415 × 271 × 190', 21.4, 1], [210, 350, 196, '265 × 172 × 191', 8.7, 1], [145, 238, 129, '195 × 127 × 127', 3.1, 0], [96, 170, 80, '134 × 80 × 77', 0.83, 0]].forEach(([w, d, h, inner, vol, div], i) => { const x = PRODUCTS['picking-' + (i + 1)]; x.dims = { w, d, h }; x.info = { inner, vol, div:!!div }; });
 // Medium-duty shelving: outer size from the 3D model per width / height / layout, shelves per bay
