@@ -476,6 +476,13 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 [data-zoom]{transition:transform 500ms cubic-bezier(.2,.8,.2,1);transform-origin:center}
 @media (hover:hover){[data-card]:hover [data-zoom],[data-card]:focus-visible [data-zoom]{transform:scale(1.05)}}
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+/* ===== TABLET (561-1024px): the mobile layout, adapted (data-dev="Mobile" + data-tab="true") ===== */
+[data-dev="Mobile"][data-tab="true"] [data-pimg="true"]{--pImgH:min(calc((var(--vw,100vw) - 2 * var(--m) - 20px) * 1.25), 58vh)!important}
+[data-dev="Mobile"][data-tab="true"] [data-pimg="true"][data-wide="true"]{--pImgH:min(calc(var(--vw,100vw) - 2 * var(--m) - 20px), 50vh)!important}
+[data-dev="Mobile"][data-tab="true"] [data-ppanel][data-fwide="true"] [data-featwrap] > div{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+[data-dev="Mobile"][data-tab="true"] [data-ppanel][data-fwrel="true"] [data-relgrid]{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+[data-dev="Mobile"][data-tab="true"] [data-cntmix]{width:calc((100% - 80px) / 4 + 16px)}
+[data-dev="Mobile"][data-tab="true"] [data-mix2] [data-cntmix]{width:calc((100% - 80px) / 4 * 2 + 32px)}
 </style>
 </helmet>
 
@@ -695,7 +702,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
   </div>
 </sc-if>
 <main ref="{{ canvasRef }}" style="flex:1;min-width:0;overflow:{{ mainOv }};height:{{ mainH }};padding:{{ canvasPad }};display:flex;justify-content:center;align-items:flex-start">
-  <div data-screen-label="Site preview" data-dev="{{ devName }}" class="{{ fontCls }}" dir="{{ dir }}" lang="{{ lang }}" style="{{ frameStyle }}">
+  <div data-screen-label="Site preview" data-dev="{{ devName }}" data-tab="{{ devTab }}" class="{{ fontCls }}" dir="{{ dir }}" lang="{{ lang }}" style="{{ frameStyle }}">
 
     <sc-if value="{{ gridOn }}" hint-placeholder-val="{{ false }}">
       <div aria-hidden="true" style="position:absolute;inset:0;z-index:40;pointer-events:none">
@@ -1803,7 +1810,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v386';
+const APP_VER = 'v387';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -1839,6 +1846,7 @@ const FLAGS = [
 const DEVICES = {
   Desktop:{ w:1440, m:80, g:24, cols:12, h1:64, h2:40, h3:22, body:17, sec:112, sp2:'span 6', sp3:'span 4', sp4:'span 3', spA:'8 / span 5', spB:'1 / span 7', heroT:'1 / span 6', heroI:'7 / span 6', fImgA:'1 / span 7', fTxtA:'9 / span 4', fImgB:'6 / span 7', fTxtB:'1 / span 4', ar:'16/9' },
   Tablet:{ w:834, m:40, g:20, cols:6, h1:50, h2:34, h3:20, body:16, sec:88, sp2:'span 3', sp3:'span 3', sp4:'span 2', spA:'1 / -1', spB:'1 / -1', heroT:'1 / -1', heroI:'1 / -1', fImgA:'1 / span 6', fTxtA:'1 / span 5', fImgB:'1 / span 6', fTxtB:'1 / span 5', ar:'4/3' },
+  TabletM:{ w:834, m:40, g:20, cols:6, h1:46, h2:32, h3:21, body:17, sec:80, sp2:'span 3', sp3:'span 3', sp4:'span 2', spA:'1 / -1', spB:'1 / -1', heroT:'1 / -1', heroI:'1 / -1', fImgA:'1 / -1', fTxtA:'1 / -1', fImgB:'1 / -1', fTxtB:'1 / -1', ar:'4/3' },
   Mobile:{ w:390, m:20, g:16, cols:6, h1:38, h2:28, h3:19, body:16, sec:64, sp2:'1 / -1', sp3:'1 / -1', sp4:'span 3', spA:'1 / -1', spB:'1 / -1', heroT:'1 / -1', heroI:'1 / -1', fImgA:'1 / -1', fTxtA:'1 / -1', fImgB:'1 / -1', fTxtB:'1 / -1', ar:'3/4' }
 };
 const RAV = [
@@ -2487,11 +2495,14 @@ class Component extends DCLogic {
   vis(id) { const s = this.cfg.flags[id]; return s === 'public' || (s === 'private' && this.viewAs === 'admin'); }
   isPriv(id) { return this.cfg.flags[id] === 'private'; }
   get touch() { return this.device !== 'Desktop'; }
-  get device() {
+  get devRaw() {
     if (!this.state.site) return this.state.device;
     if (this.state.devOv) return this.state.devOv;
     const w = window.innerWidth; return w <= 560 ? 'Mobile' : w <= 1024 ? 'Tablet' : 'Desktop';
   }
+  // Tablet uses the mobile layout (same components / CSS), adapted with its own sizes (DEVICES.TabletM) and [data-tab] CSS
+  get device() { const d = this.devRaw; return d === 'Tablet' ? 'Mobile' : d; }
+  get isTab() { return this.devRaw === 'Tablet'; }
   themeFor(cat) { const t = this.cfg.theme; return { ...t.shared, ...(cat ? t[cat] : {}) }; }
   seg(opts, cur, set, dark) {
     return opts.map(o => { const v = typeof o === 'object' ? o.v : o; const label = typeof o === 'object' ? o.label : o; const on = v === cur;
@@ -2662,7 +2673,7 @@ class Component extends DCLogic {
 
   renderVals() {
     this._eCtx = null; this._clk = new Set(); this._slots = {};
-    const s = this.state, cfg = this.cfg, lang = this.lang, L = UI[lang], dev = DEVICES[this.device], R = s.route;
+    const s = this.state, cfg = this.cfg, lang = this.lang, L = UI[lang], dev = DEVICES[this.isTab ? 'TabletM' : this.device], R = s.route;
     const DK = dev.cols === 12 || this.device === 'Mobile';
     const MX = (x, a) => this.device !== 'Mobile' ? x : Math.max(8, Math.min(92, a)); // mobile: plus sits on its point, no leader line // mobile: keep pluses inside the image // desktop design language, also on mobile (stacked by CSS)
     const pageFlag = { intro:'industrial', industrial:'industrial', family:'industrial', product:'industrial', project:'projects', medical:'medical', demo:'demo' }[R.page];
@@ -2677,7 +2688,7 @@ class Component extends DCLogic {
     const dens = { compact:.7, regular:1, airy:1.3 }[t.density] || 1;
     const rb = t.btn === 'pill' ? '999px' : t.btn === 'square' ? '4px' : '8px';
     const sh = t.shadow === 'soft' ? '0 1px 2px rgba(16,24,32,.04),0 10px 30px rgba(16,24,32,.06)' : 'none';
-    const emu = !!(s.site && s.devOv && s.devOv !== 'Desktop'), emuH = this.device === 'Mobile' ? 844 : 1194;
+    const emu = !!(s.site && s.devOv && s.devOv !== 'Desktop'), emuH = this.device === 'Mobile' && !this.isTab ? 844 : 1194;
     const zoom = emu ? Math.min(1, (window.innerHeight - 24) / emuH) : s.site ? 1 : Math.min(1, ((s.cw || 1200) - 48) / dev.w);
     const fw = s.site ? (s.devOv && s.devOv !== 'Desktop' ? dev.w + 'px' : '100%') : dev.w + 'px';
     const frameStyle = `position:relative;width:${fw};zoom:${zoom};min-height:100%;background:${t.bg};color:${t.ink};font-family:${t.font === 'Heebo' ? "'HL-B'," : ''}'${t.font}',Heebo,sans-serif;${emu ? `height:${emuH}px;min-height:0;overflow-y:auto;overflow-x:hidden;transform:translateZ(0);margin-top:12px;box-shadow:0 0 0 1px #C9CED3,0 20px 60px rgba(0,0,0,.18);border-radius:18px;--vw:${dev.w}px;--vh:${emuH}px;` : s.site ? '' : 'box-shadow:0 0 0 1px #E3E6E9,0 20px 60px rgba(0,0,0,.08);border-radius:10px;overflow:clip;'}` +
@@ -2960,7 +2971,7 @@ class Component extends DCLogic {
       viewOpts: this.seg([{ v:'admin', label:'Admin preview' }, { v:'public', label:'Public visitor' }], s.viewAs, v => this.setState({ viewAs:v })),
       gridOn: s.grid, toggleGrid: () => this.setState({ grid:!s.grid }),
       // TEMP floating preview controls (site mode): device override + grid
-      tmpCtl: !!s.site, tmpDev: ['Desktop', 'Tablet', 'Mobile'].map(d => { const on = this.device === d; return { label:d, on, bg:on ? '#1D2327' : '#fff', fg:on ? '#fff' : '#1D2327', go:() => { const v = d === 'Desktop' && window.innerWidth > 1024 ? null : d; try { v ? sessionStorage.setItem('mk_devov', v) : sessionStorage.removeItem('mk_devov'); } catch (e) {} this.setState({ devOv:v }); } }; }),
+      tmpCtl: !!s.site, tmpDev: ['Desktop', 'Tablet', 'Mobile'].map(d => { const on = this.devRaw === d; return { label:d, on, bg:on ? '#1D2327' : '#fff', fg:on ? '#fff' : '#1D2327', go:() => { const v = d === 'Desktop' && window.innerWidth > 1024 ? null : d; try { v ? sessionStorage.setItem('mk_devov', v) : sessionStorage.removeItem('mk_devov'); } catch (e) {} this.setState({ devOv:v }); } }; }),
       tmpGrid: { label:'GRID ' + (s.grid ? 'ON' : 'OFF'), bg:s.grid ? '#FF2FD0' : '#fff', fg:s.grid ? '#fff' : '#1D2327' },
       gridBtn: s.grid ? { label:'Hide grid', bg:'#FFE8F9', fg:'#B0108A', bd:'#FFB8EE' } : { label:'Show grid', bg:'#fff', fg:'#1D2327', bd:'#E3E6E9' },
       gridCols: Array.from({ length:dev.cols }, (_, i) => String(i + 1)),
@@ -2999,7 +3010,7 @@ class Component extends DCLogic {
       backdropBg: this.device === 'Mobile' ? 'rgba(0,0,0,.8)' : indMenu && !isTouch ? 'rgba(0,0,0,0.55)' : 'rgba(0,0,0,0.35)', drawerLogo: (indMenu && !isTouch) || this.device === 'Mobile' ? 'assets/medikup-logo-on-dark.svg?v=2' : 'assets/medikup-logo-bold-light.svg',
       pSpotOn: !!(prod && prod.spotOpen), spotOut: !!s.spotOut, pSpots: prod && prod.spots ? prod.spots : [], pSpotOpen: prod && prod.spotOpen ? prod.spotOpen : null, pDrw: prod && prod.drw ? prod.drw : null, pDrwZoom: !!(prod && prod.drw && prod.drw.zoom), pDrwHot: !!(prod && prod.drw && !prod.drw.zoom) && !(s.pTab === 'specs' && prod.hasSpecs),
       shareAnchored: !!(s.shareOpen && s.shareRect && DK && R.page === 'product'),
-      devName: this.device, mfPrev: () => this.mfStep(-1), mfNext: () => this.mfStep(1), deskProd: DK, mtOpen: !!s.mtOpen, mtRot: s.mtOpen ? 'rotate(180deg)' : 'none', mtRows: s.mtOpen ? '1fr' : '0fr', mtMt: s.mtOpen ? '-48px' : '0px', mtNumsDisp: s.mtOpen ? 'none' : 'flex', mtToggle: () => this.setState({ mtOpen:!s.mtOpen }), mtLabel: lang === 'he' ? 'כל הלשוניות' : 'All tabs', notDeskProd: !DK, imgOut: !!s.imgOut,
+      devName: this.device, devTab: this.isTab ? 'true' : 'false', mfPrev: () => this.mfStep(-1), mfNext: () => this.mfStep(1), deskProd: DK, mtOpen: !!s.mtOpen, mtRot: s.mtOpen ? 'rotate(180deg)' : 'none', mtRows: s.mtOpen ? '1fr' : '0fr', mtMt: s.mtOpen ? '-48px' : '0px', mtNumsDisp: s.mtOpen ? 'none' : 'flex', mtToggle: () => this.setState({ mtOpen:!s.mtOpen }), mtLabel: lang === 'he' ? 'כל הלשוניות' : 'All tabs', notDeskProd: !DK, imgOut: !!s.imgOut,
       ...(() => { if (R.page !== 'product' || !DK || !prod) return { pSpotHot:false, pOptsUnder:[], pOptIn:'0px', pOptExt:'0px', pColor:null, pVarColor:true, pColMt:'0px', pOptPrev:'', pImgH:'auto', pCapText:prod ? prod.capText : '', pTabH1:'', pTabH1Sub:'', pTabAside:'', pAllCm:'', pTabSub:true, pTabSubTxt:'', pTabSubSt:'', pTabsOn:false, pTabAbout:true, pTabOther:false, pt:{}, pTabK:'', pTabs:[], pTabRel:[], pTabDiag:false, pTabPhoto:true, pTabDiagSrc:'', pTabLabel:'' };
         const he_ = lang === 'he', defs = [{ k:'about', label:he_ ? 'על המוצר' : 'About' }];
         if (prod.hasSpecs && (prod.specGroups || []).length) defs.push({ k:'specs', label:L.specs });
