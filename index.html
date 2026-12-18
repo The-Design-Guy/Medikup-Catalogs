@@ -297,7 +297,9 @@ button{cursor:pointer}
 [data-cntwrap]{padding-right:calc((100% - 96px) / 5 + 24px)!important}
 [data-cntmix]{width:calc((100% - 96px) / 5)}
 [data-dev="Mobile"] [data-cntwrap]{padding:38px calc((100% - 80px) / 6 + 16px) calc(var(--mixN, 3) * 44px - 30px + var(--mixX, 0px)) 0!important}
-[data-dev="Mobile"] [data-cntmix] > div{padding:5px 0!important}
+[data-dev="Mobile"] [data-cntmix] > div:not([data-modesw]){padding:5px 0!important}
+[data-dev="Mobile"] [data-cntmix] > [data-modesw]{align-self:flex-start;justify-self:start;width:max-content;min-width:100%;box-sizing:border-box}
+[data-dev="Mobile"] [data-cntmix] > [data-modesw] > button{flex:1 1 auto!important;padding:6px 10px!important}
 [data-dev="Mobile"] [data-cntmix]{width:calc((100% - 80px) / 3 + 16px);top:auto!important;bottom:0!important;transform:none!important}
 [data-dev="Mobile"] [data-cntwrap][data-mix2]{padding-bottom:calc(var(--mixN, 2) * 44px + 12px + var(--mixX, 0px))!important}
 [data-dev="Mobile"] [data-mix2] [data-cntmix]{display:grid!important;grid-template-columns:1fr 1fr;column-gap:16px;width:calc((100% - 80px) / 6 * 4 + 48px)}
@@ -1801,7 +1803,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v385';
+const APP_VER = 'v386';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
