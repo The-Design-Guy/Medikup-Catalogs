@@ -40,6 +40,7 @@ button{cursor:pointer}
 [data-pimg="true"] [data-chev]{display:none!important}
 @keyframes drwPulse{0%{transform:scale(1.9);opacity:0}35%{opacity:.9}100%{transform:scale(.55);opacity:0}}
 [data-units-strip] > *{pointer-events:auto}
+[data-capout]{z-index:5}
 [data-drwring]{animation:drwPulse 1.6s ease-in infinite}
 @keyframes xPulse{0%{transform:scale(2.2);opacity:0}30%{opacity:1}85%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
 [data-xring]{animation:xPulse 1.3s ease-in infinite}
@@ -1800,7 +1801,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v384';
+const APP_VER = 'v385';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -2098,9 +2099,9 @@ const PICK_CAP = {
 };
 const pickGal = (n, c) => ['empty', 'industrial', 'hitech'].map(k => 'assets/picking/picking-' + n + '-' + c + '-' + k + '.webp');
 [1,2,3,4].forEach(n => { PRODUCTS['picking-' + n] = { id:'picking-' + n, fam:'picking', name:{ en:'Picking Bin ' + n, he:'ארקלית ' + n }, img:pickGal(n, 'blue')[0], projects:[],
-  galKeys:['empty', 'industrial', 'hitech'], galCap:PICK_CAP, capKey:'picking',
-  opts:[{ k:'color', label:{ en:'Color', he:'צבע' }, vals:[{ v:'blue', label:{ en:'Blue', he:'כחול' } }, { v:'grey', label:{ en:'Grey', he:'אפור' } }] }],
-  combos:[{ sel:{ color:'blue' }, gal:pickGal(n, 'blue') }, { sel:{ color:'grey' }, gal:pickGal(n, 'grey') }] }; });
+  opts:[{ k:'color', label:{ en:'Color', he:'צבע' }, vals:[{ v:'blue', label:{ en:'Blue', he:'כחול' } }, { v:'grey', label:{ en:'Grey', he:'אפור' } }] },
+    { k:'cont', label:{ en:'Contents', he:'תכולה' }, vals:[{ v:'empty', label:{ en:'Empty', he:'ריק' } }, { v:'industrial', label:{ en:'Industrial', he:'תעשייתי' } }, { v:'hitech', label:{ en:'Hi-tech', he:'הייטק' } }] }],
+  combos:['blue', 'grey'].flatMap(c => ['empty', 'industrial', 'hitech'].map((k, i) => ({ sel:{ color:c, cont:k }, gal:[pickGal(n, c)[i]] }))) }; });
 // Medium-duty shelving: one product, 5 widths x 2 heights x 4 layouts (photos: assets/shelving/, see README)
 const SHELF = { w:['120','150','180','210','240'], h:['200','250'], cfg:[['single', 'Single unit', 'יחידה בודדת'], ['row2', '2 units in a row', '2 יחידות בשורה'], ['b2b', 'Back to back', 'גב אל גב'], ['corner', '90° corner', 'פינה 90°']] };
 PRODUCTS['shelf-md'] = { id:'shelf-md', fam:'shelf-md', name:{ en:'Medium-Duty Shelving', he:'מידוף לעומס בינוני' }, pending:true, projects:[], features:[],
