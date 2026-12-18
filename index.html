@@ -443,7 +443,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 [role=dialog][data-side="true"] [data-spotbox]{position:absolute!important;inset:10px;width:auto!important;height:auto!important;margin:0!important;overflow:visible!important;background:transparent!important}
 [role=dialog][data-side="true"] [data-spotbox] > div[role=img]{background-size:contain!important;background-position:left center!important;left:-40px!important;right:40px!important}
 [role=dialog][data-side="true"] [data-spotbox] > div[role=img][style*="deluxe-sizes"]{left:0!important;right:0!important}
-[role=dialog][data-side="true"] [data-spotbox] > div[role=img][style*="-pop-"]{left:0!important;right:0!important;top:0!important;bottom:0!important;transform:none!important;background-size:auto 100%!important;background-position:left center!important;border-radius:calc(var(--r, 16px) - 6px)}
+[role=dialog][data-side="true"] [data-spotbox] > div[role=img][style*="-pop-"]{left:0!important;right:auto!important;width:calc((100% - 124px) * 3 / 7 + 38px)!important;top:0!important;bottom:0!important;transform:none!important;background-size:auto 100%!important;background-position:right center!important}
 [role=dialog][data-side="true"]:has([style*="-pop-"]) > div:last-child{width:calc(40% - 20px)!important}
 [data-mfam="0"],[data-mfam="1"]{bottom:auto!important;height:100%;transition:width 520ms cubic-bezier(.4,0,.2,1), height 520ms cubic-bezier(.4,0,.2,1), box-shadow 300ms ease!important}
 [data-mfam="1"]{height:calc(var(--vh,100dvh) - 66px - 74px - 2 * var(--m))}
@@ -1800,7 +1800,7 @@ body:has([data-pimg] [data-oslider],[data-pimg] [role=switch]) [data-ppanel] [da
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const APP_VER = 'v377';
+const APP_VER = 'v379';
 const FAM_MS = 1500; // family-page card auto-advance interval (product pages are manual)
 // Image slots: every image spot can be overridden here (Claude fills these in when applying edit requests).
 // id -> { imgs:[...], auto:bool, every:ms, fade:ms }
@@ -2293,6 +2293,7 @@ const RAV_VIEWS = {
   stands:{ he:'מעמדים ועגלות', en:'Stands & carts', ids:['exclusive-cart', 'cart-120', 'stand-4-180', 'stand-1'] },
   partitions:{ he:'מחיצות רב תא', en:'Tilt bin partitions', ids:['partition-200@2', 'partition-200@3', 'partition-200@4', 'partition-200@5'], names:{ 'partition-200@2':['מחיצת EXCLUSIVE – 2 מעמדים', 'EXCLUSIVE partition, 2 stands'], 'partition-200@3':['מחיצת EXCLUSIVE – 3 מעמדים', 'EXCLUSIVE partition, 3 stands'], 'partition-200@4':['מחיצת EXCLUSIVE – 4 מעמדים', 'EXCLUSIVE partition, 4 stands'], 'partition-200@5':['מחיצת EXCLUSIVE – 5 מעמדים', 'EXCLUSIVE partition, 5 stands'] } },
   wall:{ he:'מתלי קיר', en:'Wall rails', ids:['wall-rail@60', 'wall-rail@120', 'wall-rail@200'], names:{ 'wall-rail@60':['מתלה קיר 60 ס״מ', 'Wall rail 60 cm'], 'wall-rail@120':['מתלה קיר 120 ס״מ', 'Wall rail 120 cm'], 'wall-rail@200':['מתלה קיר 200 ס״מ', 'Wall rail 200 cm'] } } };
+const SLIDE2 = (k, id) => k === 'cols' || (id === 'locker' && k === 'd');
 const FAM_EXTRA = { picking:[['tech-cab', 's8-blue', ['ארון עבודה טכני 8 מדפים עם ארקליות', 'Technical work cabinet, 8 shelves with picking bins']]] };
 const famItems = famId => Object.values(PRODUCTS).filter(p => p.fam === famId).concat((FAM_EXTRA[famId] || []).map(([id, rv, nm]) => { const P = PRODUCTS[id]; if (!P) return null; const c = (P.combos || []).find(c => P.opts.map(o => c.sel[o.k]).join('-') === rv); return Object.assign(Object.create(P), { combos:c ? [c, ...P.combos.filter(x => x !== c)] : P.combos, img:c && c.gal ? c.gal[1] || c.gal[0] : P.img, _v:rv, name:{ he:nm[0], en:nm[1] } }); }).filter(Boolean));
 const viewItems = (famId, v) => { const V = RAV_VIEWS[v]; if (!V) return famItems(famId);
@@ -3002,7 +3003,7 @@ class Component extends DCLogic {
           const pick = i => { const v = vals[i]; if (v && !v.on && okAt(i) && v.go) v.go(); };
           const near = e => { const r = e.currentTarget.getBoundingClientRect(); let f = (e.clientX - r.left - 10) / Math.max(1, r.width - 20); f = Math.min(1, Math.max(0, f)); if (rtl) f = 1 - f; return Math.round(f * (n - 1)); };
           const showAll = n <= (this.device === 'Mobile' ? 3 : 5) && vals.every(v => String(v.label || '').length <= 12), kf = n > 1 ? dr / (n - 1) : 0;
-          return { ...o, vals, ic:icOf(o.label || vals.map(v => v.label).join(' ')), two:n === 2 && o.k !== 'cols', many:n > 2 || (n === 2 && o.k === 'cols'), name:n === 2 && o.k !== 'cols' ? (vals[idx] || {}).label : o.label, tOn:n === 2 && o.k !== 'cols' && idx === 1 ? 'true' : 'false', tDis:n === 2 && !okAt(1 - idx), tNote:n === 2 && !okAt(1 - idx) ? (lang === 'he' ? '(לא זמין בדגם של ' : '(Not available with ') + (((optsAll.find(q => q.k !== o.k && q.vals && q.vals.length > 1 && !(q.vals[0] || {}).on && q.vals.some(v => v.on)) || optsAll.find(q => q.k !== o.k && q.vals && q.vals.length > 2) || {}).vals || []).find(v => v.on) || {}).label + ')' : '', tCur:n === 2 && !okAt(1 - idx) ? 'not-allowed' : 'pointer', tFg:n === 2 && !okAt(1 - idx) ? 'var(--muted)' : 'var(--ink)', tBg:n === 2 && !okAt(1 - idx) ? '#E3E7EA' : idx === 1 ? 'var(--accent)' : '#C9D0D5', tKnobX:idx === 1 ? (rtl ? '-18px' : '18px') : '0px', flip:() => pick(idx === 1 ? 0 : 1),
+          return { ...o, vals, ic:icOf(o.label || vals.map(v => v.label).join(' ')), two:n === 2 && !SLIDE2(o.k, R.id), many:n > 2 || (n === 2 && SLIDE2(o.k, R.id)), name:n === 2 && !SLIDE2(o.k, R.id) ? (vals[idx] || {}).label : o.label, tOn:n === 2 && !SLIDE2(o.k, R.id) && idx === 1 ? 'true' : 'false', tDis:n === 2 && !okAt(1 - idx), tNote:n === 2 && !okAt(1 - idx) ? (lang === 'he' ? '(לא זמין בדגם של ' : '(Not available with ') + (((optsAll.find(q => q.k !== o.k && q.vals && q.vals.length > 1 && !(q.vals[0] || {}).on && q.vals.some(v => v.on)) || optsAll.find(q => q.k !== o.k && q.vals && q.vals.length > 2) || {}).vals || []).find(v => v.on) || {}).label + ')' : '', tCur:n === 2 && !okAt(1 - idx) ? 'not-allowed' : 'pointer', tFg:n === 2 && !okAt(1 - idx) ? 'var(--muted)' : 'var(--ink)', tBg:n === 2 && !okAt(1 - idx) ? '#E3E7EA' : idx === 1 ? 'var(--accent)' : '#C9D0D5', tKnobX:idx === 1 ? (rtl ? '-18px' : '18px') : '0px', flip:() => pick(idx === 1 ? 0 : 1),
             kf:(kf * 100).toFixed(2), now:String(dr), max:String(n - 1), vtext:(vals[dr] || {}).label || '', allLbl:showAll, oneLbl:!showAll, sw:Math.max(160, n * (showAll ? 92 : 44)) + 'px', ltx:rtl ? '50%' : '-50%',
             stops:vals.map((v, i) => ({ f:(n > 1 ? i / (n - 1) * 100 : 0).toFixed(2), label:v.label, bg:i <= dr ? 'var(--accent)' : '#C9D0D5', op:okAt(i) || v.on ? 1 : .35, fg:i === dr ? 'var(--ink)' : 'var(--muted)', fw:i === dr ? 700 : 500, go:() => pick(i), enter:v.enter, leave:v.leave })),
             pdown:e => { if (e.button) return; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} this._odr = o.k; this._odi = near(e); this.setState({ oDrag:{ k:o.k, i:this._odi } }); },
